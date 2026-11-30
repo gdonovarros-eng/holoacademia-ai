@@ -47,7 +47,10 @@ DOBLE_EXTRA = (
     "\n- Debajo de la instrucción, un recuadro gris claro con ícono: «Imán de doble polaridad."
     " La mitad ROJA (+) siempre del lado izquierdo. La mitad NEGRA (−) siempre del lado derecho.»"
     "\n- En la foto, el círculo partido debe tener la mitad ROJA hacia el lado IZQUIERDO de la persona"
-    " y la mitad NEGRA hacia el lado DERECHO de la persona."
+    " y la mitad NEGRA hacia el lado DERECHO de la persona. Si la foto muestra a la persona DE FRENTE,"
+    " su lado izquierdo queda a la DERECHA de la imagen: el círculo se ve NEGRO a la izquierda y ROJO a"
+    " la derecha (− +). Si la muestra DE ESPALDAS o desde arriba con la nuca hacia abajo, se ve ROJO a la"
+    " izquierda y NEGRO a la derecha (+ −). El círculo del subtítulo y del recuadro se dibuja igual que el de la foto."
 )
 
 
@@ -71,11 +74,14 @@ def armar_prompt_gemela(f: dict) -> str:
     else:
         donde = "en el MISMO lugar exacto donde estaba el círculo de la lámina adjunta"
     extra = DOBLE_EXTRA if f["iman"] == "doble" else ""
-    return f"""Te adjunto una lámina aprobada de mi Atlas Biomagnético. Genera su lámina gemela, en la misma proporción horizontal 3:2: copia IDÉNTICA (misma persona, misma foto, mismo encuadre, misma anatomía translúcida, mismo panel, mismos íconos y misma tipografía) cambiando SOLO esto:
+    # Sin «ubicacion» propia (p. ej. la lámina «X – X» de un punto ya hecho) se conserva la de la madre.
+    ubicacion = (f"«UBICACIÓN:» {f['ubicacion']}" if f.get("ubicacion")
+                 else "El texto de «UBICACIÓN:» se queda IGUAL que en la lámina adjunta (no lo cambies)")
+    return f"""Te adjunto una lámina aprobada de mi Atlas Biomagnético. Genera su lámina gemela, en la MISMA proporción que la lámina adjunta (horizontal): copia IDÉNTICA (misma persona, misma foto, mismo encuadre, misma anatomía translúcida, mismo panel, mismos íconos y misma tipografía) cambiando SOLO esto:
 - El círculo de la foto pasa a ser {marcador}, {donde}.
 - Título: «{f["titulo"]}»
 - Subtítulo: «{subtitulo}» con ese mismo círculo debajo.
-- «UBICACIÓN:» {f["ubicacion"]}
+- {ubicacion}
 - «INSTRUCCIÓN:» {instruccion}{extra}
 La función queda igual. Si el ícono de la instrucción es un círculo con + o −, cámbialo por una diana roja. No cambies nada más; copia los textos al pie de la letra, con acentos."""
 

@@ -91,6 +91,8 @@ SINONIMOS = {
     "frontal": ["frente"],
     "femoral": ["vena femoral"],
     "cervical 1": ["atlas", "primera cervical", "cervical 1ª"],
+    # En el manual (pág. 46) es un solo punto: «Cervical 7 – Dorsal 1».
+    "cervical 7": ["dorsal 1", "dorsal 1ª"],
     "lobulo posterior del higado": ["higado lobulo posterior", "lobulo posterior higado"],
 }
 

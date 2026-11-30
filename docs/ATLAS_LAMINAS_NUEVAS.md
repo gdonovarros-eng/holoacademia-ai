@@ -139,3 +139,29 @@ abajo que en el manual), los textos de FUNCIÓN (redactados de forma general) y 
 | Vena porta, ombligo, yeyuno, bronquio, mama, cerebro… | ~25 | No aparecen en ninguna leyenda del manual |
 | Dental RAS, Cervicales, Lumbares | ~20 | Son barridos (RAS); Rastreo ya muestra el mapa de espalda/cuello |
 | Temporal, sien, coxis, uretra «doble» | ~11 | El manual no marca dónde va el imán de doble polaridad |
+
+## 8. Lote 8 (1 dic): láminas «X – X» y puntos de un solo uso
+
+Solo se tomaron puntos que aparecen en la **imagen** de la leyenda del manual. La lista
+`ATLAS_POINT_PAGE_LABELS` de `api/pair_visual_engine.py` trae nombres que no están en las páginas
+(p. ej. Vena Porta en la pág. 49), así que cada punto se comprobó contra la imagen.
+
+- **Láminas de doble polaridad «X – X»** de puntos que ya tenían lámina: gemela de la lámina negra
+  (o de la roja si no hay negra), con el imán de doble polaridad en el mismo lugar, como
+  `parietal_parietal` y `braquial_braquial`. Título «X – X».
+- **«Dorsal 1»** es el mismo punto que «Cervical 7» (pág. 46, «Cervical 7 – Dorsal 1»): se resolvió
+  como sinónimo en `build_atlas_index.py`.
+- **Madres nuevas** (pendientes de generar cuando vuelva el cupo de ChatGPT): pectoral, carina,
+  axila, tráquea, condral, mango del esternón, costilla 7, piso orbital, nariz, canto, párpado,
+  mentón, lacrimal, craneal, comisura, trocánter menor, suprapúbico, pudendo, cuerpo cavernoso,
+  polo, seno frontal, rama mandibular, quiasma, polígono de Willis, frontoparietal, tibia, peroné,
+  empeine, rótula, aductor menor, planta, radio, cúbito, muñeca posterior, dorsal 6, cuadrado,
+  cisura media, cisura de Silvio, interilíaco y mesenterio.
+- **No se generan:** vena porta, ganglios mesentéricos, retronasal, fémur, tobillo, talón, tríceps,
+  nuca (no están en la leyenda del manual); seno auriculoventricular negro e interilíaco rojo (el
+  manual solo marca el otro color).
+
+**Para revisar por alguien del área:** en varias láminas «X – X» vistas de frente, el círculo partido
+se dibuja «+ −» (rojo a la izquierda de la imagen, que es el lado derecho de la persona), aunque el
+texto dice que el rojo va del lado izquierdo. ChatGPT no siempre sigue esa instrucción; también pasa
+en láminas originales como `parietal_parietal`.
