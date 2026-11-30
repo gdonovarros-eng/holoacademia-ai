@@ -71,6 +71,8 @@ SINONIMOS = {
     "hiato esofagico": ["hiato del esofago"],
     "cervical 2": ["axis"],
     "angulo": ["angulo gonion", "angulo mandibular"],
+    "bulbo": ["bulbo raquideo"],
+    "hipofisis": ["adenohipofisis"],
 }
 
 ORDINAL_PALABRA = {

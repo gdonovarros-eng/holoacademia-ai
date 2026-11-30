@@ -30,7 +30,9 @@ centro, imán rojo) y `rinon_rinon` (imán de doble polaridad).
   Coincide con las láminas «X X» que ya tiene el atlas: `pleura_pleura`,
   `parietal_parietal`, `corazon_corazon`, `esofago_esofago`.
   *(Confirmado por Gerry el 30 nov.)* En los puntos que solo tienen círculo con aro
-  (timo, pineal), el imán negro y el rojo van en ese mismo lugar.
+  (timo, pineal, hipófisis), el imán negro y el rojo van en ese mismo lugar.
+  Si el punto tiene círculo con aro **y** un círculo rojo (p. ej. Bulbo, pág. 41), el aro marca
+  el imán **negro** y el rojo va en su propio círculo *(confirmado por Gerry el 30 nov)*.
 
 ## 3. Reglas de diseño (iguales a las del atlas)
 
@@ -84,6 +86,12 @@ hacia la frente) y Postpineal (3, hacia la nuca). Vista desde arriba de la cabez
 | `pineal_derecho` | Publicada (30 nov). 2.º intento |
 | `pineal_izquierdo` | Publicada (30 nov). 2.º intento: el imán salía hacia la nuca |
 | `pineal_pineal` | Publicada (30 nov) |
+| `hipofisis_derecho` / `_izquierdo` | Publicadas (30 nov). Pág. 43, círculo con aro 2. La roja, 2.º intento (salía en el Tálamo) |
+| `tiroides_derecho` / `_izquierdo` | Publicadas (30 nov). Pág. 45, punto 5. La izquierda, 2.º intento (gemela de la derecha) |
+| `cerebelo_derecho` / `_izquierdo` | Publicadas (30 nov). Pág. 41, punto 4. El izquierdo, 2.º intento (gemelo del derecho) |
+| `bulbo_derecho` / `_izquierdo` | Publicadas (30 nov). Pág. 41, punto 1: negro en el aro, rojo debajo |
+| `recto_derecho` / `_izquierdo` | Publicadas (30 nov). Pág. 53, punto 8 |
+| `vejiga_izquierda` | Publicada (30 nov). Gemela de `vejiga_derecha` |
 
 ChatGPT a veces entrega 4:3 en lugar de 3:2: `formato_lamina_atlas.sh` deja 1000 px de ancho sin
 deformar (1000×667 o 1000×750, las dos medidas que ya usa el atlas). Para variar solo el imán de una

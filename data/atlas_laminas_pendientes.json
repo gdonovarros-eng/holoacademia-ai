@@ -96,6 +96,126 @@
       "punto": "exactamente en el mismo lugar que el círculo de la primera referencia: centro de la coronilla, en la línea media, sobre la línea que une las dos orejas. El círculo partido orientado igual que en la lámina «Parietal – Parietal» (segunda referencia): mitad roja a la izquierda de la imagen y negra a la derecha",
       "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
       "funcion": "Corresponde a la glándula pineal, que regula los ritmos de sueño y vigilia mediante la melatonina. Se relaciona con el descanso y el equilibrio hormonal."
+    },
+    {
+      "archivo": "hipofisis_derecho",
+      "titulo": "HIPÓFISIS",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg",
+      "manual_punto": "el círculo con aro número 2 (Hipófisis) de la lámina «Frente»",
+      "estilo": ["laringe_derecha.jpg", "hipotalamo_derecho.jpg"],
+      "vista": "rostro masculino de frente, de la coronilla al mentón, frente despejada, fondo neutro; cráneo y cerebro translúcidos sutiles con la hipófisis pequeña marcada detrás de la frente, en la línea media",
+      "punto": "en la frente, en la línea media, en la parte alta de la frente: más o menos a un tercio de la distancia entre el nacimiento del cabello y el entrecejo (más cerca del cabello que de las cejas); centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media de la frente, en su parte alta, más cerca del nacimiento del cabello que del entrecejo.",
+      "funcion": "Corresponde a la hipófisis, glándula que coordina el sistema hormonal. Se relaciona con el crecimiento, el metabolismo y el equilibrio de las demás glándulas."
+    },
+    {
+      "archivo": "hipofisis_izquierdo",
+      "titulo": "HIPÓFISIS",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg",
+      "manual_punto": "el círculo con aro número 2 (Hipófisis) de la lámina «Frente»",
+      "estilo": ["laringe_derecha.jpg", "hipotalamo_derecho.jpg"],
+      "vista": "rostro masculino de frente, de la coronilla al mentón, frente despejada, fondo neutro; cráneo y cerebro translúcidos sutiles con la hipófisis pequeña marcada detrás de la frente, en la línea media",
+      "punto": "en la frente, en la línea media, en la parte alta de la frente: más o menos a un tercio de la distancia entre el nacimiento del cabello y el entrecejo (más cerca del cabello que de las cejas); centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media de la frente, en su parte alta, más cerca del nacimiento del cabello que del entrecejo.",
+      "funcion": "Corresponde a la hipófisis, glándula que coordina el sistema hormonal. Se relaciona con el crecimiento, el metabolismo y el equilibrio de las demás glándulas."
+    },
+    {
+      "archivo": "tiroides_derecho",
+      "titulo": "TIROIDES DERECHA",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg",
+      "manual_punto": "el círculo NEGRO número 5 (Tiroides) de la lámina «Cuello»",
+      "estilo": ["laringe_derecha.jpg", "timo_izquierdo.jpg"],
+      "vista": "cuello y parte alta del pecho de un hombre de frente, del mentón a las clavículas; glándula tiroides translúcida (forma de mariposa) sobre la tráquea, en la parte baja del cuello",
+      "punto": "en la parte baja del cuello, sobre el lóbulo DERECHO de la tiroides, a un lado de la tráquea y un poco por encima de la clavícula. Es el lado derecho DE LA PERSONA: en la foto de frente queda a la IZQUIERDA de la imagen",
+      "ubicacion": "En la parte baja del cuello, a un lado de la tráquea, sobre el lóbulo derecho de la tiroides, un poco por encima de la clavícula.",
+      "funcion": "Corresponde a la glándula tiroides, que regula el metabolismo y la energía del cuerpo. Se relaciona con la temperatura, el peso y el ritmo del organismo."
+    },
+    {
+      "archivo": "tiroides_izquierdo",
+      "titulo": "TIROIDES IZQUIERDA",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg",
+      "manual_punto": "el círculo ROJO número 5 (Tiroides) de la lámina «Cuello»",
+      "estilo": ["laringe_derecha.jpg", "timo_izquierdo.jpg"],
+      "vista": "cuello y parte alta del pecho de un hombre de frente, del mentón a las clavículas; glándula tiroides translúcida (forma de mariposa) sobre la tráquea, en la parte baja del cuello",
+      "punto": "en la parte baja del cuello, sobre el lóbulo IZQUIERDO de la tiroides, a un lado de la tráquea y un poco por encima de la clavícula. Es el lado izquierdo DE LA PERSONA: en la foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "En la parte baja del cuello, a un lado de la tráquea, sobre el lóbulo izquierdo de la tiroides, un poco por encima de la clavícula.",
+      "funcion": "Corresponde a la glándula tiroides, que regula el metabolismo y la energía del cuerpo. Se relaciona con la temperatura, el peso y el ritmo del organismo."
+    },
+    {
+      "archivo": "cerebelo_derecho",
+      "titulo": "CEREBELO DERECHO",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
+      "manual_punto": "el círculo NEGRO número 4 (Cerebelo) de la lámina «Cráneo trasero»",
+      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; cerebelo translúcido en la parte baja de la parte posterior del cráneo",
+      "punto": "en la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas y por encima de la nuca, unos 3 cm a la DERECHA de la línea media. Es el lado derecho DE LA PERSONA: en una foto por detrás queda también a la DERECHA de la imagen",
+      "ubicacion": "En la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas, del lado derecho.",
+      "funcion": "Corresponde al cerebelo, que coordina el equilibrio, la postura y la precisión de los movimientos."
+    },
+    {
+      "archivo": "cerebelo_izquierdo",
+      "titulo": "CEREBELO IZQUIERDO",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
+      "manual_punto": "el círculo ROJO número 4 (Cerebelo) de la lámina «Cráneo trasero»",
+      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; cerebelo translúcido en la parte baja de la parte posterior del cráneo",
+      "punto": "en la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas y por encima de la nuca, unos 3 cm a la IZQUIERDA de la línea media. Es el lado izquierdo DE LA PERSONA: en una foto por detrás queda también a la IZQUIERDA de la imagen",
+      "ubicacion": "En la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas, del lado izquierdo.",
+      "funcion": "Corresponde al cerebelo, que coordina el equilibrio, la postura y la precisión de los movimientos."
+    },
+    {
+      "archivo": "recto_derecho",
+      "titulo": "RECTO",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg",
+      "manual_punto": "el círculo NEGRO número 8 (Recto) de la lámina «Pelvis trasera»",
+      "estilo": ["sacro_derecho.jpg", "bazo_derecho.jpg"],
+      "vista": "espalda baja y cadera de un hombre vistas por detrás, con un bóxer deportivo negro largo que cubre todos los glúteos (como en la primera referencia); sacro, coxis y recto translúcidos",
+      "punto": "sobre el bóxer, en la línea media, a la altura de la punta del coxis (debajo del sacro), justo donde empieza la separación entre los glúteos; centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media, a la altura de la punta del coxis, donde empieza la separación de los glúteos.",
+      "funcion": "Corresponde al recto, la parte final del intestino grueso. Se relaciona con la evacuación y la salud digestiva baja."
+    },
+    {
+      "archivo": "recto_izquierdo",
+      "titulo": "RECTO",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg",
+      "manual_punto": "el círculo ROJO número 8 (Recto) de la lámina «Pelvis trasera», que está justo debajo del círculo negro 8",
+      "estilo": ["sacro_derecho.jpg", "bazo_derecho.jpg"],
+      "vista": "espalda baja y cadera de un hombre vistas por detrás, con un bóxer deportivo negro largo que cubre todos los glúteos (como en la primera referencia); sacro, coxis y recto translúcidos",
+      "punto": "sobre el bóxer, en la línea media, justo DEBAJO de la punta del coxis, ya en el inicio de la separación entre los glúteos; centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media, justo debajo de la punta del coxis, en el inicio de la separación de los glúteos.",
+      "funcion": "Corresponde al recto, la parte final del intestino grueso. Se relaciona con la evacuación y la salud digestiva baja."
+    },
+    {
+      "archivo": "bulbo_derecho",
+      "titulo": "BULBO",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
+      "manual_punto": "el círculo con aro número 1 (Bulbo) de la lámina «Cráneo trasero» (el de ARRIBA de los dos números 1)",
+      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; tronco cerebral y bulbo raquídeo translúcidos en la base del cráneo",
+      "punto": "en la línea media de la parte posterior de la cabeza, en la base del cráneo, aproximadamente a la altura del lóbulo de las orejas, por encima de la nuca; centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media de la parte posterior de la cabeza, en la base del cráneo, a la altura del lóbulo de las orejas.",
+      "funcion": "Corresponde al bulbo raquídeo, que controla funciones automáticas como la respiración, el ritmo cardiaco y la presión arterial."
+    },
+    {
+      "archivo": "bulbo_izquierdo",
+      "titulo": "BULBO",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
+      "manual_punto": "el círculo ROJO número 1 (Bulbo) de la lámina «Cráneo trasero» (el de ABAJO, entre los dos círculos 4)",
+      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; tronco cerebral y bulbo raquídeo translúcidos en la base del cráneo",
+      "punto": "en la línea media de la nuca, un poco más ABAJO que la base del cráneo, a la misma altura que el cerebelo (por debajo del lóbulo de las orejas), justo donde termina el cráneo y empieza el cuello; centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media de la nuca, justo donde termina el cráneo y empieza el cuello.",
+      "funcion": "Corresponde al bulbo raquídeo, que controla funciones automáticas como la respiración, el ritmo cardiaco y la presión arterial."
     }
   ]
 }
