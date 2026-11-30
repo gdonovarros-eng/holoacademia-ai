@@ -52,8 +52,32 @@ DOBLE_EXTRA = (
 
 
 def referencias(f: dict) -> list[Path]:
-    """Primero las láminas de estilo del atlas; al final la página del manual con la posición."""
+    """Gemela: solo la lámina madre. Nueva: las láminas de estilo y al final la página del manual."""
+    if f.get("base"):
+        for carpeta in (SALIDA, ATLAS):
+            p = carpeta / f"{f['base']}.jpg"
+            if p.exists():
+                return [p]
+        sys.exit(f"No encuentro la lámina madre {f['base']}.jpg (apruébala primero).")
     return [ATLAS / n for n in f["estilo"]] + [ROOT / f["manual"]]
+
+
+def armar_prompt_gemela(f: dict) -> str:
+    """Lámina gemela de una ya aprobada: mismo todo, cambia el imán (y el lado si es «espejo»)."""
+    subtitulo, instruccion, marcador = IMANES[f["iman"]]
+    if f["cambio"] == "espejo":
+        donde = (f"y se coloca {f['punto']}: es el REFLEJO EXACTO, a la misma altura y a la misma "
+                 "distancia de la línea media, de donde estaba el círculo de la lámina adjunta")
+    else:
+        donde = "en el MISMO lugar exacto donde estaba el círculo de la lámina adjunta"
+    extra = DOBLE_EXTRA if f["iman"] == "doble" else ""
+    return f"""Te adjunto una lámina aprobada de mi Atlas Biomagnético. Genera su lámina gemela, en la misma proporción horizontal 3:2: copia IDÉNTICA (misma persona, misma foto, mismo encuadre, misma anatomía translúcida, mismo panel, mismos íconos y misma tipografía) cambiando SOLO esto:
+- El círculo de la foto pasa a ser {marcador}, {donde}.
+- Título: «{f["titulo"]}»
+- Subtítulo: «{subtitulo}» con ese mismo círculo debajo.
+- «UBICACIÓN:» {f["ubicacion"]}
+- «INSTRUCCIÓN:» {instruccion}{extra}
+La función queda igual. Si el ícono de la instrucción es un círculo con + o −, cámbialo por una diana roja. No cambies nada más; copia los textos al pie de la letra, con acentos."""
 
 
 def leer_clave() -> str:
@@ -69,12 +93,14 @@ def leer_clave() -> str:
 
 
 def armar_prompt(f: dict) -> str:
+    if f.get("base"):
+        return armar_prompt_gemela(f)
     subtitulo, instruccion, marcador = IMANES[f["iman"]]
     n_estilo = len(f["estilo"])
     return f"""Te adjunto {n_estilo + 1} imágenes. Las {n_estilo} primeras son láminas de mi Atlas Biomagnético: úsalas SOLO como referencia de ESTILO. La última es una página de mi manual: úsala SOLO como referencia de la POSICIÓN del punto ({f["manual_punto"]}); no copies su estilo 3D ni sus números.
 
 Genera UNA lámina nueva con EXACTAMENTE el mismo estilo que las láminas del atlas:
-formato horizontal; mitad izquierda: fotografía realista de estudio sobre fondo neutro, piel natural, con la anatomía interna translúcida superpuesta de forma realista; mitad derecha: panel blanco con textos en español.
+formato horizontal en proporción 3:2 (más ancho que alto, como 1536×1024); mitad izquierda: fotografía realista de estudio sobre fondo neutro, piel natural, con la anatomía interna translúcida superpuesta de forma realista; mitad derecha: panel blanco con textos en español.
 
 FOTO (mitad izquierda): {f["vista"]}.
 Un único marcador: {marcador}, del tamaño de un imán pequeño, colocado {f["punto"]}. Debe quedar en el mismo lugar que el punto indicado en la página del manual.

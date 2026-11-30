@@ -7,7 +7,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg",
       "manual_punto": "el círculo ROJO número 1 (Útero) de la lámina «Pelvis femenina y periné»",
-      "estilo": ["vagina_izquierda.jpg", "bazo_derecho.jpg"],
+      "estilo": [
+        "vagina_izquierda.jpg",
+        "bazo_derecho.jpg"
+      ],
       "vista": "abdomen femenino de frente, de las costillas a medio muslo, con un short deportivo negro de tiro alto que cubre toda la pelvis (como el short de la página del manual); útero, trompas y ovarios translúcidos dibujados en la pelvis, vistos a través del short",
       "punto": "sobre el short, en la línea media del cuerpo, justo por debajo de la cintura del short, sobre el cuerpo del útero y por encima del hueso púbico; centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media del bajo vientre, justo por encima del pubis, sobre la proyección del útero.",
@@ -19,7 +22,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg",
       "manual_punto": "el círculo con aro número 6 (Timo) de la lámina «Tórax»",
-      "estilo": ["bazo_derecho.jpg", "vagina_izquierda.jpg"],
+      "estilo": [
+        "bazo_derecho.jpg",
+        "vagina_izquierda.jpg"
+      ],
       "vista": "torso masculino de frente, del cuello al abdomen alto, sin camisa; timo translúcido dibujado detrás de la parte alta del esternón",
       "punto": "sobre el esternón, en la línea media, un poco por debajo del mango del esternón (la parte alta del esternón, entre las clavículas y la altura de las tetillas), centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media del pecho, sobre la parte alta del esternón, un poco por debajo del mango del esternón.",
@@ -31,7 +37,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg",
       "manual_punto": "el círculo con aro número 2 (Pineal) de la lámina «Cráneo – Coronilla»",
-      "estilo": ["parietal_parietal.jpg", "bazo_derecho.jpg"],
+      "estilo": [
+        "parietal_parietal.jpg",
+        "bazo_derecho.jpg"
+      ],
       "vista": "cabeza vista desde arriba, igual que en la lámina de estilo «Parietal – Parietal»: coronilla al centro, frente hacia abajo de la imagen, cabello corto oscuro",
       "punto": "en la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo; entre el punto Prepineal (hacia la frente) y el Postpineal (hacia la nuca), centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
@@ -43,7 +52,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg",
       "manual_punto": "el círculo NEGRO número 1 (Útero) de la lámina «Pelvis femenina y periné», que está justo encima del círculo rojo 1",
-      "estilo": ["utero_izquierdo.jpg", "bazo_derecho.jpg"],
+      "estilo": [
+        "utero_izquierdo.jpg",
+        "bazo_derecho.jpg"
+      ],
       "vista": "la MISMA foto que la primera lámina de referencia (abdomen femenino de frente con short deportivo negro de tiro alto, útero, trompas y ovarios translúcidos)",
       "punto": "sobre el short, en la línea media del cuerpo, sobre el cuerpo del útero, un poco MÁS ARRIBA que el círculo rojo de la primera referencia (más cerca de la cintura del short); centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media del bajo vientre, justo por encima del pubis, sobre la proyección del útero.",
@@ -55,7 +67,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg",
       "manual_punto": "el círculo con aro número 6 (Timo) de la lámina «Tórax»",
-      "estilo": ["timo_izquierdo.jpg", "bazo_derecho.jpg"],
+      "estilo": [
+        "timo_izquierdo.jpg",
+        "bazo_derecho.jpg"
+      ],
       "vista": "la MISMA foto que la primera lámina de referencia (torso masculino de frente con el timo translúcido detrás de la parte alta del esternón)",
       "punto": "exactamente en el mismo lugar que el círculo rojo de la primera referencia: sobre el esternón, en la línea media, un poco por debajo del mango del esternón",
       "ubicacion": "En la línea media del pecho, sobre la parte alta del esternón, un poco por debajo del mango del esternón.",
@@ -67,7 +82,10 @@
       "iman": "doble",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg",
       "manual_punto": "el círculo con aro número 6 (Timo) de la lámina «Tórax»",
-      "estilo": ["timo_izquierdo.jpg", "parietal_parietal.jpg"],
+      "estilo": [
+        "timo_izquierdo.jpg",
+        "parietal_parietal.jpg"
+      ],
       "vista": "la MISMA foto que la primera lámina de referencia (torso masculino de frente con el timo translúcido detrás de la parte alta del esternón)",
       "punto": "exactamente en el mismo lugar que el círculo de la primera referencia: sobre el esternón, en la línea media, un poco por debajo del mango del esternón. Como la foto es de frente, el lado izquierdo de la persona queda a la DERECHA de la imagen: la mitad roja va hacia la derecha de la imagen y la negra hacia la izquierda",
       "ubicacion": "En la línea media del pecho, sobre la parte alta del esternón, un poco por debajo del mango del esternón.",
@@ -79,7 +97,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg",
       "manual_punto": "el círculo con aro número 2 (Pineal) de la lámina «Cráneo – Coronilla»",
-      "estilo": ["pineal_derecho.jpg", "parietal_parietal.jpg"],
+      "estilo": [
+        "pineal_derecho.jpg",
+        "parietal_parietal.jpg"
+      ],
       "vista": "la MISMA foto que la primera lámina de referencia (cabeza vista desde arriba, frente hacia abajo de la imagen, cerebro translúcido realista)",
       "punto": "exactamente en el mismo lugar que el círculo negro de la primera referencia: centro de la coronilla, en la línea media, sobre la línea que une las dos orejas",
       "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
@@ -91,7 +112,10 @@
       "iman": "doble",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg",
       "manual_punto": "el círculo con aro número 2 (Pineal) de la lámina «Cráneo – Coronilla»",
-      "estilo": ["pineal_derecho.jpg", "parietal_parietal.jpg"],
+      "estilo": [
+        "pineal_derecho.jpg",
+        "parietal_parietal.jpg"
+      ],
       "vista": "la MISMA foto que la primera lámina de referencia (cabeza vista desde arriba, frente hacia abajo de la imagen, cerebro translúcido realista)",
       "punto": "exactamente en el mismo lugar que el círculo de la primera referencia: centro de la coronilla, en la línea media, sobre la línea que une las dos orejas. El círculo partido orientado igual que en la lámina «Parietal – Parietal» (segunda referencia): mitad roja a la izquierda de la imagen y negra a la derecha",
       "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
@@ -103,7 +127,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg",
       "manual_punto": "el círculo con aro número 2 (Hipófisis) de la lámina «Frente»",
-      "estilo": ["laringe_derecha.jpg", "hipotalamo_derecho.jpg"],
+      "estilo": [
+        "laringe_derecha.jpg",
+        "hipotalamo_derecho.jpg"
+      ],
       "vista": "rostro masculino de frente, de la coronilla al mentón, frente despejada, fondo neutro; cráneo y cerebro translúcidos sutiles con la hipófisis pequeña marcada detrás de la frente, en la línea media",
       "punto": "en la frente, en la línea media, en la parte alta de la frente: más o menos a un tercio de la distancia entre el nacimiento del cabello y el entrecejo (más cerca del cabello que de las cejas); centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media de la frente, en su parte alta, más cerca del nacimiento del cabello que del entrecejo.",
@@ -115,7 +142,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg",
       "manual_punto": "el círculo con aro número 2 (Hipófisis) de la lámina «Frente»",
-      "estilo": ["laringe_derecha.jpg", "hipotalamo_derecho.jpg"],
+      "estilo": [
+        "laringe_derecha.jpg",
+        "hipotalamo_derecho.jpg"
+      ],
       "vista": "rostro masculino de frente, de la coronilla al mentón, frente despejada, fondo neutro; cráneo y cerebro translúcidos sutiles con la hipófisis pequeña marcada detrás de la frente, en la línea media",
       "punto": "en la frente, en la línea media, en la parte alta de la frente: más o menos a un tercio de la distancia entre el nacimiento del cabello y el entrecejo (más cerca del cabello que de las cejas); centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media de la frente, en su parte alta, más cerca del nacimiento del cabello que del entrecejo.",
@@ -127,7 +157,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg",
       "manual_punto": "el círculo NEGRO número 5 (Tiroides) de la lámina «Cuello»",
-      "estilo": ["laringe_derecha.jpg", "timo_izquierdo.jpg"],
+      "estilo": [
+        "laringe_derecha.jpg",
+        "timo_izquierdo.jpg"
+      ],
       "vista": "cuello y parte alta del pecho de un hombre de frente, del mentón a las clavículas; glándula tiroides translúcida (forma de mariposa) sobre la tráquea, en la parte baja del cuello",
       "punto": "en la parte baja del cuello, sobre el lóbulo DERECHO de la tiroides, a un lado de la tráquea y un poco por encima de la clavícula. Es el lado derecho DE LA PERSONA: en la foto de frente queda a la IZQUIERDA de la imagen",
       "ubicacion": "En la parte baja del cuello, a un lado de la tráquea, sobre el lóbulo derecho de la tiroides, un poco por encima de la clavícula.",
@@ -139,7 +172,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg",
       "manual_punto": "el círculo ROJO número 5 (Tiroides) de la lámina «Cuello»",
-      "estilo": ["laringe_derecha.jpg", "timo_izquierdo.jpg"],
+      "estilo": [
+        "laringe_derecha.jpg",
+        "timo_izquierdo.jpg"
+      ],
       "vista": "cuello y parte alta del pecho de un hombre de frente, del mentón a las clavículas; glándula tiroides translúcida (forma de mariposa) sobre la tráquea, en la parte baja del cuello",
       "punto": "en la parte baja del cuello, sobre el lóbulo IZQUIERDO de la tiroides, a un lado de la tráquea y un poco por encima de la clavícula. Es el lado izquierdo DE LA PERSONA: en la foto de frente queda a la DERECHA de la imagen",
       "ubicacion": "En la parte baja del cuello, a un lado de la tráquea, sobre el lóbulo izquierdo de la tiroides, un poco por encima de la clavícula.",
@@ -151,7 +187,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
       "manual_punto": "el círculo NEGRO número 4 (Cerebelo) de la lámina «Cráneo trasero»",
-      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "estilo": [
+        "cervical_2da_axis.jpg",
+        "sacro_derecho.jpg"
+      ],
       "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; cerebelo translúcido en la parte baja de la parte posterior del cráneo",
       "punto": "en la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas y por encima de la nuca, unos 3 cm a la DERECHA de la línea media. Es el lado derecho DE LA PERSONA: en una foto por detrás queda también a la DERECHA de la imagen",
       "ubicacion": "En la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas, del lado derecho.",
@@ -163,7 +202,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
       "manual_punto": "el círculo ROJO número 4 (Cerebelo) de la lámina «Cráneo trasero»",
-      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "estilo": [
+        "cervical_2da_axis.jpg",
+        "sacro_derecho.jpg"
+      ],
       "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; cerebelo translúcido en la parte baja de la parte posterior del cráneo",
       "punto": "en la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas y por encima de la nuca, unos 3 cm a la IZQUIERDA de la línea media. Es el lado izquierdo DE LA PERSONA: en una foto por detrás queda también a la IZQUIERDA de la imagen",
       "ubicacion": "En la parte baja de la parte posterior de la cabeza, sobre el cerebelo, por debajo de la altura de las orejas, del lado izquierdo.",
@@ -175,7 +217,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg",
       "manual_punto": "el círculo NEGRO número 8 (Recto) de la lámina «Pelvis trasera»",
-      "estilo": ["sacro_derecho.jpg", "bazo_derecho.jpg"],
+      "estilo": [
+        "sacro_derecho.jpg",
+        "bazo_derecho.jpg"
+      ],
       "vista": "espalda baja y cadera de un hombre vistas por detrás, con un bóxer deportivo negro largo que cubre todos los glúteos (como en la primera referencia); sacro, coxis y recto translúcidos",
       "punto": "sobre el bóxer, en la línea media, a la altura de la punta del coxis (debajo del sacro), justo donde empieza la separación entre los glúteos; centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media, a la altura de la punta del coxis, donde empieza la separación de los glúteos.",
@@ -187,7 +232,10 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg",
       "manual_punto": "el círculo ROJO número 8 (Recto) de la lámina «Pelvis trasera», que está justo debajo del círculo negro 8",
-      "estilo": ["sacro_derecho.jpg", "bazo_derecho.jpg"],
+      "estilo": [
+        "sacro_derecho.jpg",
+        "bazo_derecho.jpg"
+      ],
       "vista": "espalda baja y cadera de un hombre vistas por detrás, con un bóxer deportivo negro largo que cubre todos los glúteos (como en la primera referencia); sacro, coxis y recto translúcidos",
       "punto": "sobre el bóxer, en la línea media, justo DEBAJO de la punta del coxis, ya en el inicio de la separación entre los glúteos; centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media, justo debajo de la punta del coxis, en el inicio de la separación de los glúteos.",
@@ -199,7 +247,10 @@
       "iman": "negro",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
       "manual_punto": "el círculo con aro número 1 (Bulbo) de la lámina «Cráneo trasero» (el de ARRIBA de los dos números 1)",
-      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "estilo": [
+        "cervical_2da_axis.jpg",
+        "sacro_derecho.jpg"
+      ],
       "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; tronco cerebral y bulbo raquídeo translúcidos en la base del cráneo",
       "punto": "en la línea media de la parte posterior de la cabeza, en la base del cráneo, aproximadamente a la altura del lóbulo de las orejas, por encima de la nuca; centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media de la parte posterior de la cabeza, en la base del cráneo, a la altura del lóbulo de las orejas.",
@@ -211,11 +262,1097 @@
       "iman": "rojo",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg",
       "manual_punto": "el círculo ROJO número 1 (Bulbo) de la lámina «Cráneo trasero» (el de ABAJO, entre los dos círculos 4)",
-      "estilo": ["cervical_2da_axis.jpg", "sacro_derecho.jpg"],
+      "estilo": [
+        "cervical_2da_axis.jpg",
+        "sacro_derecho.jpg"
+      ],
       "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; tronco cerebral y bulbo raquídeo translúcidos en la base del cráneo",
       "punto": "en la línea media de la nuca, un poco más ABAJO que la base del cráneo, a la misma altura que el cerebelo (por debajo del lóbulo de las orejas), justo donde termina el cráneo y empieza el cuello; centrado, sin desplazarlo a ningún lado",
       "ubicacion": "En la línea media de la nuca, justo donde termina el cráneo y empieza el cuello.",
       "funcion": "Corresponde al bulbo raquídeo, que controla funciones automáticas como la respiración, el ritmo cardiaco y la presión arterial."
+    },
+    {
+      "archivo": "temporal_derecho",
+      "titulo": "TEMPORAL DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 3 (Temporal) de la lámina «Cráneo lateral», en la cabeza que mira a la derecha",
+      "estilo": [
+        "hipotalamo_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cabeza de un hombre de perfil mostrando su lado DERECHO (la cara mira hacia la derecha de la imagen), cabello corto, oreja visible; hueso temporal y cerebro translúcidos sutiles",
+      "punto": "sobre el hueso temporal, unos 2 a 3 cm por encima de la parte alta de la oreja y ligeramente hacia adelante",
+      "ubicacion": "Sobre el hueso temporal derecho, unos 2 a 3 cm por encima de la oreja, ligeramente hacia adelante.",
+      "funcion": "Corresponde al hueso y lóbulo temporal, relacionados con la audición, la memoria y el lenguaje.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "oido_derecho",
+      "titulo": "OÍDO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 7 (Oído) de la lámina «Cráneo lateral», en la cabeza que mira a la derecha",
+      "estilo": [
+        "hipotalamo_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cabeza de un hombre de perfil mostrando su lado DERECHO (la cara mira hacia la derecha de la imagen), cabello corto, oreja bien visible; conducto auditivo y oído interno translúcidos sutiles",
+      "punto": "justo en la entrada del oído, sobre el conducto auditivo, en el centro de la oreja",
+      "ubicacion": "En la entrada del oído derecho, sobre el conducto auditivo.",
+      "funcion": "Corresponde al oído, órgano de la audición y del equilibrio.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "parotida_derecho",
+      "titulo": "PARÓTIDA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo con aro número 17 (Parótida) de la lámina «Cráneo lateral», en la cabeza que mira a la derecha",
+      "estilo": [
+        "hipotalamo_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cabeza de un hombre de perfil mostrando su lado DERECHO (la cara mira hacia la derecha de la imagen), cabello corto, oreja y mandíbula visibles; glándula parótida translúcida delante de la oreja",
+      "punto": "delante del lóbulo de la oreja, sobre la rama de la mandíbula, a la altura de la parte baja de la oreja",
+      "ubicacion": "Delante del lóbulo de la oreja derecha, sobre la rama de la mandíbula.",
+      "funcion": "Corresponde a la glándula parótida, la glándula salival más grande, que produce saliva para la digestión.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "sien_derecho",
+      "titulo": "SIEN DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 12 (Sien) de la lámina «Cráneo lateral», en la cabeza que mira a la derecha",
+      "estilo": [
+        "hipotalamo_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cabeza de un hombre de perfil mostrando su lado DERECHO (la cara mira hacia la derecha de la imagen), cabello corto, ojo y oreja visibles",
+      "punto": "en la sien, entre el extremo exterior del ojo y la oreja, a la altura de la ceja, más cerca del ojo que de la oreja",
+      "ubicacion": "En la sien derecha, entre el ojo y la oreja, a la altura de la ceja.",
+      "funcion": "Corresponde a la región de la sien, relacionada con la tensión de la cabeza y la circulación de la zona temporal.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "lengua_izquierdo",
+      "titulo": "LENGUA",
+      "iman": "rojo",
+      "manual_punto": "el círculo con aro número 11 (Lengua) de la lámina «Rostro», el del lado izquierdo de la persona (a la derecha de la imagen)",
+      "estilo": [
+        "laringe_derecha.jpg",
+        "hipofisis_derecho.jpg"
+      ],
+      "vista": "rostro de un hombre de frente, de la frente al cuello, boca cerrada; lengua y boca translúcidas sutiles",
+      "punto": "en la mejilla baja del lado IZQUIERDO de la persona (a la DERECHA de la imagen), a la altura de la boca, unos 3 a 4 cm hacia afuera de la comisura de los labios, sobre el borde de la mandíbula",
+      "ubicacion": "En la mejilla baja izquierda, a la altura de la boca, unos 3 a 4 cm hacia afuera de la comisura.",
+      "funcion": "Corresponde a la lengua, que interviene en el gusto, la masticación, la deglución y el habla.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0044.jpg"
+    },
+    {
+      "archivo": "ojo_derecho",
+      "titulo": "OJO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 2 (Ojo) de la lámina «Rostro»",
+      "estilo": [
+        "laringe_derecha.jpg",
+        "hipofisis_derecho.jpg"
+      ],
+      "vista": "rostro de un hombre de frente, de la frente a la barbilla, con los ojos CERRADOS y expresión relajada",
+      "punto": "sobre el párpado cerrado del ojo DERECHO de la persona (a la IZQUIERDA de la imagen), en el centro del ojo",
+      "ubicacion": "Sobre el párpado cerrado del ojo derecho, en el centro del ojo.",
+      "funcion": "Corresponde al ojo, órgano de la vista.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0044.jpg"
+    },
+    {
+      "archivo": "pomulo_derecho",
+      "titulo": "PÓMULO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 7 (Pómulo) de la lámina «Rostro»",
+      "estilo": [
+        "laringe_derecha.jpg",
+        "hipofisis_derecho.jpg"
+      ],
+      "vista": "rostro de un hombre de frente, de la frente a la barbilla; hueso cigomático (pómulo) translúcido sutil",
+      "punto": "sobre el pómulo DERECHO de la persona (a la IZQUIERDA de la imagen), en la parte más saliente del hueso del pómulo, por debajo y hacia afuera del ojo",
+      "ubicacion": "Sobre el pómulo derecho, en la parte más saliente del hueso, por debajo y hacia afuera del ojo.",
+      "funcion": "Corresponde al hueso malar o pómulo, relacionado con los senos de la cara y la zona de la mejilla.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0044.jpg"
+    },
+    {
+      "archivo": "plexo_cervical_derecho",
+      "titulo": "PLEXO CERVICAL DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 11 (Plexo cervical) de la lámina «Cuello»",
+      "estilo": [
+        "tiroides_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cuello, hombros y parte alta del pecho de un hombre de frente; nervios del cuello translúcidos sutiles",
+      "punto": "en la base del cuello del lado DERECHO de la persona (a la IZQUIERDA de la imagen), en el hueco por encima de la clavícula, hacia el hombro",
+      "ubicacion": "En la base del cuello del lado derecho, en el hueco por encima de la clavícula, hacia el hombro.",
+      "funcion": "Corresponde al plexo cervical, red de nervios que da sensibilidad y movimiento al cuello y a parte de los hombros.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg"
+    },
+    {
+      "archivo": "esternocleidomastoideo_derecho",
+      "titulo": "ESTERNOCLEIDOMASTOIDEO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 7 (Esternocleidomastoideo) de la lámina «Cuello»",
+      "estilo": [
+        "tiroides_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cuello de un hombre de frente, con la cabeza ligeramente girada, del mentón a las clavículas; músculo esternocleidomastoideo translúcido marcado a cada lado del cuello",
+      "punto": "sobre el músculo esternocleidomastoideo del lado DERECHO de la persona (a la IZQUIERDA de la imagen), a media altura del costado del cuello",
+      "ubicacion": "Sobre el músculo esternocleidomastoideo derecho, a media altura del costado del cuello.",
+      "funcion": "Corresponde al músculo esternocleidomastoideo, que gira e inclina la cabeza.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg"
+    },
+    {
+      "archivo": "paratiroides_derecho",
+      "titulo": "PARATIROIDES DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 6 (Paratiroides) de la lámina «Cuello»",
+      "estilo": [
+        "tiroides_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cuello de un hombre de frente, del mentón a las clavículas; tiroides y paratiroides translúcidas sutiles",
+      "punto": "en la parte alta del costado del cuello del lado DERECHO de la persona (a la IZQUIERDA de la imagen), justo por debajo del ángulo de la mandíbula",
+      "ubicacion": "En la parte alta del cuello, lado derecho, justo por debajo del ángulo de la mandíbula.",
+      "funcion": "Corresponde a las glándulas paratiroides, que regulan el calcio en la sangre y los huesos.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg"
+    },
+    {
+      "archivo": "nervio_vago_derecho",
+      "titulo": "NERVIO VAGO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 9 (Nervio vago) de la lámina «Cuello»",
+      "estilo": [
+        "tiroides_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "cuello de un hombre de frente, del mentón a las clavículas; nervio vago y vasos del cuello translúcidos sutiles",
+      "punto": "en el costado del cuello del lado DERECHO de la persona (a la IZQUIERDA de la imagen), en la mitad baja del cuello, junto al borde delantero del músculo esternocleidomastoideo",
+      "ubicacion": "En el costado derecho del cuello, mitad baja, junto al borde delantero del esternocleidomastoideo.",
+      "funcion": "Corresponde al nervio vago, que regula funciones automáticas como el ritmo cardiaco, la respiración y la digestión.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg"
+    },
+    {
+      "archivo": "supraespinoso_izquierdo",
+      "titulo": "SUPRAESPINOSO IZQUIERDO",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 4 (Supraespinoso) de la lámina «Nuca»",
+      "estilo": [
+        "cervical_2da_axis.jpg",
+        "cerebelo_derecho.jpg"
+      ],
+      "vista": "nuca, cuello y hombros de un hombre vistos por detrás; músculo supraespinoso y escápula translúcidos sutiles",
+      "punto": "sobre la parte alta del hombro IZQUIERDO de la persona (por detrás, queda a la IZQUIERDA de la imagen), en el músculo por encima de la escápula, a medio camino entre el cuello y el hombro",
+      "ubicacion": "En la parte alta del hombro izquierdo, por encima de la escápula, entre el cuello y el hombro.",
+      "funcion": "Corresponde al músculo supraespinoso, que ayuda a levantar el brazo y estabiliza el hombro.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0046.jpg"
+    },
+    {
+      "archivo": "interciliar_derecho",
+      "titulo": "INTERCILIAR",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 4 (Interciliar) de la lámina «Frente»",
+      "estilo": [
+        "hipofisis_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "rostro de un hombre de frente, de la coronilla al mentón, frente despejada",
+      "punto": "en el entrecejo, justo entre las dos cejas, en la línea media; centrado",
+      "ubicacion": "En el entrecejo, justo entre las dos cejas, en la línea media.",
+      "funcion": "Corresponde a la zona del entrecejo, relacionada con los senos frontales y la tensión de la frente.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg"
+    },
+    {
+      "archivo": "occipital_derecho",
+      "titulo": "OCCIPITAL DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 3 (Occipital) de la lámina «Cráneo trasero»",
+      "estilo": [
+        "cerebelo_derecho.jpg",
+        "cervical_2da_axis.jpg"
+      ],
+      "vista": "cabeza de un hombre vista por detrás, cabello corto oscuro, nuca y hombros; hueso occipital y cerebro translúcidos sutiles",
+      "punto": "en la parte posterior de la cabeza, sobre el hueso occipital, a la altura de la parte alta de las orejas, unos 3 cm a la DERECHA de la línea media (en una foto por detrás, también a la DERECHA de la imagen)",
+      "ubicacion": "En la parte posterior de la cabeza, sobre el hueso occipital, a la altura de la parte alta de las orejas, del lado derecho.",
+      "funcion": "Corresponde al lóbulo occipital, donde se procesa la visión.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0041.jpg"
+    },
+    {
+      "archivo": "postpineal_derecho",
+      "titulo": "POSTPINEAL",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 3 (Postpineal) de la lámina «Cráneo – Coronilla»",
+      "estilo": [
+        "pineal_derecho.jpg",
+        "parietal_parietal.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: cabeza vista desde arriba, frente hacia abajo de la imagen, cerebro translúcido realista",
+      "punto": "en la línea media de la cabeza, unos 3 a 4 cm por DETRÁS del centro de la coronilla (hacia la nuca, es decir, hacia ARRIBA de la imagen); centrado",
+      "ubicacion": "En la línea media de la cabeza, unos 3 a 4 cm por detrás del centro de la coronilla, hacia la nuca.",
+      "funcion": "Corresponde a la zona posterior a la glándula pineal, en la parte alta y trasera del cerebro.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg"
+    },
+    {
+      "archivo": "talamo_derecho",
+      "titulo": "TÁLAMO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 1 (Tálamo) de la lámina «Frente», el que está justo debajo del círculo rojo 1",
+      "estilo": [
+        "hipofisis_derecho.jpg",
+        "laringe_derecha.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: rostro de un hombre de frente con el cerebro translúcido sutil en la frente",
+      "punto": "en la línea media de la frente, justo en el nacimiento del cabello, por ENCIMA del punto de la hipófisis de la primera referencia; centrado",
+      "ubicacion": "En la línea media de la frente, justo en el nacimiento del cabello.",
+      "funcion": "Corresponde al tálamo, centro del cerebro que distribuye la información de los sentidos.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg"
+    },
+    {
+      "archivo": "uretero_derecho",
+      "titulo": "URÉTER DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 20 (Uretero) de la lámina «Abdomen»",
+      "estilo": [
+        "vejiga_derecha.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del pecho bajo a la cadera, con bóxer negro; riñones, uréteres y vejiga translúcidos",
+      "punto": "sobre el uréter DERECHO de la persona (a la IZQUIERDA de la imagen), a la altura del ombligo, unos 5 cm hacia afuera del ombligo",
+      "ubicacion": "A la altura del ombligo, unos 5 cm a la derecha, sobre el uréter derecho.",
+      "funcion": "Corresponde al uréter, el conducto que lleva la orina del riñón a la vejiga.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "ciego_derecho",
+      "titulo": "CIEGO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 23 (Ciego) de la lámina «Abdomen»",
+      "estilo": [
+        "vejiga_derecha.jpg",
+        "apendice.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del pecho bajo a la cadera, con bóxer negro; intestino grueso translúcido con el ciego y el apéndice en la parte baja derecha",
+      "punto": "en la parte baja DERECHA del abdomen de la persona (a la IZQUIERDA de la imagen), sobre el ciego, por encima de la ingle y hacia adentro de la cadera",
+      "ubicacion": "En la parte baja derecha del abdomen, sobre el ciego, por encima de la ingle.",
+      "funcion": "Corresponde al ciego, el inicio del intestino grueso, donde se une con el intestino delgado.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "valvula_ileocecal_derecho",
+      "titulo": "VÁLVULA ILEOCECAL",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 22 (Válvula ileocecal) de la lámina «Abdomen»",
+      "estilo": [
+        "vejiga_derecha.jpg",
+        "apendice.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del pecho bajo a la cadera, con bóxer negro; intestino delgado y grueso translúcidos con la unión ileocecal en la parte baja derecha",
+      "punto": "en la parte baja DERECHA del abdomen de la persona (a la IZQUIERDA de la imagen), sobre la unión del intestino delgado con el grueso, un poco por encima y hacia adentro del ciego, entre el ombligo y la cadera",
+      "ubicacion": "En la parte baja derecha del abdomen, entre el ombligo y la cadera, sobre la unión del intestino delgado con el grueso.",
+      "funcion": "Corresponde a la válvula ileocecal, que regula el paso del contenido del intestino delgado al grueso.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "punta_de_pancreas_derecho",
+      "titulo": "PUNTA DE PÁNCREAS",
+      "iman": "negro",
+      "manual_punto": "el círculo con aro número 15 (Punta de páncreas) de la lámina «Abdomen»",
+      "estilo": [
+        "cabeza_de_pancreas_derecho.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del pecho al ombligo; páncreas y bazo translúcidos",
+      "punto": "en la parte alta IZQUIERDA del abdomen de la persona (a la DERECHA de la imagen), justo por debajo del borde de las costillas, sobre la punta (cola) del páncreas, cerca del bazo",
+      "ubicacion": "En la parte alta izquierda del abdomen, justo por debajo de las costillas, sobre la punta del páncreas.",
+      "funcion": "Corresponde a la punta del páncreas, glándula que produce enzimas digestivas e insulina.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "ligamento_hepatico_derecho",
+      "titulo": "LIGAMENTO HEPÁTICO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 4 (Ligamento hepático) de la lámina «Abdomen»",
+      "estilo": [
+        "higado_derecho.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del pecho al ombligo; hígado translúcido en la parte alta derecha",
+      "punto": "en la parte alta DERECHA del abdomen de la persona (a la IZQUIERDA de la imagen), justo por debajo del borde de las costillas, sobre el borde inferior del hígado",
+      "ubicacion": "En la parte alta derecha del abdomen, justo por debajo de las costillas, sobre el borde inferior del hígado.",
+      "funcion": "Corresponde a los ligamentos que sostienen el hígado en su lugar.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "ligamento_pancreatico_derecho",
+      "titulo": "LIGAMENTO PANCREÁTICO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 16 (Ligamento pancreático) de la lámina «Abdomen»",
+      "estilo": [
+        "cabeza_de_pancreas_derecho.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del pecho al ombligo; páncreas translúcido",
+      "punto": "unos 3 cm a la DERECHA de la línea media de la persona (a la IZQUIERDA de la imagen) y unos 5 cm por encima del ombligo",
+      "ubicacion": "Unos 5 cm por encima del ombligo, ligeramente a la derecha de la línea media.",
+      "funcion": "Corresponde a los ligamentos y tejidos que sostienen el páncreas.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "sigmoides_derecho",
+      "titulo": "SIGMOIDES",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 29 (Sigmoides) de la lámina «Abdomen»",
+      "estilo": [
+        "vejiga_derecha.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "abdomen de un hombre de frente, del ombligo a la cadera, con bóxer negro; intestino grueso translúcido con el colon sigmoides en la parte baja izquierda",
+      "punto": "en la parte baja del abdomen, ligeramente a la IZQUIERDA de la línea media de la persona (a la DERECHA de la imagen), por encima del borde del bóxer, sobre el colon sigmoides",
+      "ubicacion": "En la parte baja del abdomen, ligeramente a la izquierda de la línea media, sobre el colon sigmoides.",
+      "funcion": "Corresponde al colon sigmoides, el último tramo del intestino grueso antes del recto.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "vejiga_media_izquierdo",
+      "titulo": "VEJIGA MEDIA",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 30 (Vejiga media) de la lámina «Abdomen»",
+      "estilo": [
+        "vejiga_izquierda.jpg",
+        "utero_izquierdo.jpg"
+      ],
+      "vista": "abdomen bajo y pelvis de un hombre de frente, con un bóxer negro largo; vejiga translúcida en la pelvis",
+      "punto": "sobre el bóxer, en la línea media, sobre la vejiga, justo por encima del hueso púbico; centrado",
+      "ubicacion": "En la línea media, sobre la vejiga, justo por encima del pubis.",
+      "funcion": "Corresponde a la vejiga, que almacena la orina hasta su expulsión.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "escapula_derecho",
+      "titulo": "ESCÁPULA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 7 (Escápula) de la lámina «Espalda»",
+      "estilo": [
+        "rinon_rinon.jpg",
+        "espina_de_la_escapula_derecha.jpg"
+      ],
+      "vista": "espalda de un hombre vista por detrás, de los hombros a la cintura; escápulas y costillas translúcidas",
+      "punto": "sobre el centro de la escápula DERECHA de la persona (en una foto por detrás, a la DERECHA de la imagen)",
+      "ubicacion": "Sobre el centro de la escápula derecha (omóplato).",
+      "funcion": "Corresponde a la escápula u omóplato, hueso que une el brazo con el tronco por la espalda.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0051.jpg"
+    },
+    {
+      "archivo": "cava_derecho",
+      "titulo": "CAVA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 2 (Cava) de la lámina «Espalda»",
+      "estilo": [
+        "rinon_rinon.jpg",
+        "espina_de_la_escapula_derecha.jpg"
+      ],
+      "vista": "espalda de un hombre vista por detrás, de los hombros a la cintura; columna y vasos grandes translúcidos sutiles",
+      "punto": "en la parte alta de la espalda, unos 2 cm a la DERECHA de la columna de la persona (por detrás, a la DERECHA de la imagen), a la altura de la parte media de las escápulas",
+      "ubicacion": "En la parte alta de la espalda, junto a la columna del lado derecho, a la altura media de las escápulas.",
+      "funcion": "Corresponde a la vena cava, que devuelve la sangre al corazón.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0051.jpg"
+    },
+    {
+      "archivo": "ciatico_derecho",
+      "titulo": "CIÁTICO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 5 (Ciático) de la lámina «Piernas», vista posterior",
+      "estilo": [
+        "femur_posterior_derecho.jpg",
+        "hueco_popliteo_derecho.jpg"
+      ],
+      "vista": "parte trasera de las piernas de un hombre, de la cintura a las rodillas, con un short deportivo negro; nervio ciático translúcido bajando por el muslo",
+      "punto": "en la parte trasera del muslo DERECHO de la persona (por detrás, a la DERECHA de la imagen), en el centro, justo por debajo del pliegue del glúteo",
+      "ubicacion": "En la parte trasera del muslo derecho, en el centro, justo por debajo del glúteo.",
+      "funcion": "Corresponde al nervio ciático, el más largo del cuerpo, que da movimiento y sensibilidad a la pierna.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0056.jpg"
+    },
+    {
+      "archivo": "tensor_fascia_lata_derecho",
+      "titulo": "TENSOR FASCIA LATA DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 4 (Tensor fascia lata) de la lámina «Piernas», vista frontal",
+      "estilo": [
+        "cadera_derecha.jpg",
+        "femur_posterior_derecho.jpg"
+      ],
+      "vista": "cadera y muslos de un hombre de frente, con un short deportivo negro; músculo tensor de la fascia lata translúcido en la cara externa de la cadera",
+      "punto": "en la cara EXTERNA de la cadera y el inicio del muslo DERECHO de la persona (a la IZQUIERDA de la imagen), a la altura del borde del short",
+      "ubicacion": "En la cara externa de la cadera y el inicio del muslo derecho.",
+      "funcion": "Corresponde al músculo tensor de la fascia lata, que estabiliza la cadera y la rodilla al caminar.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0056.jpg"
+    },
+    {
+      "archivo": "nervio_inguinal_derecho",
+      "titulo": "NERVIO INGUINAL DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 8 (Nervio inguinal) de la lámina «Pelvis delantera»",
+      "estilo": [
+        "cadera_derecha.jpg",
+        "vejiga_derecha.jpg"
+      ],
+      "vista": "abdomen bajo, pelvis y parte alta de los muslos de un hombre de frente, con un short deportivo negro largo; nervios de la ingle translúcidos",
+      "punto": "sobre el short, en la ingle DERECHA de la persona (a la IZQUIERDA de la imagen), entre la línea media y la cadera, a la altura del pliegue de la ingle",
+      "ubicacion": "En la ingle derecha, entre la línea media y la cadera.",
+      "funcion": "Corresponde al nervio inguinal, que da sensibilidad a la ingle y la parte alta del muslo.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0052.jpg"
+    },
+    {
+      "archivo": "trocanter_mayor_derecho",
+      "titulo": "TROCÁNTER MAYOR DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 11 (Trocánter mayor) de la lámina «Pelvis delantera»",
+      "estilo": [
+        "cadera_derecha.jpg",
+        "femur_posterior_derecho.jpg"
+      ],
+      "vista": "cadera y muslos de un hombre de frente, con un short deportivo negro largo; pelvis y fémur translúcidos",
+      "punto": "en la cara EXTERNA de la cadera DERECHA de la persona (a la IZQUIERDA de la imagen), sobre el trocánter mayor (la saliente del hueso del muslo), por debajo de la cresta de la cadera",
+      "ubicacion": "En la cara externa de la cadera derecha, sobre el trocánter mayor del fémur.",
+      "funcion": "Corresponde al trocánter mayor del fémur, donde se insertan los músculos que mueven la cadera.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0052.jpg"
+    },
+    {
+      "archivo": "coxis_derecho",
+      "titulo": "COXIS",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 6 (Coxis) de la lámina «Pelvis trasera»",
+      "estilo": [
+        "recto_derecho.jpg",
+        "sacro_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: espalda baja y cadera de un hombre por detrás con bóxer deportivo negro largo; sacro y coxis translúcidos",
+      "punto": "sobre el bóxer, sobre el coxis, ligeramente a la DERECHA de la línea media (por detrás, a la DERECHA de la imagen), un poco por encima del punto del recto de la primera referencia",
+      "ubicacion": "Sobre el coxis, ligeramente a la derecha de la línea media.",
+      "funcion": "Corresponde al coxis, el extremo final de la columna vertebral.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg"
+    },
+    {
+      "archivo": "ovario_derecho",
+      "titulo": "OVARIO DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 6 (Ovario) de la lámina «Pelvis femenina y periné»",
+      "estilo": [
+        "utero_izquierdo.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: abdomen femenino de frente con short deportivo negro de tiro alto; útero, trompas y ovarios translúcidos",
+      "punto": "sobre el short, sobre el ovario DERECHO de la persona (a la IZQUIERDA de la imagen), a la altura de la cintura del short, hacia la cadera",
+      "ubicacion": "En el bajo vientre derecho, sobre el ovario, hacia la cadera.",
+      "funcion": "Corresponde al ovario, glándula que produce los óvulos y hormonas femeninas.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg"
+    },
+    {
+      "archivo": "trompa_derecho",
+      "titulo": "TROMPA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 5 (Trompa) de la lámina «Pelvis femenina y periné»",
+      "estilo": [
+        "utero_izquierdo.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: abdomen femenino de frente con short deportivo negro de tiro alto; útero, trompas y ovarios translúcidos",
+      "punto": "sobre el short, sobre la trompa de Falopio DERECHA de la persona (a la IZQUIERDA de la imagen), entre el útero y el ovario derecho, un poco más hacia el centro que el ovario",
+      "ubicacion": "En el bajo vientre derecho, sobre la trompa de Falopio, entre el útero y el ovario.",
+      "funcion": "Corresponde a la trompa de Falopio, que conduce el óvulo del ovario al útero.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg"
+    },
+    {
+      "archivo": "uretra_derecho",
+      "titulo": "URETRA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 3 (Uretra) de la lámina «Pelvis femenina y periné»",
+      "estilo": [
+        "utero_izquierdo.jpg",
+        "trompa_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: abdomen bajo femenino de frente con short deportivo negro de tiro alto; vejiga y uretra translúcidas",
+      "punto": "sobre el short, en la línea media, exactamente a MITAD DE CAMINO entre la cintura del short y la entrepierna (más abajo que el punto del útero de la primera referencia, pero LEJOS de la entrepierna); centrado",
+      "ubicacion": "En la línea media, a la altura del hueso púbico, sobre la uretra.",
+      "funcion": "Corresponde a la uretra, el conducto que lleva la orina de la vejiga al exterior.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg"
+    },
+    {
+      "archivo": "muneca_derecho",
+      "titulo": "MUÑECA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 8 (Muñeca anterior) de la lámina «Brazos»",
+      "estilo": [
+        "dorso_mano_derecha.jpg",
+        "indice_derecho.jpg"
+      ],
+      "vista": "antebrazo y mano DERECHOS de una persona, con la palma hacia arriba; huesos de la muñeca translúcidos",
+      "punto": "en la cara interna (lado de la palma) de la muñeca derecha, en el centro del pliegue de la muñeca",
+      "ubicacion": "En la cara interna de la muñeca derecha, en el centro del pliegue.",
+      "funcion": "Corresponde a la muñeca, articulación que une la mano con el antebrazo.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0055.jpg"
+    },
+    {
+      "archivo": "esternon_derecho",
+      "titulo": "ESTERNÓN",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 7 (Esternón) de la lámina «Tórax»",
+      "estilo": [
+        "timo_izquierdo.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: torso masculino de frente con la anatomía del pecho translúcida",
+      "punto": "sobre el esternón, en la línea media, a media altura del esternón, a la altura de las tetillas, más abajo que el punto del timo de la primera referencia; centrado",
+      "ubicacion": "Sobre el esternón, en la línea media, a la altura de las tetillas.",
+      "funcion": "Corresponde al esternón, el hueso central del pecho que protege el corazón.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg"
+    },
+    {
+      "archivo": "mediastino_derecho",
+      "titulo": "MEDIASTINO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 5 (Mediastino) de la lámina «Tórax»",
+      "estilo": [
+        "timo_izquierdo.jpg",
+        "bazo_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: torso masculino de frente con la anatomía del pecho translúcida",
+      "punto": "sobre la parte alta del esternón, en la línea media, justo por debajo del mango del esternón, un poco por ENCIMA del punto del timo de la primera referencia; centrado",
+      "ubicacion": "En la línea media del pecho, justo por debajo del mango del esternón.",
+      "funcion": "Corresponde al mediastino, el espacio central del tórax donde están el corazón, la tráquea y el esófago.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg"
+    },
+    {
+      "archivo": "pericardio_izquierdo",
+      "titulo": "PERICARDIO",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 16 (Pericardio) de la lámina «Tórax»",
+      "estilo": [
+        "timo_izquierdo.jpg",
+        "corazon_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: torso masculino de frente con corazón y pulmones translúcidos",
+      "punto": "en el pecho IZQUIERDO de la persona (a la DERECHA de la imagen), por debajo y hacia afuera de la tetilla izquierda, sobre la punta del corazón",
+      "ubicacion": "En el pecho izquierdo, por debajo y hacia afuera de la tetilla, sobre la punta del corazón.",
+      "funcion": "Corresponde al pericardio, la membrana que envuelve y protege el corazón.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg"
+    },
+    {
+      "archivo": "cardias_izquierdo",
+      "titulo": "CARDIAS",
+      "iman": "rojo",
+      "manual_punto": "el círculo NEGRO número 12 (Cardias) de la lámina «Tórax» (la posición; aquí va con imán rojo)",
+      "estilo": [
+        "timo_izquierdo.jpg",
+        "estomago_derecho.jpg"
+      ],
+      "vista": "torso masculino de frente, del pecho al ombligo; esófago y estómago translúcidos",
+      "punto": "justo por debajo de la punta del esternón, ligeramente a la IZQUIERDA de la línea media de la persona (a la DERECHA de la imagen), sobre la entrada del estómago",
+      "ubicacion": "Justo por debajo del esternón, ligeramente a la izquierda, sobre la entrada del estómago.",
+      "funcion": "Corresponde al cardias, la válvula que une el esófago con el estómago.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg"
+    },
+    {
+      "archivo": "temporal_izquierdo",
+      "base": "temporal_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "TEMPORAL IZQUIERDO",
+      "punto": "en el lado IZQUIERDO de la cabeza: refleja la foto completa como en un espejo para mostrar el perfil IZQUIERDO (la cara mira hacia la IZQUIERDA de la imagen) y deja el círculo en el mismo punto, ahora sobre el hueso temporal izquierdo",
+      "ubicacion": "Sobre el hueso temporal izquierdo, unos 2 a 3 cm por encima de la oreja, ligeramente hacia adelante."
+    },
+    {
+      "archivo": "parotida_izquierdo",
+      "base": "parotida_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PARÓTIDA IZQUIERDA",
+      "punto": "en el lado IZQUIERDO de la cara: refleja la foto completa como en un espejo para mostrar el perfil IZQUIERDO (la cara mira hacia la IZQUIERDA de la imagen) y deja el círculo en el mismo punto, delante del lóbulo de la oreja izquierda",
+      "ubicacion": "Delante del lóbulo de la oreja izquierda, sobre la rama de la mandíbula."
+    },
+    {
+      "archivo": "lengua_derecho",
+      "base": "lengua_izquierdo",
+      "cambio": "espejo",
+      "iman": "negro",
+      "titulo": "LENGUA",
+      "punto": "en la mejilla baja DERECHA de la persona, que en esta foto de frente queda a la IZQUIERDA de la imagen",
+      "ubicacion": "En la mejilla baja derecha, a la altura de la boca, unos 3 a 4 cm hacia afuera de la comisura."
+    },
+    {
+      "archivo": "ojo_izquierdo",
+      "base": "ojo_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "OJO IZQUIERDO",
+      "punto": "sobre el párpado cerrado del ojo IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "Sobre el párpado cerrado del ojo izquierdo, en el centro del ojo."
+    },
+    {
+      "archivo": "plexo_cervical_izquierdo",
+      "base": "plexo_cervical_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PLEXO CERVICAL IZQUIERDO",
+      "punto": "en la base del cuello del lado IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen, en el hueco por encima de la clavícula",
+      "ubicacion": "En la base del cuello del lado izquierdo, en el hueco por encima de la clavícula, hacia el hombro."
+    },
+    {
+      "archivo": "paratiroides_izquierdo",
+      "base": "paratiroides_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PARATIROIDES IZQUIERDA",
+      "punto": "en la parte alta del cuello del lado IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen, justo por debajo del ángulo de la mandíbula y SOBRE la piel del cuello",
+      "ubicacion": "En la parte alta del cuello, lado izquierdo, justo por debajo del ángulo de la mandíbula."
+    },
+    {
+      "archivo": "occipital_izquierdo",
+      "base": "occipital_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "OCCIPITAL IZQUIERDO",
+      "punto": "sobre el hueso occipital del lado IZQUIERDO de la persona; como la foto es por detrás, queda a la IZQUIERDA de la imagen",
+      "ubicacion": "En la parte posterior de la cabeza, sobre el hueso occipital, a la altura de la parte alta de las orejas, del lado izquierdo."
+    },
+    {
+      "archivo": "esternocleidomastoideo_izquierdo",
+      "base": "esternocleidomastoideo_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "ESTERNOCLEIDOMASTOIDEO IZQUIERDO",
+      "punto": "sobre el músculo esternocleidomastoideo del lado IZQUIERDO de la persona: refleja la foto completa como en un espejo (la cabeza ahora girada hacia el otro lado) y deja el círculo en el mismo punto del músculo izquierdo, que queda a la DERECHA de la imagen",
+      "ubicacion": "Sobre el músculo esternocleidomastoideo izquierdo, a media altura del costado del cuello."
+    },
+    {
+      "archivo": "escapula_izquierdo",
+      "base": "escapula_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "ESCÁPULA IZQUIERDA",
+      "punto": "sobre el centro de la escápula IZQUIERDA de la persona; como la foto es por detrás, queda a la IZQUIERDA de la imagen",
+      "ubicacion": "Sobre el centro de la escápula izquierda (omóplato)."
+    },
+    {
+      "archivo": "esternon_izquierdo",
+      "base": "esternon_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "ESTERNÓN",
+      "punto": "",
+      "ubicacion": "Sobre el esternón, en la línea media, a la altura de las tetillas."
+    },
+    {
+      "archivo": "ovario_izquierdo",
+      "base": "ovario_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "OVARIO IZQUIERDO",
+      "punto": "sobre el short, sobre el ovario IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen, hacia la cadera",
+      "ubicacion": "En el bajo vientre izquierdo, sobre el ovario, hacia la cadera."
+    },
+    {
+      "archivo": "muneca_izquierdo",
+      "base": "muneca_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "MUÑECA IZQUIERDA",
+      "punto": "en la cara interna de la muñeca de la mano IZQUIERDA: refleja la foto completa como en un espejo para que sea la mano izquierda con la palma hacia arriba, y deja el círculo en el centro del pliegue de la muñeca",
+      "ubicacion": "En la cara interna de la muñeca izquierda, en el centro del pliegue."
+    },
+    {
+      "archivo": "uretero_izquierdo",
+      "base": "uretero_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "URÉTER IZQUIERDO",
+      "punto": "a la altura del ombligo, unos 5 cm hacia el lado IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "A la altura del ombligo, unos 5 cm a la izquierda, sobre el uréter izquierdo."
+    },
+    {
+      "archivo": "punta_de_pancreas_izquierdo",
+      "base": "punta_de_pancreas_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "PUNTA DE PÁNCREAS",
+      "punto": "",
+      "ubicacion": "En la parte alta izquierda del abdomen, justo por debajo de las costillas, sobre la punta del páncreas."
+    },
+    {
+      "archivo": "coxis_izquierdo",
+      "base": "coxis_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "COXIS",
+      "punto": "sobre el coxis, ligeramente a la IZQUIERDA de la línea media de la persona; como la foto es por detrás, queda a la IZQUIERDA de la imagen",
+      "ubicacion": "Sobre el coxis, ligeramente a la izquierda de la línea media."
+    },
+    {
+      "archivo": "ciatico_izquierdo",
+      "base": "ciatico_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "CIÁTICO IZQUIERDO",
+      "punto": "en la parte trasera del muslo IZQUIERDO de la persona; como la foto es por detrás, queda a la IZQUIERDA de la imagen; el nervio ciático translúcido también pasa a ese muslo",
+      "ubicacion": "En la parte trasera del muslo izquierdo, en el centro, justo por debajo del glúteo."
+    },
+    {
+      "archivo": "nervio_inguinal_izquierdo",
+      "base": "nervio_inguinal_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "NERVIO INGUINAL IZQUIERDO",
+      "punto": "en la ingle IZQUIERDA de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "En la ingle izquierda, entre la línea media y la cadera."
+    },
+    {
+      "archivo": "cava_izquierdo",
+      "base": "cava_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "CAVA",
+      "punto": "junto a la columna del lado IZQUIERDO de la persona; como la foto es por detrás, queda a la IZQUIERDA de la imagen",
+      "ubicacion": "En la parte alta de la espalda, junto a la columna del lado izquierdo, a la altura media de las escápulas."
+    },
+    {
+      "archivo": "amigdala_cerebral_derecho",
+      "titulo": "AMÍGDALA CEREBRAL",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 2 (Amígdala cerebral) de la lámina «Cráneo lateral», en la cabeza que mira a la derecha",
+      "estilo": [
+        "temporal_derecho.jpg",
+        "hipotalamo_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: cabeza de un hombre de perfil mostrando su lado DERECHO con el cerebro translúcido",
+      "punto": "en la parte alta del lado de la cabeza, por encima y ligeramente por delante del punto temporal de la primera referencia, cerca de la parte alta de la cabeza (unos 6 a 7 cm por encima de la oreja)",
+      "ubicacion": "En la parte alta del lado derecho de la cabeza, unos 6 a 7 cm por encima de la oreja.",
+      "funcion": "Corresponde a la amígdala cerebral, relacionada con las emociones, el miedo y la memoria emocional.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "preauricular_derecho",
+      "titulo": "PREAURICULAR DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 14 (Preauricular) de la lámina «Cráneo lateral», en la cabeza que mira a la derecha",
+      "estilo": [
+        "oido_derecho.jpg",
+        "parotida_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: cabeza de un hombre de perfil mostrando su lado DERECHO",
+      "punto": "justo DELANTE de la oreja, a la altura del conducto auditivo, sobre la piel entre la oreja y la mejilla (un poco por delante del punto del oído de la primera referencia)",
+      "ubicacion": "Justo delante de la oreja derecha, a la altura del conducto auditivo.",
+      "funcion": "Corresponde a la zona preauricular, delante de la oreja, relacionada con la articulación de la mandíbula y el oído.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "temporooccipital_izquierdo",
+      "titulo": "TEMPOROOCCIPITAL",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 8 (Temporoccipital) de la lámina «Cráneo lateral», en la cabeza que mira a la izquierda",
+      "estilo": [
+        "temporal_izquierdo.jpg",
+        "occipital_izquierdo.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: cabeza de un hombre de perfil mostrando su lado IZQUIERDO (la cara mira hacia la izquierda de la imagen)",
+      "punto": "por DETRÁS y por encima de la oreja izquierda, entre el hueso temporal y el occipital, a la altura de la parte alta de la oreja",
+      "ubicacion": "Detrás y por encima de la oreja izquierda, entre el hueso temporal y el occipital.",
+      "funcion": "Corresponde a la zona de unión entre los lóbulos temporal y occipital, relacionada con la audición y la visión.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0042.jpg"
+    },
+    {
+      "archivo": "ceja_derecho",
+      "titulo": "CEJA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 10 (Ceja) de la lámina «Frente»",
+      "estilo": [
+        "interciliar_derecho.jpg",
+        "hipofisis_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: rostro de un hombre de frente",
+      "punto": "sobre la ceja DERECHA de la persona (a la IZQUIERDA de la imagen), en la mitad exterior de la ceja",
+      "ubicacion": "Sobre la ceja derecha, en su mitad exterior.",
+      "funcion": "Corresponde a la zona de la ceja, relacionada con los senos frontales y la región del ojo.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg"
+    },
+    {
+      "archivo": "frontal_derecho",
+      "titulo": "FRONTAL DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 7 (Frontal DER) de la lámina «Frente»",
+      "estilo": [
+        "interciliar_derecho.jpg",
+        "hipofisis_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: rostro de un hombre de frente, frente despejada; hueso frontal translúcido sutil",
+      "punto": "en la frente del lado DERECHO de la persona (a la IZQUIERDA de la imagen), a media altura de la frente y unos 4 a 5 cm hacia afuera de la línea media, por encima de la ceja",
+      "ubicacion": "En la frente del lado derecho, a media altura, unos 4 a 5 cm hacia afuera de la línea media.",
+      "funcion": "Corresponde al hueso y lóbulo frontal derecho, relacionados con la concentración y la planificación.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg"
+    },
+    {
+      "archivo": "supraciliar_derecho",
+      "titulo": "SUPRACILIAR",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 3 (Supraciliar) de la lámina «Frente»",
+      "estilo": [
+        "interciliar_derecho.jpg",
+        "hipofisis_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: rostro de un hombre de frente",
+      "punto": "en la línea media de la frente, unos 2 cm por ENCIMA del entrecejo (más arriba que el punto interciliar de la primera referencia); centrado",
+      "ubicacion": "En la línea media de la frente, unos 2 cm por encima del entrecejo.",
+      "funcion": "Corresponde a la zona por encima de las cejas, relacionada con los senos frontales.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0043.jpg"
+    },
+    {
+      "archivo": "maxilar_superior_derecho",
+      "titulo": "MAXILAR SUPERIOR DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 10 (Maxilar superior DER) de la lámina «Rostro»",
+      "estilo": [
+        "pomulo_derecho.jpg",
+        "lengua_izquierdo.jpg"
+      ],
+      "vista": "rostro de un hombre de frente, de la frente a la barbilla; hueso maxilar translúcido sutil",
+      "punto": "sobre el maxilar superior DERECHO de la persona (a la IZQUIERDA de la imagen), entre la nariz y el pómulo, a la altura de la base de la nariz",
+      "ubicacion": "Sobre el maxilar superior derecho, entre la nariz y el pómulo, a la altura de la base de la nariz.",
+      "funcion": "Corresponde al maxilar superior, hueso que sostiene los dientes de arriba y forma el piso de la órbita y los senos maxilares.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0044.jpg"
+    },
+    {
+      "archivo": "angina_derecho",
+      "titulo": "ANGINA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 3 (Angina) de la lámina «Cuello»",
+      "estilo": [
+        "tiroides_derecho.jpg",
+        "paratiroides_derecho.jpg"
+      ],
+      "vista": "cuello de un hombre de frente, del mentón a las clavículas; amígdalas y garganta translúcidas sutiles",
+      "punto": "en la parte alta del cuello del lado DERECHO de la persona (a la IZQUIERDA de la imagen), justo por debajo de la mandíbula, entre el ángulo de la mandíbula y la línea media",
+      "ubicacion": "En la parte alta del cuello del lado derecho, justo por debajo de la mandíbula, sobre la zona de las amígdalas.",
+      "funcion": "Corresponde a la zona de las amígdalas de la garganta (anginas), relacionada con las defensas de la garganta.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg"
+    },
+    {
+      "archivo": "hueco_de_la_garganta_derecho",
+      "titulo": "HUECO DE LA GARGANTA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 2 (Hueco de la garganta) de la lámina «Cuello»",
+      "estilo": [
+        "tiroides_derecho.jpg",
+        "timo_izquierdo.jpg"
+      ],
+      "vista": "cuello y parte alta del pecho de un hombre de frente; tráquea translúcida sutil",
+      "punto": "en el hueco de la base del cuello, justo por encima del esternón y entre las dos clavículas, en la línea media; centrado",
+      "ubicacion": "En el hueco de la base del cuello, justo por encima del esternón, entre las clavículas.",
+      "funcion": "Corresponde a la zona del hueco supraesternal, sobre la tráquea, relacionada con la garganta y la respiración.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0045.jpg"
+    },
+    {
+      "archivo": "cervical_3_derecho",
+      "titulo": "CERVICAL 3",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 2 (Cervical 3 – 4) de la lámina «Nuca»",
+      "estilo": [
+        "cervical_2da_axis.jpg",
+        "supraespinoso_izquierdo.jpg"
+      ],
+      "vista": "nuca y cuello de un hombre vistos por detrás; vértebras cervicales translúcidas",
+      "punto": "en la línea media de la nuca, sobre la tercera vértebra cervical, a media altura entre la base del cráneo y la base del cuello; centrado",
+      "ubicacion": "En la línea media de la nuca, sobre la tercera vértebra cervical.",
+      "funcion": "Corresponde a la tercera vértebra cervical, en la parte media del cuello.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0046.jpg"
+    },
+    {
+      "archivo": "peritoneo_derecho",
+      "titulo": "PERITONEO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 25 (Peritoneo) de la lámina «Tórax»",
+      "estilo": [
+        "higado_derecho.jpg",
+        "timo_izquierdo.jpg"
+      ],
+      "vista": "torso de un hombre de frente, del pecho al ombligo; membranas abdominales translúcidas sutiles",
+      "punto": "en la parte baja del pecho del lado DERECHO de la persona (a la IZQUIERDA de la imagen), sobre el borde de las últimas costillas, a medio camino entre la línea media y el costado",
+      "ubicacion": "En el borde de las últimas costillas del lado derecho, entre la línea media y el costado.",
+      "funcion": "Corresponde al peritoneo, la membrana que recubre el interior del abdomen y sus órganos.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg"
+    },
+    {
+      "archivo": "saco_de_douglas_derecho",
+      "titulo": "SACO DE DOUGLAS",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 4 (Saco de Douglas) de la lámina «Pelvis trasera»",
+      "estilo": [
+        "coxis_derecho.jpg",
+        "sacro_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: espalda baja y cadera de un hombre por detrás con bóxer deportivo negro largo; sacro translúcido",
+      "punto": "sobre el bóxer, en la parte baja del sacro, unos 3 cm a la DERECHA de la línea media (por detrás, a la DERECHA de la imagen), entre el sacro y el glúteo derecho",
+      "ubicacion": "En la parte baja del sacro, unos 3 cm a la derecha de la línea media.",
+      "funcion": "Corresponde al saco de Douglas, el fondo de la cavidad pélvica entre el recto y los órganos de delante.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg"
+    },
+    {
+      "archivo": "cuello_de_femur_derecho",
+      "titulo": "CUELLO DE FÉMUR DERECHO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 10 (Cuello de fémur) de la lámina «Pelvis delantera»",
+      "estilo": [
+        "trocanter_mayor_derecho.jpg",
+        "cadera_derecha.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: cadera y muslos de un hombre de frente con short deportivo negro largo; pelvis y fémur translúcidos",
+      "punto": "sobre el cuello del fémur DERECHO de la persona (a la IZQUIERDA de la imagen), un poco hacia adentro y por debajo del trocánter mayor, a la altura de la ingle",
+      "ubicacion": "Sobre el cuello del fémur derecho, por dentro del trocánter mayor, a la altura de la ingle.",
+      "funcion": "Corresponde al cuello del fémur, la parte del hueso del muslo que se une con la cadera.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0052.jpg"
+    },
+    {
+      "archivo": "femoral_izquierdo",
+      "titulo": "FEMORAL",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 13 (Femoral) de la lámina «Pelvis delantera»",
+      "estilo": [
+        "nervio_inguinal_derecho.jpg",
+        "cadera_derecha.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: abdomen bajo, pelvis y muslos de un hombre de frente con short deportivo negro largo; arteria y vena femorales translúcidas",
+      "punto": "sobre el short, en la parte alta del muslo del lado DERECHO de la persona (a la IZQUIERDA de la imagen), justo por debajo de la cintura del short, sobre los vasos femorales",
+      "ubicacion": "En la parte alta del muslo derecho, justo por debajo de la cintura, sobre los vasos femorales.",
+      "funcion": "Corresponde a la arteria y la vena femorales, los grandes vasos que llevan la sangre a la pierna.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0052.jpg"
+    },
+    {
+      "archivo": "rama_isquiatica_izquierdo",
+      "titulo": "RAMA ISQUIÁTICA",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 7 (Rama isquiática) de la lámina «Pelvis trasera»",
+      "estilo": [
+        "coxis_derecho.jpg",
+        "sacro_derecho.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: espalda baja y cadera de un hombre por detrás con bóxer deportivo negro largo; pelvis translúcida",
+      "punto": "sobre el bóxer, en la parte baja del glúteo IZQUIERDO de la persona (por detrás, a la IZQUIERDA de la imagen), sobre la rama del isquion, unos 4 cm a la izquierda de la línea media",
+      "ubicacion": "En la parte baja del glúteo izquierdo, sobre la rama del isquion.",
+      "funcion": "Corresponde a la rama del isquion, el hueso de la pelvis sobre el que nos sentamos.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0053.jpg"
+    },
+    {
+      "archivo": "palma_derecho",
+      "titulo": "PALMA DERECHA",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 10 (Palma) de la lámina «Brazos»",
+      "estilo": [
+        "muneca_derecho.jpg",
+        "dorso_mano_derecha.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: mano DERECHA con la palma hacia arriba; huesos de la mano translúcidos",
+      "punto": "en el centro de la palma de la mano derecha",
+      "ubicacion": "En el centro de la palma de la mano derecha.",
+      "funcion": "Corresponde a la palma de la mano.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0055.jpg"
+    },
+    {
+      "archivo": "cuadriceps_izquierdo",
+      "titulo": "CUÁDRICEPS IZQUIERDO",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 3 (Cuádriceps) de la lámina «Piernas», vista frontal",
+      "estilo": [
+        "tensor_fascia_lata_derecho.jpg",
+        "cadera_derecha.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: cadera y muslos de un hombre de frente con short deportivo negro; músculo cuádriceps translúcido",
+      "punto": "en la cara delantera del muslo IZQUIERDO de la persona (a la DERECHA de la imagen), en la parte alta del muslo, justo por debajo del borde del short",
+      "ubicacion": "En la cara delantera del muslo izquierdo, en su parte alta.",
+      "funcion": "Corresponde al músculo cuádriceps, que extiende la rodilla.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0056.jpg"
+    },
+    {
+      "archivo": "mandibula_izquierdo",
+      "titulo": "MANDÍBULA",
+      "iman": "rojo",
+      "manual_punto": "el círculo ROJO número 15 (Mandíbula) de la lámina «Rostro»",
+      "estilo": [
+        "lengua_izquierdo.jpg",
+        "pomulo_derecho.jpg"
+      ],
+      "vista": "rostro de un hombre de frente, de la frente al cuello; mandíbula translúcida sutil",
+      "punto": "en la parte de ABAJO del mentón, en la línea media, sobre el borde inferior de la mandíbula; centrado",
+      "ubicacion": "En la parte de abajo del mentón, en la línea media, sobre el borde inferior de la mandíbula.",
+      "funcion": "Corresponde a la mandíbula, el hueso de la quijada que permite masticar y hablar.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0044.jpg"
+    },
+    {
+      "archivo": "angina_izquierdo",
+      "base": "angina_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "ANGINA IZQUIERDA",
+      "punto": "en la parte alta del cuello del lado IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen, justo por debajo de la mandíbula",
+      "ubicacion": "En la parte alta del cuello del lado izquierdo, justo por debajo de la mandíbula, sobre la zona de las amígdalas."
+    },
+    {
+      "archivo": "hueco_de_la_garganta_izquierdo",
+      "base": "hueco_de_la_garganta_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "HUECO DE LA GARGANTA",
+      "punto": "",
+      "ubicacion": "En el hueco de la base del cuello, justo por encima del esternón, entre las clavículas."
+    },
+    {
+      "archivo": "trompa_izquierdo",
+      "base": "trompa_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "TROMPA IZQUIERDA",
+      "punto": "sobre la trompa de Falopio IZQUIERDA de la persona, que en esta foto de frente queda a la DERECHA de la imagen, entre el útero y el ovario izquierdo",
+      "ubicacion": "En el bajo vientre izquierdo, sobre la trompa de Falopio, entre el útero y el ovario."
+    },
+    {
+      "archivo": "cervical_1_derecho",
+      "titulo": "CERVICAL 1 (ATLAS)",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 1 (Atlas) de la lámina «Nuca»",
+      "estilo": [
+        "cervical_3_derecho.jpg",
+        "cervical_2da_axis.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: nuca y cuello de un hombre vistos por detrás con las vértebras cervicales translúcidas",
+      "punto": "justo en la base del cráneo, a la altura del nacimiento del cabello de la nuca, unos 2 cm a la DERECHA de la línea media (por detrás, a la DERECHA de la imagen), sobre la primera vértebra cervical (atlas)",
+      "ubicacion": "En la base del cráneo, a la altura del nacimiento del cabello, ligeramente a la derecha, sobre la primera vértebra cervical (atlas).",
+      "funcion": "Corresponde al atlas, la primera vértebra cervical, que sostiene el cráneo.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0046.jpg"
+    },
+    {
+      "archivo": "pomulo_izquierdo",
+      "base": "pomulo_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PÓMULO IZQUIERDO",
+      "punto": "sobre el pómulo IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen (la anatomía translúcida también pasa a ese lado)",
+      "ubicacion": "Sobre el pómulo izquierdo, en la parte más saliente del hueso, por debajo y hacia afuera del ojo."
+    },
+    {
+      "archivo": "lobulo_posterior_del_higado_derecho",
+      "titulo": "LÓBULO POSTERIOR DEL HÍGADO",
+      "iman": "negro",
+      "manual_punto": "el círculo NEGRO número 8 (Lóbulo posterior del hígado) de la lámina «Espalda»",
+      "estilo": [
+        "escapula_derecho.jpg",
+        "rinon_rinon.jpg"
+      ],
+      "vista": "la misma vista que la primera referencia: espalda de un hombre por detrás; costillas e hígado translúcidos en la parte baja derecha de la caja torácica",
+      "punto": "en la espalda, del lado DERECHO de la persona (por detrás, a la DERECHA de la imagen), sobre las últimas costillas, unos 8 a 10 cm hacia afuera de la columna, por debajo de la escápula",
+      "ubicacion": "En la espalda del lado derecho, sobre las últimas costillas, por debajo de la escápula.",
+      "funcion": "Corresponde a la parte posterior del hígado, órgano que filtra la sangre y produce la bilis.",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0051.jpg"
     }
   ]
 }

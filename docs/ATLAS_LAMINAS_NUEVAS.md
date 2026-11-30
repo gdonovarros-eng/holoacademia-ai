@@ -33,6 +33,10 @@ centro, imán rojo) y `rinon_rinon` (imán de doble polaridad).
   (timo, pineal, hipófisis), el imán negro y el rojo van en ese mismo lugar.
   Si el punto tiene círculo con aro **y** un círculo rojo (p. ej. Bulbo, pág. 41), el aro marca
   el imán **negro** y el rojo va en su propio círculo *(confirmado por Gerry el 30 nov)*.
+  Regla general que se siguió después: **el aro ocupa el color que falta**. Si hay negro y aro
+  (Lengua, Pómulo, Esternocleidomastoideo, Parótida), el aro es el rojo.
+- Ojo con `point_to_maps.json`: su `map_bloque` es la página del **bloque** al que pertenece el
+  par, no la página donde está dibujado el punto. La página real se toma de la leyenda del manual.
 
 ## 3. Reglas de diseño (iguales a las del atlas)
 
@@ -108,3 +112,30 @@ interior: ChatGPT rechaza las ediciones con ropa interior.
 
 1. ~~¿El círculo con aro del manual es el imán de doble polaridad?~~ Sí (confirmado).
 2. Los textos de «FUNCIÓN»: ¿se toman de algún material de Holo o se redactan aparte?
+
+## 7. Lotes 3 a 7 (30 nov): cabeza, cuello, tronco y extremidades
+
+Todos los puntos del manual con 2 o más usos en pares. Método: una lámina **madre** nueva por
+punto (estilo del atlas + página del manual) y su **gemela** (reflejo o cambio de color) hecha a
+partir de la madre aprobada, para que el par quede con la misma persona y el mismo encuadre.
+Cada lámina se revisó contra la página del manual antes de publicarla.
+
+Correcciones hechas en la revisión (se rehicieron): imán en el punto vecino (útero, hipófisis,
+uretra), lado o posición (pineal roja, tiroides izquierda, postpineal), ícono «+» en lámina negra
+(útero negro, trompa), faltas de ortografía generadas por ChatGPT («altá», «NEOO») y proporción
+demasiado alargada (esternocleidomastoideo).
+
+**Para revisar por alguien del área:** `uretra_derecho` / `uretra_izquierdo` (el imán queda algo más
+abajo que en el manual), los textos de FUNCIÓN (redactados de forma general) y `paratiroides_*`,
+`angina_*`, `lengua_*` (el imán queda en el borde de la mandíbula, como en el manual).
+
+### No se generaron (quedan pendientes)
+
+| Punto | Usos | Por qué |
+|---|---|---|
+| Riñón contralateral / mismo lado / ipsilateral / homolat | ~40 | El lado depende del otro punto del par |
+| Páncreas (sin especificar) | 19 | No dice si es cabeza, cuerpo o cola |
+| Ano, próstata, pene | ~22 | El manual los marca en el periné; no hay forma digna y precisa de generarlos |
+| Vena porta, ombligo, yeyuno, bronquio, mama, cerebro… | ~25 | No aparecen en ninguna leyenda del manual |
+| Dental RAS, Cervicales, Lumbares | ~20 | Son barridos (RAS); Rastreo ya muestra el mapa de espalda/cuello |
+| Temporal, sien, coxis, uretra «doble» | ~11 | El manual no marca dónde va el imán de doble polaridad |
