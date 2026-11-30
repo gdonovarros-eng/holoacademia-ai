@@ -1,0 +1,101 @@
+{
+  "nota": "Láminas nuevas del Atlas Biomagnético. Ver docs/ATLAS_LAMINAS_NUEVAS.md. 'iman': negro = 1.er punto del par (archivo _derecho), rojo = 2.º punto (archivo _izquierdo), doble = par X-X (archivo X_X). La posición sale del manual de Alejandro Lavín (página 'manual'). Los textos de FUNCIÓN están pendientes de validar.",
+  "laminas": [
+    {
+      "archivo": "utero_izquierdo",
+      "titulo": "ÚTERO",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg",
+      "manual_punto": "el círculo ROJO número 1 (Útero) de la lámina «Pelvis femenina y periné»",
+      "estilo": ["vagina_izquierda.jpg", "bazo_derecho.jpg"],
+      "vista": "abdomen femenino de frente, de las costillas a medio muslo, con un short deportivo negro de tiro alto que cubre toda la pelvis (como el short de la página del manual); útero, trompas y ovarios translúcidos dibujados en la pelvis, vistos a través del short",
+      "punto": "sobre el short, en la línea media del cuerpo, justo por debajo de la cintura del short, sobre el cuerpo del útero y por encima del hueso púbico; centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media del bajo vientre, justo por encima del pubis, sobre la proyección del útero.",
+      "funcion": "Corresponde al útero, órgano del sistema reproductor femenino. Se relaciona con el ciclo menstrual, la fertilidad y el equilibrio de la pelvis."
+    },
+    {
+      "archivo": "timo_izquierdo",
+      "titulo": "TIMO",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg",
+      "manual_punto": "el círculo con aro número 6 (Timo) de la lámina «Tórax»",
+      "estilo": ["bazo_derecho.jpg", "vagina_izquierda.jpg"],
+      "vista": "torso masculino de frente, del cuello al abdomen alto, sin camisa; timo translúcido dibujado detrás de la parte alta del esternón",
+      "punto": "sobre el esternón, en la línea media, un poco por debajo del mango del esternón (la parte alta del esternón, entre las clavículas y la altura de las tetillas), centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media del pecho, sobre la parte alta del esternón, un poco por debajo del mango del esternón.",
+      "funcion": "Corresponde al timo, glándula del sistema inmunológico. Se relaciona con la maduración de las defensas y la respuesta inmune."
+    },
+    {
+      "archivo": "pineal_derecho",
+      "titulo": "PINEAL",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg",
+      "manual_punto": "el círculo con aro número 2 (Pineal) de la lámina «Cráneo – Coronilla»",
+      "estilo": ["parietal_parietal.jpg", "bazo_derecho.jpg"],
+      "vista": "cabeza vista desde arriba, igual que en la lámina de estilo «Parietal – Parietal»: coronilla al centro, frente hacia abajo de la imagen, cabello corto oscuro",
+      "punto": "en la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo; entre el punto Prepineal (hacia la frente) y el Postpineal (hacia la nuca), centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
+      "funcion": "Corresponde a la glándula pineal, que regula los ritmos de sueño y vigilia mediante la melatonina. Se relaciona con el descanso y el equilibrio hormonal."
+    },
+    {
+      "archivo": "utero_derecho",
+      "titulo": "ÚTERO",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0054.jpg",
+      "manual_punto": "el círculo NEGRO número 1 (Útero) de la lámina «Pelvis femenina y periné», que está justo encima del círculo rojo 1",
+      "estilo": ["utero_izquierdo.jpg", "bazo_derecho.jpg"],
+      "vista": "la MISMA foto que la primera lámina de referencia (abdomen femenino de frente con short deportivo negro de tiro alto, útero, trompas y ovarios translúcidos)",
+      "punto": "sobre el short, en la línea media del cuerpo, sobre el cuerpo del útero, un poco MÁS ARRIBA que el círculo rojo de la primera referencia (más cerca de la cintura del short); centrado, sin desplazarlo a ningún lado",
+      "ubicacion": "En la línea media del bajo vientre, justo por encima del pubis, sobre la proyección del útero.",
+      "funcion": "Corresponde al útero, órgano del sistema reproductor femenino. Se relaciona con el ciclo menstrual, la fertilidad y el equilibrio de la pelvis."
+    },
+    {
+      "archivo": "timo_derecho",
+      "titulo": "TIMO",
+      "iman": "negro",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg",
+      "manual_punto": "el círculo con aro número 6 (Timo) de la lámina «Tórax»",
+      "estilo": ["timo_izquierdo.jpg", "bazo_derecho.jpg"],
+      "vista": "la MISMA foto que la primera lámina de referencia (torso masculino de frente con el timo translúcido detrás de la parte alta del esternón)",
+      "punto": "exactamente en el mismo lugar que el círculo rojo de la primera referencia: sobre el esternón, en la línea media, un poco por debajo del mango del esternón",
+      "ubicacion": "En la línea media del pecho, sobre la parte alta del esternón, un poco por debajo del mango del esternón.",
+      "funcion": "Corresponde al timo, glándula del sistema inmunológico. Se relaciona con la maduración de las defensas y la respuesta inmune."
+    },
+    {
+      "archivo": "timo_timo",
+      "titulo": "TIMO – TIMO",
+      "iman": "doble",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0047.jpg",
+      "manual_punto": "el círculo con aro número 6 (Timo) de la lámina «Tórax»",
+      "estilo": ["timo_izquierdo.jpg", "parietal_parietal.jpg"],
+      "vista": "la MISMA foto que la primera lámina de referencia (torso masculino de frente con el timo translúcido detrás de la parte alta del esternón)",
+      "punto": "exactamente en el mismo lugar que el círculo de la primera referencia: sobre el esternón, en la línea media, un poco por debajo del mango del esternón. Como la foto es de frente, el lado izquierdo de la persona queda a la DERECHA de la imagen: la mitad roja va hacia la derecha de la imagen y la negra hacia la izquierda",
+      "ubicacion": "En la línea media del pecho, sobre la parte alta del esternón, un poco por debajo del mango del esternón.",
+      "funcion": "Corresponde al timo, glándula del sistema inmunológico. Se relaciona con la maduración de las defensas y la respuesta inmune."
+    },
+    {
+      "archivo": "pineal_izquierdo",
+      "titulo": "PINEAL",
+      "iman": "rojo",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg",
+      "manual_punto": "el círculo con aro número 2 (Pineal) de la lámina «Cráneo – Coronilla»",
+      "estilo": ["pineal_derecho.jpg", "parietal_parietal.jpg"],
+      "vista": "la MISMA foto que la primera lámina de referencia (cabeza vista desde arriba, frente hacia abajo de la imagen, cerebro translúcido realista)",
+      "punto": "exactamente en el mismo lugar que el círculo negro de la primera referencia: centro de la coronilla, en la línea media, sobre la línea que une las dos orejas",
+      "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
+      "funcion": "Corresponde a la glándula pineal, que regula los ritmos de sueño y vigilia mediante la melatonina. Se relaciona con el descanso y el equilibrio hormonal."
+    },
+    {
+      "archivo": "pineal_pineal",
+      "titulo": "PINEAL – PINEAL",
+      "iman": "doble",
+      "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0040.jpg",
+      "manual_punto": "el círculo con aro número 2 (Pineal) de la lámina «Cráneo – Coronilla»",
+      "estilo": ["pineal_derecho.jpg", "parietal_parietal.jpg"],
+      "vista": "la MISMA foto que la primera lámina de referencia (cabeza vista desde arriba, frente hacia abajo de la imagen, cerebro translúcido realista)",
+      "punto": "exactamente en el mismo lugar que el círculo de la primera referencia: centro de la coronilla, en la línea media, sobre la línea que une las dos orejas. El círculo partido orientado igual que en la lámina «Parietal – Parietal» (segunda referencia): mitad roja a la izquierda de la imagen y negra a la derecha",
+      "ubicacion": "En la coronilla, en la línea media de la cabeza, en el punto más alto del cráneo.",
+      "funcion": "Corresponde a la glándula pineal, que regula los ritmos de sueño y vigilia mediante la melatonina. Se relaciona con el descanso y el equilibrio hormonal."
+    }
+  ]
+}

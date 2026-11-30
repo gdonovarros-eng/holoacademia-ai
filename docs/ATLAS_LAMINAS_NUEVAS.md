@@ -1,0 +1,102 @@
+# Atlas Biomagnético · Especificación de láminas nuevas
+
+Fuente de las ubicaciones: manual **HoloBiomagnetismo Parte 1 (Alejandro Lavín)**, láminas anatómicas
+págs. 39–57 (`data/tablas_images/pares_biomagneticos/maps_landscape/map_p00XX.jpg`).
+Estilo: las 237 láminas de `data/pair_visuals/atlas/`.
+
+## 1. Qué hace cada lámina en la app
+
+En **Rastreo**, cada par se muestra con una lámina por punto:
+
+| Posición en el par | Imán | Archivo que busca la app |
+|---|---|---|
+| 1.er punto | NEGRO, negativo (−) | `<punto>_derecho` (o `_derecha`) |
+| 2.º punto | ROJO, positivo (+) | `<punto>_izquierdo` (o `_izquierda`) |
+| Par «X – X» (mismo punto dos veces) | DOBLE POLARIDAD (+/−) | `<punto>_<punto>` |
+
+En los archivos, «derecho/izquierdo» quiere decir **qué imán lleva** (negro o rojo).
+En los puntos de un solo lado del cuerpo coincide con el lado anatómico, porque en el
+manual el imán negro va del lado DERECHO de la persona y el rojo del IZQUIERDO.
+En los puntos de la línea media (útero, timo, pineal…) **no** indica un lado del cuerpo:
+el punto va donde lo marca el manual y solo cambia el color del imán. Ejemplos que ya
+existen: `bazo_derecho` (bazo en su sitio, imán negro), `vagina_izquierda` (vagina al
+centro, imán rojo) y `rinon_rinon` (imán de doble polaridad).
+
+## 2. Cómo se leen los círculos del manual
+
+- **Círculo negro con número**: posición del imán negro (−).
+- **Círculo rojo con número**: posición del imán rojo (+).
+- **Círculo con aro (gris/rojo)**: punto donde va el imán de **doble polaridad**.
+  Coincide con las láminas «X X» que ya tiene el atlas: `pleura_pleura`,
+  `parietal_parietal`, `corazon_corazon`, `esofago_esofago`.
+  *(Confirmado por Gerry el 30 nov.)* En los puntos que solo tienen círculo con aro
+  (timo, pineal), el imán negro y el rojo van en ese mismo lugar.
+
+## 3. Reglas de diseño (iguales a las del atlas)
+
+- Horizontal. A la izquierda, foto realista de estudio con la anatomía translúcida
+  encima. A la derecha, panel blanco.
+- Un solo marcador en la foto: círculo negro con «−», rojo con «+» o mitad rojo y mitad negro.
+- Panel: TÍTULO; «UBICACIÓN:»; «INSTRUCCIÓN:» («Colocar el imán NEGRO (−) / ROJO (+) /
+  de DOBLE POLARIDAD en esta zona.»); «FUNCIÓN:».
+- Título de los puntos de línea media: solo el nombre del punto («ÚTERO», como «VAGINA» o «BAZO»).
+- La ubicación se toma del manual, no se inventa. A ChatGPT se le adjunta la página
+  del manual como referencia de posición y dos láminas del atlas como referencia de estilo.
+
+## 4. Láminas de prueba
+
+### Útero · manual pág. 54 «Pelvis femenina y periné», punto 1
+En el manual, los dos imanes van **sobre la línea media, justo encima del pubis**: el negro
+arriba y el rojo inmediatamente debajo. No van hacia ningún lado.
+
+| Archivo | Imán | Posición | Usos en pares |
+|---|---|---|---|
+| `utero_izquierdo` | ROJO (+) | línea media, sobre el pubis (posición roja, la de abajo) | 25 |
+| `utero_derecho` | NEGRO (−) | línea media, sobre el pubis (posición negra, la de arriba) | 7 |
+
+### Timo · manual pág. 47 «Tórax», punto 6
+Un solo círculo **con aro**, sobre el **esternón, en la línea media**, debajo del mango
+del esternón (4) y del mediastino (5) y encima del punto Esternón (7).
+
+| Archivo | Imán | Posición | Usos en pares |
+|---|---|---|---|
+| `timo_izquierdo` | ROJO (+) | esternón, línea media, a la altura del punto 6 | 20 |
+| `timo_derecho` | NEGRO (−) | igual | 15 |
+| `timo_timo` | DOBLE POLARIDAD | igual | 1 |
+
+### Pineal · manual pág. 40 «Cráneo – Coronilla», punto 2
+Un solo círculo **con aro**, en la **coronilla, en la línea media**, entre Prepineal (1,
+hacia la frente) y Postpineal (3, hacia la nuca). Vista desde arriba de la cabeza.
+
+| Archivo | Imán | Posición | Usos en pares |
+|---|---|---|---|
+| `pineal_derecho` | NEGRO (−) | coronilla, línea media, punto 2 | 17 |
+| `pineal_izquierdo` | ROJO (+) | igual | 5 |
+| `pineal_pineal` | DOBLE POLARIDAD | igual | 1 |
+
+## 5. Estado
+
+| Lámina | Estado |
+|---|---|
+| `utero_izquierdo` | Publicada (30 nov). 2.º intento |
+| `utero_derecho` | Publicada (30 nov). 2.º intento: el ícono de instrucción salía con «+» |
+| `timo_izquierdo`, `timo_derecho`, `timo_timo` | Publicadas (30 nov) |
+| `pineal_derecho` | Publicada (30 nov). 2.º intento |
+| `pineal_izquierdo` | Publicada (30 nov). 2.º intento: el imán salía hacia la nuca |
+| `pineal_pineal` | Publicada (30 nov) |
+
+ChatGPT a veces entrega 4:3 en lugar de 3:2: `formato_lamina_atlas.sh` deja 1000 px de ancho sin
+deformar (1000×667 o 1000×750, las dos medidas que ya usa el atlas). Para variar solo el imán de una
+lámina aprobada, lo más fiable es adjuntar esa lámina y pedir «copia idéntica cambiando solo…».
+
+Cómo se hacen: en ChatGPT, un chat nuevo por lámina, con las 2 láminas de estilo y la página
+del manual adjuntas, en ese orden, y el texto que arma `armar_prompt()` en
+`scripts/generar_laminas_atlas.py`. Se revisa la posición contra el manual, se convierte con
+`scripts/formato_lamina_atlas.sh` (JPG de 1000×667), se copia a `data/pair_visuals/atlas/` y se
+corre `scripts/build_atlas_index.py`. En zonas íntimas, usar short deportivo y no ropa
+interior: ChatGPT rechaza las ediciones con ropa interior.
+
+## 6. Pendiente de confirmar por alguien del área
+
+1. ~~¿El círculo con aro del manual es el imán de doble polaridad?~~ Sí (confirmado).
+2. Los textos de «FUNCIÓN»: ¿se toman de algún material de Holo o se redactan aparte?
