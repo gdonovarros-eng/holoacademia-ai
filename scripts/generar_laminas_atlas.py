@@ -71,6 +71,11 @@ def armar_prompt_gemela(f: dict) -> str:
     if f["cambio"] == "espejo":
         donde = (f"y se coloca {f['punto']}: es el REFLEJO EXACTO, a la misma altura y a la misma "
                  "distancia de la línea media, de donde estaba el círculo de la lámina adjunta")
+    elif f["cambio"] == "mover":  # punto nuevo sobre la misma foto de una lámina aprobada
+        donde = f"y se MUEVE a este lugar: {f['punto']}"
+        if f.get("anatomia"):
+            donde += (f". La anatomía translúcida pasa a mostrar, de forma TENUE y en el mismo estilo, "
+                      f"{f['anatomia']}")
     else:
         donde = "en el MISMO lugar exacto donde estaba el círculo de la lámina adjunta"
         if f.get("punto"):  # ancla el lado cuando ChatGPT tiende a reflejar la foto

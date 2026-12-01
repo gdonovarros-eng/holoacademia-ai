@@ -96,6 +96,86 @@ SINONIMOS = {
     "lobulo posterior del higado": ["higado lobulo posterior", "lobulo posterior higado"],
 }
 
+# Aproximaciones (1 dic, a pedido de Gerry): nombres relativos o con texto extra que traen los
+# pares («riñón contralateral», «corazón amargura», «bazo vertical»). Se muestran con la lámina del
+# punto base; el color (negro = derecho, rojo = izquierdo) lo sigue poniendo la posición en el par.
+# Pendiente de confirmar por alguien del área: si alguno no aplica, se quita de aquí y listo.
+SINONIMOS_APROX = {
+    "rinon": ["rinon contralateral", "rinon mismo lado", "rinon del mismo lado", "rinon ipsilateral",
+              "rinon lateral", "rinon contlat", "rinon homolat", "rinon opuesto", "rinon contra latera",
+              "rinon inferior", "rinon reservorio", "rinon izquierdo reservorio", "cap renal"],
+    "colon transverso": ["colon"],
+    "colon descendente": ["colon desc", "mucosa del colon descendente"],
+    "nervio vago": ["vago"],
+    "cisura de silvio": ["cisura silvio"],
+    "pectoral": ["pectoral mayor", "pectoral interior"],
+    "planta": ["planta del pie", "plantar"],
+    "rotula": ["rodilla", "rodilla externa"],
+    "coxis": ["coxis 1", "coxis vertical", "coxis ciatico", "coxis plexo", "coccigeo"],
+    "mango del esternon": ["mango", "mango del"],
+    "costilla 7": ["7a costilla", "costilla 7a"],
+    "escapula": ["omoplato", "centro del omoplato", "escapula mi"],
+    "cubito": ["ulna"],
+    "palma": ["palma mano"],
+    "aquiles": ["tendon aquiles", "aquiles medio"],
+    "cuadriceps": ["tendon cuadriceps"],
+    "tibia": ["tibia media", "tibia inferior"],
+    "perone": ["perone lateral"],
+    "iliaco": ["iliaca"],
+    "cresta iliaca": ["cresta iliaca frontal"],
+    "uretra": ["esfinter de la uretra", "esfinter uretral", "esfinter uretra", "esfinter"],
+    "sacro": ["sacro 1", "sacro 2", "sacro 4", "sacro contralateral", "sacro contrario", "sacro parasimpatico"],
+    "higado": ["higado hepatitis", "higado complejo", "higado rinon", "cirrosis hepatica", "lobulo hepatico",
+               "conducto central hepatico", "perihepatico", "suprahepatico", "retrohepatico"],
+    "bazo": ["bazo horizontal", "bazo vertical", "bazo higado", "bazo punta del pancreas",
+             "bazo vertical leucemia", "bazo horizontal yersinia"],
+    "utero": ["utero insomnio"],
+    "pulmon": ["pulmon frontal", "pulmon contralateral", "pulmon bilateral", "pulmon streptococcus"],
+    "corazon": ["corazon negatividad", "corazon crueldad", "corazon amargura", "punta baja del corazon"],
+    "cava": ["cava ansiedad"],
+    "supra renal": ["suprarrenales bacteria", "suprarrenales streptococcus", "suprarrenales staphylococcus"],
+    "pleura": ["pleura complejo"],
+    "epiplon": ["epiplon staphylococcus"],
+    "gluteo": ["gluteo bacteria", "gluteo vena", "e gluteo"],
+    "femoral": ["femoral babesia"],
+    "uretero": ["uretero herpes", "uretero adnpatogeno"],
+    "vejiga": ["vejiga dengue"],
+    "laringe": ["laringe rotavirus"],
+    "tiroides": ["disfuncion tiroides", "tiroides 1ra"],
+    "esofago": ["esofago disfuncion"],
+    "cerebelo": ["cerebelo conducta"],
+    "duodeno": ["duodeno tiroides"],
+    "coronaria": ["coronarias pulmon"],
+    "cervical 1": ["atlas piloro", "atlas utero"],
+    "lengua": ["lengua contralateral"],
+    "trompa": ["e + trompa", "e trompa"],
+    "canto": ["canto de ojo"],
+    "labio": ["labio superior", "labio inferior"],
+    "dorsal 5": ["dorso 5"],
+    "aquiles bajo": ["aquiles inferior"],
+    # Láminas nuevas del lote 12 (puntos que no están en la leyenda del manual)
+    "mastoides": ["apofisis mastoides", "apofisis mastoides izquierdas", "retromastoides"],
+    "cervicales": ["cervico", "cervico cervico"],
+    "lumbares": ["lumbar", "vertebra lumbar"],
+    "dorsales": ["dorsal", "dorso"],
+    "talon": ["calcaneo"],
+    "seno auriculoventricular": ["seno auriculo ventricular", "seno auriculo", "auriculo ventricular",
+                                 "auriculoventricular"],
+    "aorta": ["boton aortico"],
+    "costo diafragmatico": ["costo", "diafragmatico", "subdiafragma"],
+    "hoyuelo del gluteo": ["articulacion sacroiliaca", "articulacion sacro"],
+    "nervio femoral": ["ingle", "region inguinal", "triangulo de scarpa"],
+    "ovario": ["ovario del mismo lado", "anexo"],
+    "testiculo": ["testiculo bilateral", "testiculo hongo", "conducto eferente"],
+    "bulbo": ["bulbo raquideo newcastle", "arriba del bulbo raquideo", "tallo cerebral", "tallo", "base de craneo"],
+    "femur bajo": ["femur"],
+    "radio": ["pulso radial"],
+    "costilla 1": ["1a costilla"],
+    "maxilar": ["maxilar sup"],
+    "triceps": ["tendon triceps", "tendon triceps der"],
+    "pancreas": ["peripancreatico"],
+}
+
 ORDINAL_PALABRA = {
     "primera": 1, "segunda": 2, "tercera": 3, "cuarta": 4, "quinta": 5,
     "sexta": 6, "septima": 7, "octava": 8, "novena": 9, "decima": 10,
@@ -128,7 +208,7 @@ def variantes_base(base: str) -> set[str]:
         n = ORDINAL_PALABRA[m.group(1)]
         out |= {f"{m.group(2)} {n}", f"{m.group(2)} {n}ª"}
     for b in list(out):
-        out |= set(SINONIMOS.get(b, []))
+        out |= set(SINONIMOS.get(b, [])) | set(SINONIMOS_APROX.get(b, []))
     return out
 
 

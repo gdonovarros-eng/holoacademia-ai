@@ -180,3 +180,31 @@ carga `atlas_index.json?v=9`.
   opaco, transparencia anatómica mínima y el imán encima de la tela (campo `nota` de la ficha).
   Testículo no admite copiar su madre (muestra el pene translúcido), así que se hizo a partir de
   `pudendo_pudendo` con un prompt propio.
+
+## 9. Lote 12 (1–2 dic): todo lo que faltaba y pares nuevos en el menú
+
+**Menú de Rastreo:** se agregaron a `data/biomagnetic_pairs_db.json` los pares «X – X» que tenían
+lámina pero no estaban en el menú: Trompa – Trompa (Pelvis › Sexo › Fémina B), Supraciliar –
+Supraciliar (Cabeza › Frente › Frente Baja) y Frontal – Frontal (Cabeza › Frente › Frente Alta).
+Total: 1407 pares. Los conteos del mapa (Cabeza 225, Pelvis 173) se actualizaron en los 3 idiomas.
+
+**Sinónimos aproximados** (`SINONIMOS_APROX` en `build_atlas_index.py`, a pedido de Gerry): nombres
+relativos o con texto extra que traen los pares usan la lámina del punto base. Ejemplos: «riñón
+contralateral / mismo lado / ipsilateral» → Riñón; «corazón amargura» → Corazón; «bazo vertical» →
+Bazo; «omóplato» → Escápula; «ulna» → Cúbito; «ingle», «triángulo de Scarpa» → Nervio femoral;
+«articulación sacroilíaca» → Hoyuelo del glúteo; «tallo cerebral», «base de cráneo» → Bulbo. Son
+aproximaciones: **revisar con alguien del área** y quitar las que no apliquen.
+
+**Madres nuevas sin respaldo en la leyenda del manual** (ubicación tomada de la anatomía y la práctica
+habitual; **revisar con alguien del área**): Vena porta, Mastoides, Ano, Próstata, Pene (cubiertos con
+el short), Cervicales, Lumbares y Dorsales (recorrido de la columna), Ombligo, Cáliz renal, Yeyuno,
+Talón, Dedo pulgar, Dedo anular, Bronquio, Mama, Lumbar 5, Hoyuelo del glúteo, Seno
+auriculoventricular, Vena mesentérica, Ganglios mesentéricos, Costo diafragmático, Línea arcuata,
+Nervio femoral, Cabeza de fémur, Colon sigmoides, Glúteo medio, Costilla 1, Aorta, Plexo axilar, Cola
+de caballo, Dental, Maxilar, Retronasal, Tobillo, Tríceps y Nuca. Se hicieron con el tipo de cambio
+`mover` de `generar_laminas_atlas.py`: copia una lámina aprobada de la misma zona y mueve el imán.
+Páncreas a secas usa la lámina del cuerpo del páncreas.
+
+**No llevan lámina** (no son un lugar del cuerpo): nombres de microorganismos (Bordetella,
+Pneumocystis, Herpes 2…), emociones (Depresión, Ira explosiva…) e indicaciones genéricas (Dolor,
+Cicatriz, Punto trauma, Articulación dolorosa, Lunar, Hemangioma).

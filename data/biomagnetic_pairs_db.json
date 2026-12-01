@@ -1,6 +1,6 @@
 {
   "version": "v4.3",
-  "total": 1404,
+  "total": 1407,
   "duplicados_eliminados": 1,
   "regiones": [
     {
@@ -319,7 +319,8 @@
                 "Antecuerno - Antecuerno",
                 "Frontal DER - Frontal DER",
                 "Frontal IZQ - Frontal IZQ",
-                "Antecuerno - ANTE"
+                "Antecuerno - ANTE",
+                "Frontal - Frontal"
               ]
             },
             {
@@ -369,7 +370,8 @@
                 "Intercilliar - Bulbo",
                 "Intercilliar - Riñón RAS",
                 "Intercilliar - Sacro",
-                "Interciliar - Suprarrenales"
+                "Interciliar - Suprarrenales",
+                "Supraciliar - Supraciliar"
               ]
             },
             {
@@ -1696,7 +1698,8 @@
                 "Suprarrenales - Recto",
                 "Trompa - Útero",
                 "Ovario IZQ - Útero",
-                "Vagina - Riñón"
+                "Vagina - Riñón",
+                "Trompa - Trompa"
               ]
             },
             {
@@ -5790,6 +5793,36 @@
       "polo1": "Dorsal 2",
       "polo2": "Sacro 2",
       "tipo": "cruzado"
+    },
+    {
+      "id": "P3.3.2.33",
+      "nombre": "Trompa - Trompa",
+      "region": "Pelvis",
+      "zona": "Sexo",
+      "bloque": "Fémina B",
+      "polo1": "Trompa",
+      "polo2": "Trompa",
+      "tipo": "bilateral"
+    },
+    {
+      "id": "C1.4.3.16",
+      "nombre": "Supraciliar - Supraciliar",
+      "region": "Cabeza",
+      "zona": "Frente",
+      "bloque": "Frente Baja",
+      "polo1": "Supraciliar",
+      "polo2": "Supraciliar",
+      "tipo": "bilateral"
+    },
+    {
+      "id": "C1.4.1.7",
+      "nombre": "Frontal - Frontal",
+      "region": "Cabeza",
+      "zona": "Frente",
+      "bloque": "Frente Alta",
+      "polo1": "Frontal",
+      "polo2": "Frontal",
+      "tipo": "bilateral"
     }
   ],
   "fuentes": [

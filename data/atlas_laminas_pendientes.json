@@ -2791,6 +2791,704 @@
       "cambio": "color",
       "iman": "doble",
       "titulo": "CUADRADO – CUADRADO"
+    },
+    {
+      "archivo": "cervical_cervical",
+      "base": "cervical_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CERVICAL – CERVICAL"
+    },
+    {
+      "archivo": "temporooccipital_temporooccipital",
+      "base": "temporooccipital_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "TEMPOROOCCIPITAL – TEMPOROOCCIPITAL"
+    },
+    {
+      "archivo": "rama_isquiatica_rama_isquiatica",
+      "base": "rama_isquiatica_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "RAMA ISQUIÁTICA – RAMA ISQUIÁTICA"
+    },
+    {
+      "archivo": "cervical_1_cervical_1",
+      "base": "cervical_1_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ATLAS – ATLAS"
+    },
+    {
+      "archivo": "preauricular_preauricular",
+      "base": "preauricular_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PREAURICULAR – PREAURICULAR"
+    },
+    {
+      "archivo": "planta_planta",
+      "base": "planta_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PLANTA – PLANTA"
+    },
+    {
+      "archivo": "palma_palma",
+      "base": "palma_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PALMA – PALMA"
+    },
+    {
+      "archivo": "muneca_muneca",
+      "base": "muneca_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "MUÑECA – MUÑECA"
+    },
+    {
+      "archivo": "lumbar_1_lumbar_1",
+      "base": "lumbar_1era_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "LUMBAR 1 – LUMBAR 1",
+      "nota": "Si la foto rotula las vértebras, las etiquetas van en orden y sin repetir: T12, L1, L2, L3, L4, L5, S1 (no existe L6)."
+    },
+    {
+      "archivo": "ligamento_pancreatico_izquierdo",
+      "base": "ligamento_pancreatico_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "LIGAMENTO PANCREÁTICO"
+    },
+    {
+      "archivo": "intestino_grueso_intestino_grueso",
+      "base": "intestino_grueso_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "INTESTINO GRUESO – INTESTINO GRUESO"
+    },
+    {
+      "archivo": "intestino_delgado_intestino_delgado",
+      "base": "intestino_delgado_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "INTESTINO DELGADO – INTESTINO DELGADO"
+    },
+    {
+      "archivo": "interiliaco_izquierdo",
+      "base": "interiliaco_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "INTERILÍACO"
+    },
+    {
+      "archivo": "humero_humero",
+      "base": "humero_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HÚMERO – HÚMERO"
+    },
+    {
+      "archivo": "hipotalamo_hipotalamo",
+      "base": "hipotalamo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HIPOTÁLAMO – HIPOTÁLAMO"
+    },
+    {
+      "archivo": "hiato_hiato",
+      "base": "hiato_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HIATO – HIATO"
+    },
+    {
+      "archivo": "esternocleidomastoideo_esternocleidomastoideo",
+      "base": "esternocleidomastoideo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ESTERNOCLEIDOMASTOIDEO – ESTERNOCLEIDOMASTOIDEO"
+    },
+    {
+      "archivo": "espina_de_la_escapula_espina_de_la_escapula",
+      "base": "espina_de_la_escapula_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ESPINA DE LA ESCÁPULA – ESPINA DE LA ESCÁPULA"
+    },
+    {
+      "archivo": "epiplon_epiplon",
+      "base": "epiplon_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "EPIPLÓN – EPIPLÓN"
+    },
+    {
+      "archivo": "duodeno_duodeno",
+      "base": "duodeno_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DUODENO – DUODENO"
+    },
+    {
+      "archivo": "dorsal_12_dorsal_12",
+      "base": "dorsal_12va_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DORSAL 12 – DORSAL 12"
+    },
+    {
+      "archivo": "dedo_menique_dedo_menique",
+      "base": "dedo_menique_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DEDO MEÑIQUE – DEDO MEÑIQUE"
+    },
+    {
+      "archivo": "dedo_medio_dedo_medio",
+      "base": "dedo_medio_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DEDO MEDIO – DEDO MEDIO"
+    },
+    {
+      "archivo": "cuello_de_femur_cuello_de_femur",
+      "base": "cuello_de_femur_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CUELLO DE FÉMUR – CUELLO DE FÉMUR"
+    },
+    {
+      "archivo": "coronaria_izquierda",
+      "base": "coronaria_derecha",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "CORONARIA",
+      "nota": "Debajo del título va el subtítulo «Imán rojo (+)» con el círculo rojo; el ícono de «FUNCIÓN:» es una «i» roja dentro de un círculo, no un signo +."
+    },
+    {
+      "archivo": "contraciego_contraciego",
+      "base": "contraciego_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CONTRACIEGO – CONTRACIEGO"
+    },
+    {
+      "archivo": "conducto_de_vesicula_izquierda",
+      "base": "conducto_de_vesicula_derecha",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "CONDUCTO DE LA VESÍCULA"
+    },
+    {
+      "archivo": "conducto_de_pancreas_izquierdo",
+      "base": "conducto_de_pancreas_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "CONDUCTO DEL PÁNCREAS"
+    },
+    {
+      "archivo": "codo_codo",
+      "base": "codo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CODO – CODO"
+    },
+    {
+      "archivo": "cisura_temporooccipital_cisura_temporooccipital",
+      "base": "cisura_termporoccipital_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CISURA TEMPOROOCCIPITAL – CISURA TEMPOROOCCIPITAL"
+    },
+    {
+      "archivo": "ciego_ciego",
+      "base": "ciego_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CIEGO – CIEGO"
+    },
+    {
+      "archivo": "cervical_5_cervical_5",
+      "base": "cervical_5ta_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CERVICAL 5 – CERVICAL 5"
+    },
+    {
+      "archivo": "cardias_cardias",
+      "base": "cardias_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CARDIAS – CARDIAS"
+    },
+    {
+      "archivo": "arteria_axilar_arteria_axilar",
+      "base": "arteria_axilar_derecha",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ARTERIA AXILAR – ARTERIA AXILAR"
+    },
+    {
+      "archivo": "arco_cigomatico_arco_cigomatico",
+      "base": "arco_cigomatico_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ARCO CIGOMÁTICO – ARCO CIGOMÁTICO"
+    },
+    {
+      "archivo": "aquiles_superior_aquiles_superior",
+      "base": "aquiles_superior_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "AQUILES SUPERIOR – AQUILES SUPERIOR"
+    },
+    {
+      "archivo": "angulo_angulo",
+      "base": "angulo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ÁNGULO – ÁNGULO"
+    },
+    {
+      "archivo": "angina_angina",
+      "base": "angina_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ANGINA – ANGINA"
+    },
+    {
+      "archivo": "pancreas_derecho",
+      "base": "cuerpo_de_pancreas",
+      "cambio": "color",
+      "iman": "negro",
+      "titulo": "PÁNCREAS"
+    },
+    {
+      "archivo": "pancreas_izquierdo",
+      "base": "cuerpo_de_pancreas",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "PÁNCREAS"
+    },
+    {
+      "archivo": "pancreas_pancreas",
+      "base": "cuerpo_de_pancreas",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PÁNCREAS – PÁNCREAS"
+    },
+    {
+      "archivo": "cervical_1_izquierdo",
+      "base": "cervical_1_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "ATLAS",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "vena_porta_derecho",
+      "base": "higado_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "VENA PORTA",
+      "punto": "en la parte alta del abdomen, del lado DERECHO de la persona (a la IZQUIERDA de la imagen, en esta foto de frente), entre el borde inferior del hígado y la línea media, unos 5 cm por encima del ombligo",
+      "ubicacion": "En el abdomen alto derecho, entre el borde del hígado y la línea media, unos 5 cm por encima del ombligo.",
+      "funcion": "Corresponde a la vena porta, que lleva la sangre del intestino al hígado.",
+      "anatomia": "el hígado y la vena porta que llega a él"
+    },
+    {
+      "archivo": "mastoides_derecho",
+      "base": "rama_mandibular_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "MASTOIDES DERECHA",
+      "punto": "detrás de la oreja derecha, sobre el hueso que sobresale detrás del lóbulo (apófisis mastoides)",
+      "ubicacion": "Detrás de la oreja derecha, sobre la apófisis mastoides, el hueso que sobresale detrás del lóbulo.",
+      "funcion": "Corresponde a la apófisis mastoides del hueso temporal, junto al oído.",
+      "anatomia": "el hueso temporal con la apófisis mastoides"
+    },
+    {
+      "archivo": "ano_derecho",
+      "base": "recto_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "ANO",
+      "punto": "en la línea media, entre los glúteos, sobre el short, un poco más abajo que el punto del recto",
+      "ubicacion": "En la línea media, entre los glúteos, por debajo del coxis, a la altura del ano.",
+      "funcion": "Corresponde al ano, la salida del tubo digestivo.",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "cervicales_derecho",
+      "base": "cervical_7na_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CERVICALES",
+      "punto": "en la línea media de la nuca, sobre la columna cervical, a media altura del cuello",
+      "ubicacion": "Sobre la columna cervical, en la línea media del cuello; se recorre de la primera a la séptima vértebra cervical.",
+      "funcion": "Corresponde a las vértebras cervicales y a los nervios del cuello, los hombros y los brazos.",
+      "anatomia": "la columna cervical de la primera a la séptima vértebra"
+    },
+    {
+      "archivo": "lumbares_derecho",
+      "base": "lumbar_3ra_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "LUMBARES",
+      "punto": "en la línea media de la espalda baja, sobre la columna lumbar, a la altura de la cintura",
+      "ubicacion": "Sobre la columna lumbar, en la línea media de la espalda baja; se recorre de la primera a la quinta vértebra lumbar.",
+      "funcion": "Corresponde a las vértebras lumbares y a los nervios de la espalda baja y las piernas.",
+      "anatomia": "la columna lumbar de la primera a la quinta vértebra"
+    },
+    {
+      "archivo": "dorsales_derecho",
+      "base": "dorsal_6_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "DORSALES",
+      "punto": "en la línea media de la espalda, sobre la columna dorsal, a la altura de la mitad de las escápulas",
+      "ubicacion": "Sobre la columna dorsal, en la línea media de la espalda; se recorre de la primera a la duodécima vértebra dorsal.",
+      "funcion": "Corresponde a las vértebras dorsales y a los nervios del tórax.",
+      "anatomia": "la columna dorsal de la primera a la duodécima vértebra"
+    },
+    {
+      "archivo": "ombligo_derecho",
+      "base": "mesenterio_izquierdo",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "OMBLIGO",
+      "punto": "justo sobre el ombligo, en la línea media del abdomen",
+      "ubicacion": "Sobre el ombligo, en la línea media del abdomen.",
+      "funcion": "Corresponde al ombligo, centro del abdomen."
+    },
+    {
+      "archivo": "prostata_derecho",
+      "base": "suprapubico_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PRÓSTATA",
+      "punto": "en la línea media, justo por encima del pubis, sobre el short, un poco más abajo que el punto suprapúbico",
+      "ubicacion": "En la línea media, justo por encima del pubis, sobre la proyección de la próstata.",
+      "funcion": "Corresponde a la próstata, glándula del aparato reproductor masculino.",
+      "anatomia": "la vejiga y, debajo de ella, la próstata",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "pene_derecho",
+      "base": "pudendo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PENE",
+      "punto": "sobre el short, en la línea media de la entrepierna, a la altura del pene",
+      "ubicacion": "En la línea media de la entrepierna, sobre el pene.",
+      "funcion": "Corresponde al pene, órgano del aparato reproductor masculino.",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "caliz_renal_derecho",
+      "base": "rinon_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CÁLIZ RENAL",
+      "punto": "sobre el riñón derecho, en su borde interno a media altura (el hilio, donde están los cálices)",
+      "ubicacion": "Sobre el riñón derecho, en su borde interno a media altura.",
+      "funcion": "Corresponde a los cálices renales, que recogen la orina dentro del riñón.",
+      "anatomia": "el riñón derecho con sus cálices"
+    },
+    {
+      "archivo": "yeyuno_derecho",
+      "base": "intestino_delgado_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "YEYUNO",
+      "punto": "en el abdomen, a la IZQUIERDA de la persona (a la DERECHA de la imagen, en esta foto de frente), un poco por encima y por fuera del ombligo",
+      "ubicacion": "En el abdomen, a la izquierda y un poco por encima del ombligo.",
+      "funcion": "Corresponde al yeyuno, la parte media del intestino delgado.",
+      "anatomia": "las asas del yeyuno"
+    },
+    {
+      "archivo": "talon_derecho",
+      "base": "aquiles_inferior_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "TALÓN DERECHO",
+      "punto": "en el talón derecho, en la parte de atrás y abajo del calcáneo, por debajo de donde termina el tendón de Aquiles",
+      "ubicacion": "En la parte de atrás del talón derecho, sobre el calcáneo.",
+      "funcion": "Corresponde al talón y al calcáneo, el hueso que recibe el peso al pisar.",
+      "anatomia": "el hueso calcáneo"
+    },
+    {
+      "archivo": "dedo_pulgar_derecho",
+      "base": "dedo_medio_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "DEDO PULGAR DERECHO",
+      "punto": "sobre la uña del dedo pulgar de la mano derecha",
+      "ubicacion": "En el dedo pulgar de la mano derecha, sobre la uña.",
+      "funcion": "Corresponde al dedo pulgar y sus articulaciones."
+    },
+    {
+      "archivo": "dedo_anular_derecho",
+      "base": "dedo_medio_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "DEDO ANULAR DERECHO",
+      "punto": "sobre la uña del dedo anular de la mano derecha",
+      "ubicacion": "En el dedo anular de la mano derecha, sobre la uña.",
+      "funcion": "Corresponde al dedo anular y sus articulaciones."
+    },
+    {
+      "archivo": "bronquio_derecho",
+      "base": "traquea_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "BRONQUIO DERECHO",
+      "punto": "a la DERECHA del esternón de la persona (a la IZQUIERDA de la imagen), a la altura del segundo espacio entre costillas, sobre el bronquio principal derecho",
+      "ubicacion": "A la derecha del esternón, a la altura del segundo espacio intercostal.",
+      "funcion": "Corresponde al bronquio principal derecho, que lleva el aire al pulmón.",
+      "anatomia": "la tráquea y el bronquio principal derecho"
+    },
+    {
+      "archivo": "mama_derecho",
+      "base": "pectoral_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "MAMA DERECHA",
+      "punto": "sobre el pezón derecho",
+      "ubicacion": "Sobre el pezón derecho, en el centro de la mama.",
+      "funcion": "Corresponde a la glándula mamaria.",
+      "anatomia": "la glándula mamaria"
+    },
+    {
+      "archivo": "lumbar_5_derecho",
+      "base": "lumbar_3ra_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "LUMBAR 5 DERECHA",
+      "punto": "en la espalda baja, del lado DERECHO de la columna, a la altura de la quinta vértebra lumbar, justo por encima del sacro",
+      "ubicacion": "En la espalda, del lado derecho, a la altura de la quinta vértebra lumbar (L5), junto a la columna.",
+      "funcion": "Relación con estructuras lumbares, órganos internos y procesos energéticos del cuerpo."
+    },
+    {
+      "archivo": "hoyuelo_del_gluteo_derecho",
+      "base": "sacro_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "HOYUELO DEL GLÚTEO DERECHO",
+      "punto": "en el hoyuelo derecho de la espalda baja, la pequeña fosita sobre la articulación sacroilíaca derecha",
+      "ubicacion": "En el hoyuelo derecho de la espalda baja, sobre la articulación sacroilíaca.",
+      "funcion": "Corresponde a la articulación sacroilíaca, que une la columna con la pelvis.",
+      "anatomia": "la articulación sacroilíaca"
+    },
+    {
+      "archivo": "seno_auriculoventricular_derecho",
+      "base": "corazon_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "SENO AURICULOVENTRICULAR",
+      "punto": "sobre el centro del corazón, a la izquierda del esternón de la persona, a la altura del cuarto espacio entre costillas",
+      "ubicacion": "Sobre el corazón, junto al borde izquierdo del esternón, a la altura del cuarto espacio intercostal.",
+      "funcion": "Corresponde al seno auriculoventricular, el surco que separa aurículas y ventrículos.",
+      "anatomia": "el corazón con el surco entre aurículas y ventrículos"
+    },
+    {
+      "archivo": "vena_mesenterica_izquierdo",
+      "base": "mesenterio_izquierdo",
+      "cambio": "mover",
+      "iman": "rojo",
+      "titulo": "VENA MESENTÉRICA",
+      "punto": "en el abdomen, unos 3 cm a la IZQUIERDA del ombligo de la persona (a la DERECHA de la imagen)",
+      "ubicacion": "Unos 3 cm a la izquierda del ombligo.",
+      "funcion": "Corresponde a la vena mesentérica, que recoge la sangre del intestino.",
+      "anatomia": "la vena mesentérica"
+    },
+    {
+      "archivo": "ganglios_mesentericos_derecho",
+      "base": "mesenterio_izquierdo",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "GANGLIOS MESENTÉRICOS",
+      "punto": "en el abdomen, unos 3 cm por debajo y a la DERECHA del ombligo de la persona (a la IZQUIERDA de la imagen)",
+      "ubicacion": "Unos 3 cm por debajo y a la derecha del ombligo.",
+      "funcion": "Corresponde a los ganglios linfáticos del mesenterio.",
+      "anatomia": "pequeños ganglios en el mesenterio"
+    },
+    {
+      "archivo": "costo_diafragmatico_derecho",
+      "base": "diafragma_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "COSTO DIAFRAGMÁTICO",
+      "punto": "sobre el borde de las costillas del lado DERECHO de la persona, en la línea que baja desde el centro de la clavícula",
+      "ubicacion": "Sobre el borde de las costillas derechas, en la línea que baja desde la mitad de la clavícula.",
+      "funcion": "Corresponde al ángulo donde el diafragma se une a las costillas."
+    },
+    {
+      "archivo": "linea_arcuata_derecho",
+      "base": "suprapubico_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "LÍNEA ARCUATA",
+      "punto": "a mitad de camino entre el ombligo y el pubis, unos 4 cm a la DERECHA de la línea media de la persona (a la IZQUIERDA de la imagen)",
+      "ubicacion": "A mitad de camino entre el ombligo y el pubis, unos 4 cm a la derecha de la línea media.",
+      "funcion": "Corresponde a la línea arcuata de la pared del abdomen.",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "nervio_femoral_derecho",
+      "base": "trocanter_menor_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "NERVIO FEMORAL",
+      "punto": "en la ingle derecha, justo por debajo del pliegue de la ingle, en el centro del muslo",
+      "ubicacion": "En la ingle derecha, justo por debajo del pliegue inguinal.",
+      "funcion": "Corresponde al nervio femoral, que mueve y da sensibilidad a la cara delantera del muslo.",
+      "anatomia": "el nervio femoral"
+    },
+    {
+      "archivo": "cabeza_de_femur_derecho",
+      "base": "trocanter_menor_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CABEZA DE FÉMUR",
+      "punto": "sobre la articulación de la cadera derecha, en la parte de afuera del pliegue de la ingle, donde la cabeza del fémur entra en la pelvis",
+      "ubicacion": "Sobre la articulación de la cadera derecha, en la parte externa del pliegue de la ingle.",
+      "funcion": "Corresponde a la cabeza del fémur, que forma la articulación de la cadera."
+    },
+    {
+      "archivo": "colon_sigmoides_derecho",
+      "base": "colon_descendente_izquierdo",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "COLON SIGMOIDES",
+      "punto": "en la parte baja del abdomen, del lado IZQUIERDO de la persona (a la DERECHA de la imagen), por encima de la ingle izquierda",
+      "ubicacion": "En la parte baja izquierda del abdomen, por encima de la ingle.",
+      "funcion": "Corresponde al colon sigmoides, la última curva del intestino grueso antes del recto.",
+      "anatomia": "el colon sigmoides"
+    },
+    {
+      "archivo": "gluteo_medio_derecho",
+      "base": "gluteo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "GLÚTEO MEDIO",
+      "punto": "en la parte alta y externa del glúteo derecho, por debajo de la cresta ilíaca",
+      "ubicacion": "En la parte alta y externa del glúteo derecho, por debajo de la cresta ilíaca.",
+      "funcion": "Corresponde al glúteo medio, que estabiliza la pelvis al caminar.",
+      "anatomia": "el músculo glúteo medio"
+    },
+    {
+      "archivo": "costilla_1_costilla_1",
+      "base": "costilla_7_costilla_7",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "COSTILLA 1 – COSTILLA 1",
+      "punto": "justo por debajo de la clavícula DERECHA de la persona, junto al esternón, sobre la primera costilla",
+      "ubicacion": "Justo por debajo de la clavícula derecha, junto al esternón, sobre la primera costilla.",
+      "funcion": "Corresponde a la primera costilla, la más alta de la caja torácica.",
+      "anatomia": "la primera costilla"
+    },
+    {
+      "archivo": "aorta_derecho",
+      "base": "corazon_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "AORTA",
+      "punto": "a la izquierda del esternón de la persona, a la altura del segundo espacio entre costillas (el botón aórtico)",
+      "ubicacion": "A la izquierda del esternón, a la altura del segundo espacio intercostal (botón aórtico).",
+      "funcion": "Corresponde a la aorta, la arteria principal que sale del corazón.",
+      "anatomia": "el arco de la aorta saliendo del corazón"
+    },
+    {
+      "archivo": "plexo_axilar_derecho",
+      "base": "axila_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PLEXO AXILAR",
+      "punto": "en el fondo de la axila derecha, un poco más arriba y adentro que el punto de la axila",
+      "ubicacion": "En el fondo de la axila derecha.",
+      "funcion": "Corresponde al plexo de nervios de la axila, que llega al brazo.",
+      "anatomia": "los nervios del plexo braquial en la axila"
+    },
+    {
+      "archivo": "cola_de_caballo_izquierdo",
+      "base": "lumbar_3ra_derecha",
+      "cambio": "mover",
+      "iman": "rojo",
+      "titulo": "COLA DE CABALLO",
+      "punto": "en la línea media de la espalda baja, justo por encima del sacro (entre la quinta lumbar y el sacro)",
+      "ubicacion": "En la línea media de la espalda baja, entre la quinta vértebra lumbar y el sacro.",
+      "funcion": "Corresponde a la cola de caballo, el haz de nervios del final de la columna.",
+      "anatomia": "el final de la médula espinal (cola de caballo)"
+    },
+    {
+      "archivo": "dental_derecho",
+      "base": "pomulo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "DENTAL",
+      "punto": "sobre la mejilla derecha, a la altura de las muelas de arriba, por fuera de la encía",
+      "ubicacion": "Sobre la mejilla derecha, a la altura de las muelas superiores.",
+      "funcion": "Corresponde a los dientes y las encías.",
+      "anatomia": "los dientes del lado derecho"
+    },
+    {
+      "archivo": "maxilar_derecho",
+      "base": "pomulo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "MAXILAR",
+      "punto": "por debajo del pómulo derecho, a un lado de la nariz, sobre el hueso maxilar",
+      "ubicacion": "Por debajo del pómulo derecho, a un lado de la nariz, sobre el maxilar superior.",
+      "funcion": "Corresponde al maxilar superior y al seno maxilar.",
+      "anatomia": "el hueso maxilar"
+    },
+    {
+      "archivo": "retronasal_retronasal",
+      "base": "nariz_nariz",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "RETRONASAL – RETRONASAL",
+      "punto": "en la línea media, justo debajo de la nariz, entre las fosas nasales y el labio superior",
+      "ubicacion": "En la línea media, justo debajo de la nariz, entre las fosas nasales y el labio superior.",
+      "funcion": "Corresponde a la parte de atrás de la cavidad nasal, que comunica con la garganta.",
+      "anatomia": "la cavidad nasal por detrás de la nariz"
+    },
+    {
+      "archivo": "tobillo_tobillo",
+      "base": "tibia_tibia",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "TOBILLO – TOBILLO",
+      "punto": "sobre el tobillo derecho, en el hueso que sobresale por fuera (maléolo externo)",
+      "ubicacion": "Sobre el tobillo derecho, en el maléolo externo.",
+      "funcion": "Corresponde a la articulación del tobillo.",
+      "anatomia": "los huesos del tobillo"
+    },
+    {
+      "archivo": "triceps_derecho",
+      "base": "humero_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "TRÍCEPS DERECHO",
+      "punto": "en la parte de atrás del brazo derecho, a media altura entre el hombro y el codo",
+      "ubicacion": "En la parte de atrás del brazo derecho, a media altura.",
+      "funcion": "Corresponde al tríceps, el músculo que estira el codo.",
+      "anatomia": "el músculo tríceps"
+    },
+    {
+      "archivo": "nuca_derecho",
+      "base": "cervical_7na_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "NUCA",
+      "punto": "en la línea media de la nuca, justo por debajo del hueso de atrás de la cabeza (occipital)",
+      "ubicacion": "En la línea media de la nuca, justo por debajo del occipital.",
+      "funcion": "Corresponde a la nuca y a la unión de la cabeza con el cuello."
     }
   ]
 }
