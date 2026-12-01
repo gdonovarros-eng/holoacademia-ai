@@ -76,6 +76,8 @@ def armar_prompt_gemela(f: dict) -> str:
         if f.get("punto"):  # ancla el lado cuando ChatGPT tiende a reflejar la foto
             donde += f" ({f['punto']}; NO lo pases al otro lado)"
     funcion = (f"«FUNCIÓN:» {f['funcion']}" if f.get("funcion") else "La función queda igual.")
+    if f.get("nota"):  # indicación extra sobre la foto (p. ej. zonas íntimas cubiertas)
+        funcion += f" {f['nota']}"
     extra = DOBLE_EXTRA if f["iman"] == "doble" else ""
     # Sin «ubicacion» propia (p. ej. la lámina «X – X» de un punto ya hecho) se conserva la de la madre.
     ubicacion = (f"«UBICACIÓN:» {f['ubicacion']}" if f.get("ubicacion")

@@ -166,14 +166,17 @@ se dibuja «+ −» (rojo a la izquierda de la imagen, que es el lado derecho de
 texto dice que el rojo va del lado izquierdo. ChatGPT no siempre sigue esa instrucción; también pasa
 en láminas originales como `parietal_parietal`.
 
-**Resultado del lote 8 (1 dic):** 124 láminas nuevas publicadas (90 + 34). El atlas tiene 496
-láminas y 1243 claves; 826 de 1404 pares tienen las dos láminas en el atlas (antes 709). Rastreo
-carga `atlas_index.json?v=8`.
+**Resultado del lote 8 (1 dic):** 126 láminas nuevas publicadas (90 + 34 + 2). El atlas tiene 498
+láminas y 1246 claves; 828 de 1404 pares tienen las dos láminas en el atlas (antes 709). Rastreo
+carga `atlas_index.json?v=9`.
 
 - **Rechazadas y rehechas:** Frontal izquierdo (la FUNCIÓN decía «derecho»), Amígdala cerebral –
   Amígdala cerebral (título incompleto) y Lumbar 2, Dorsal 2 y Aquiles bajo «X – X» (ChatGPT pasó el
   imán al lado contrario de la madre). Para esto `generar_laminas_atlas.py` acepta en las gemelas
   `punto` (fija el lado con palabras también en los cambios de color) y `funcion` (cambia el texto de
   FUNCIÓN).
-- **No salieron:** Vagina – Vagina y Testículo – Testículo. ChatGPT no devuelve imagen (tres
-  intentos, sin mensaje de error); quedan pendientes.
+- **Zonas íntimas:** Vagina – Vagina y Testículo – Testículo no salían (ChatGPT no devolvía imagen
+  o la rechazaba por normas de contenido). Se rehicieron con la persona cubierta por el short negro
+  opaco, transparencia anatómica mínima y el imán encima de la tela (campo `nota` de la ficha).
+  Testículo no admite copiar su madre (muestra el pene translúcido), así que se hizo a partir de
+  `pudendo_pudendo` con un prompt propio.
