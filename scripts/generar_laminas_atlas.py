@@ -73,6 +73,9 @@ def armar_prompt_gemela(f: dict) -> str:
                  "distancia de la línea media, de donde estaba el círculo de la lámina adjunta")
     else:
         donde = "en el MISMO lugar exacto donde estaba el círculo de la lámina adjunta"
+        if f.get("punto"):  # ancla el lado cuando ChatGPT tiende a reflejar la foto
+            donde += f" ({f['punto']}; NO lo pases al otro lado)"
+    funcion = (f"«FUNCIÓN:» {f['funcion']}" if f.get("funcion") else "La función queda igual.")
     extra = DOBLE_EXTRA if f["iman"] == "doble" else ""
     # Sin «ubicacion» propia (p. ej. la lámina «X – X» de un punto ya hecho) se conserva la de la madre.
     ubicacion = (f"«UBICACIÓN:» {f['ubicacion']}" if f.get("ubicacion")
@@ -83,7 +86,7 @@ def armar_prompt_gemela(f: dict) -> str:
 - Subtítulo: «{subtitulo}» con ese mismo círculo debajo.
 - {ubicacion}
 - «INSTRUCCIÓN:» {instruccion}{extra}
-La función queda igual. Si el ícono de la instrucción es un círculo con + o −, cámbialo por una diana roja. No cambies nada más; copia los textos al pie de la letra, con acentos."""
+{funcion} Si el ícono de la instrucción es un círculo con + o −, cámbialo por una diana roja. No cambies nada más; copia los textos al pie de la letra, con acentos."""
 
 
 def leer_clave() -> str:

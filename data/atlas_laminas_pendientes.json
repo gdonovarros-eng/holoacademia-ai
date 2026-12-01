@@ -1696,7 +1696,8 @@
       "base": "lumbar_2da_derecha",
       "cambio": "color",
       "iman": "doble",
-      "titulo": "LUMBAR 2 – LUMBAR 2"
+      "titulo": "LUMBAR 2 – LUMBAR 2",
+      "punto": "del lado DERECHO de la persona; como la foto la muestra DE ESPALDAS, queda a la DERECHA de la imagen, igual que en la lámina adjunta"
     },
     {
       "archivo": "lengua_lengua",
@@ -1768,7 +1769,8 @@
       "iman": "rojo",
       "titulo": "FRONTAL IZQUIERDO",
       "punto": "en el lado IZQUIERDO de la frente de la persona",
-      "ubicacion": "En la frente, del lado izquierdo, sobre el hueso frontal."
+      "ubicacion": "En la frente, del lado izquierdo, sobre el hueso frontal.",
+      "funcion": "Corresponde al hueso y lóbulo frontal izquierdo, relacionados con la concentración y la planificación."
     },
     {
       "archivo": "frontal_frontal",
@@ -1831,7 +1833,8 @@
       "base": "dorsal_2da_derecha",
       "cambio": "color",
       "iman": "doble",
-      "titulo": "DORSAL 2 – DORSAL 2"
+      "titulo": "DORSAL 2 – DORSAL 2",
+      "punto": "del lado DERECHO de la persona; como la foto la muestra DE ESPALDAS, queda a la DERECHA de la imagen, igual que en la lámina adjunta"
     },
     {
       "archivo": "diafragma_diafragma",
@@ -1973,7 +1976,8 @@
       "base": "aquiles_inferior_derecho",
       "cambio": "color",
       "iman": "doble",
-      "titulo": "AQUILES BAJO – AQUILES BAJO"
+      "titulo": "AQUILES BAJO – AQUILES BAJO",
+      "punto": "en la pierna DERECHA de la persona; como la foto la muestra DE ESPALDAS, es la pierna que queda a la DERECHA de la imagen, igual que en la lámina adjunta"
     },
     {
       "archivo": "aquiles_aquiles",
@@ -2573,6 +2577,218 @@
       "ubicacion": "En la línea media del abdomen, justo por encima del ombligo.",
       "funcion": "Corresponde al mesenterio, el pliegue que sostiene el intestino delgado y lleva sus vasos.",
       "manual": "data/tablas_images/pares_biomagneticos/maps_landscape/map_p0049.jpg"
+    },
+    {
+      "archivo": "cisura_media_cisura_media",
+      "base": "cisura_media_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CISURA MEDIA – CISURA MEDIA"
+    },
+    {
+      "archivo": "pectoral_izquierdo",
+      "base": "pectoral_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PECTORAL IZQUIERDO",
+      "punto": "sobre el pectoral IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "Sobre el pectoral izquierdo, por encima y por dentro del pezón, unos 10 cm hacia afuera del esternón."
+    },
+    {
+      "archivo": "pectoral_pectoral",
+      "base": "pectoral_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PECTORAL – PECTORAL"
+    },
+    {
+      "archivo": "carina_izquierdo",
+      "base": "carina_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "CARINA",
+      "punto": "apenas 1 cm a la IZQUIERDA de la persona respecto a la línea media (a la DERECHA de la imagen), a la misma altura",
+      "ubicacion": "Sobre el esternón, a la altura donde la tráquea se divide en los dos bronquios principales."
+    },
+    {
+      "archivo": "carina_carina",
+      "base": "carina_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CARINA – CARINA"
+    },
+    {
+      "archivo": "axila_izquierdo",
+      "base": "axila_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "AXILA IZQUIERDA",
+      "punto": "en la axila IZQUIERDA de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "En la axila izquierda, en el pliegue delantero, a la altura del pezón."
+    },
+    {
+      "archivo": "axila_axila",
+      "base": "axila_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "AXILA – AXILA"
+    },
+    {
+      "archivo": "traquea_traquea",
+      "base": "traquea_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "TRÁQUEA – TRÁQUEA"
+    },
+    {
+      "archivo": "condral_condral",
+      "base": "condral_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CONDRAL – CONDRAL"
+    },
+    {
+      "archivo": "piso_orbital_izquierdo",
+      "base": "piso_orbital_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PISO ORBITAL IZQUIERDO",
+      "punto": "justo por debajo del ojo IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "Justo por debajo del ojo izquierdo, sobre el borde inferior de la órbita."
+    },
+    {
+      "archivo": "piso_orbital_piso_orbital",
+      "base": "piso_orbital_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PISO ORBITAL – PISO ORBITAL"
+    },
+    {
+      "archivo": "nariz_nariz",
+      "base": "nariz_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "NARIZ – NARIZ"
+    },
+    {
+      "archivo": "canto_canto",
+      "base": "canto_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CANTO – CANTO"
+    },
+    {
+      "archivo": "trocanter_menor_izquierdo",
+      "base": "trocanter_menor_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "TROCÁNTER MENOR IZQUIERDO",
+      "punto": "en la parte alta e interna del muslo IZQUIERDO de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "En la parte alta e interna del muslo izquierdo, unos 8 cm por debajo de la ingle."
+    },
+    {
+      "archivo": "trocanter_menor_trocanter_menor",
+      "base": "trocanter_menor_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "TROCÁNTER MENOR – TROCÁNTER MENOR"
+    },
+    {
+      "archivo": "suprapubico_izquierdo",
+      "base": "suprapubico_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "SUPRAPÚBICO",
+      "punto": "1 cm a la IZQUIERDA de la persona respecto a la línea media (a la DERECHA de la imagen), a la misma altura",
+      "ubicacion": "Justo por encima del pubis, junto a la línea media, por debajo de la vejiga."
+    },
+    {
+      "archivo": "suprapubico_suprapubico",
+      "base": "suprapubico_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "SUPRAPÚBICO – SUPRAPÚBICO"
+    },
+    {
+      "archivo": "pudendo_izquierdo",
+      "base": "pudendo_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PUDENDO IZQUIERDO",
+      "punto": "en la parte interna de la ingle IZQUIERDA de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "En la parte interna de la ingle izquierda, unos 5 cm hacia afuera de la línea media."
+    },
+    {
+      "archivo": "pudendo_pudendo",
+      "base": "pudendo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PUDENDO – PUDENDO"
+    },
+    {
+      "archivo": "polo_polo",
+      "base": "polo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "POLO – POLO"
+    },
+    {
+      "archivo": "seno_frontal_izquierdo",
+      "base": "seno_frontal_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "SENO FRONTAL IZQUIERDO",
+      "punto": "por encima de la parte interna de la ceja IZQUIERDA de la persona, que en esta foto de frente queda a la DERECHA de la imagen",
+      "ubicacion": "Justo por encima de la parte interna de la ceja izquierda."
+    },
+    {
+      "archivo": "seno_frontal_seno_frontal",
+      "base": "seno_frontal_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "SENO FRONTAL – SENO FRONTAL"
+    },
+    {
+      "archivo": "rama_mandibular_rama_mandibular",
+      "base": "rama_mandibular_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "RAMA MANDIBULAR – RAMA MANDIBULAR"
+    },
+    {
+      "archivo": "tibia_tibia",
+      "base": "tibia_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "TIBIA – TIBIA"
+    },
+    {
+      "archivo": "perone_perone",
+      "base": "perone_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PERONÉ – PERONÉ"
+    },
+    {
+      "archivo": "empeine_empeine",
+      "base": "empeine_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "EMPEINE – EMPEINE"
+    },
+    {
+      "archivo": "dorsal_6_dorsal_6",
+      "base": "dorsal_6_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DORSAL 6 – DORSAL 6"
+    },
+    {
+      "archivo": "cuadrado_cuadrado",
+      "base": "cuadrado_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CUADRADO – CUADRADO"
     }
   ]
 }
