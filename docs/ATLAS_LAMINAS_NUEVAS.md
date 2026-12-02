@@ -208,3 +208,14 @@ Páncreas a secas usa la lámina del cuerpo del páncreas.
 **No llevan lámina** (no son un lugar del cuerpo): nombres de microorganismos (Bordetella,
 Pneumocystis, Herpes 2…), emociones (Depresión, Ira explosiva…) e indicaciones genéricas (Dolor,
 Cicatriz, Punto trauma, Articulación dolorosa, Lunar, Hemangioma).
+
+**Resultado del lote 12 (1 dic, noche):** 50 láminas publicadas (índice v=10, 568 láminas, 1115/1407
+pares con las dos láminas en el atlas). Dedo pulgar y Dedo anular van en el **pie**, igual que la
+lámina de Dedo medio del manual. Se rehacen en el lote 13: Contraciego doble (texto), Arco cigomático
+doble, Cáliz renal, Lumbar 5 y Hoyuelo del glúteo (salieron del lado equivocado), Atlas izquierdo
+(texto) y Dedo pulgar (decía «mano»); Plexo axilar y Dental fallaron en ChatGPT.
+
+**Lote 13:** gemelas de las madres aprobadas: rojo en el mismo lugar para línea media u órgano de un
+solo lado (Ano, Próstata, Pene, Ombligo, Lumbares, Dorsales, Yeyuno, Ganglios mesentéricos, Aorta),
+espejo al lado izquierdo para puntos bilaterales (Mastoides, Costo diafragmático, Mama, Nervio femoral,
+Maxilar, Dedo anular, Talón) y doble polaridad para todos los pares «X – X» que los piden.

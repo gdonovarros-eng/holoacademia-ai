@@ -2974,7 +2974,11 @@
       "base": "contraciego_derecho",
       "cambio": "color",
       "iman": "doble",
-      "titulo": "CONTRACIEGO – CONTRACIEGO"
+      "titulo": "CONTRACIEGO – CONTRACIEGO",
+      "punto": "en la parte baja IZQUIERDA del abdomen, el punto opuesto al ciego, sobre el colon descendente",
+      "ubicacion": "En la parte baja izquierda del abdomen, en el punto opuesto al ciego, sobre el colon descendente.",
+      "funcion": "Corresponde al contraciego, el punto opuesto al ciego en el lado izquierdo del abdomen.",
+      "nota": "No menciones el colon ascendente y no dibujes apéndice ni ciego del lado izquierdo."
     },
     {
       "archivo": "conducto_de_vesicula_izquierda",
@@ -3037,7 +3041,8 @@
       "base": "arco_cigomatico_derecho",
       "cambio": "color",
       "iman": "doble",
-      "titulo": "ARCO CIGOMÁTICO – ARCO CIGOMÁTICO"
+      "titulo": "ARCO CIGOMÁTICO – ARCO CIGOMÁTICO",
+      "punto": "sobre el arco cigomático DERECHO de la persona, que en esta foto de frente queda a la IZQUIERDA de la imagen"
     },
     {
       "archivo": "aquiles_superior_aquiles_superior",
@@ -3087,7 +3092,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "ATLAS",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En la base del cráneo, ligeramente a la izquierda, sobre la primera vértebra cervical (atlas).",
+      "nota": "En el texto di «izquierda», nunca «derecha»."
     },
     {
       "archivo": "vena_porta_derecho",
@@ -3194,10 +3201,11 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "CÁLIZ RENAL",
-      "punto": "sobre el riñón derecho, en su borde interno a media altura (el hilio, donde están los cálices)",
+      "punto": "sobre el borde interno del riñón DERECHO de la persona, a media altura (el hilio); en esta foto de ESPALDA el riñón derecho es el que queda a la DERECHA de la imagen",
       "ubicacion": "Sobre el riñón derecho, en su borde interno a media altura.",
       "funcion": "Corresponde a los cálices renales, que recogen la orina dentro del riñón.",
-      "anatomia": "el riñón derecho con sus cálices"
+      "anatomia": "el riñón derecho con sus cálices",
+      "nota": "Debajo del título va el subtítulo «Imán negro (−)» con el círculo negro."
     },
     {
       "archivo": "yeyuno_derecho",
@@ -3227,9 +3235,10 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "DEDO PULGAR DERECHO",
-      "punto": "sobre la uña del dedo pulgar de la mano derecha",
-      "ubicacion": "En el dedo pulgar de la mano derecha, sobre la uña.",
-      "funcion": "Corresponde al dedo pulgar y sus articulaciones."
+      "punto": "sobre la uña del dedo gordo (pulgar) del pie derecho",
+      "ubicacion": "En el dedo gordo (pulgar) del pie derecho, sobre la uña.",
+      "funcion": "Corresponde al dedo pulgar y sus articulaciones.",
+      "nota": "Es el pie, no la mano: no escribas «mano»."
     },
     {
       "archivo": "dedo_anular_derecho",
@@ -3237,8 +3246,8 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "DEDO ANULAR DERECHO",
-      "punto": "sobre la uña del dedo anular de la mano derecha",
-      "ubicacion": "En el dedo anular de la mano derecha, sobre la uña.",
+      "punto": "sobre la uña del cuarto dedo (anular) del pie derecho",
+      "ubicacion": "En el dedo anular del pie derecho, sobre la uña.",
       "funcion": "Corresponde al dedo anular y sus articulaciones."
     },
     {
@@ -3269,7 +3278,7 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "LUMBAR 5 DERECHA",
-      "punto": "en la espalda baja, del lado DERECHO de la columna, a la altura de la quinta vértebra lumbar, justo por encima del sacro",
+      "punto": "en la espalda baja, junto a la columna a la altura de la quinta vértebra lumbar, justo por encima del sacro, del lado DERECHO de la persona; en esta foto de ESPALDA el lado derecho de la persona queda a la DERECHA de la imagen",
       "ubicacion": "En la espalda, del lado derecho, a la altura de la quinta vértebra lumbar (L5), junto a la columna.",
       "funcion": "Relación con estructuras lumbares, órganos internos y procesos energéticos del cuerpo."
     },
@@ -3279,10 +3288,11 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "HOYUELO DEL GLÚTEO DERECHO",
-      "punto": "en el hoyuelo derecho de la espalda baja, la pequeña fosita sobre la articulación sacroilíaca derecha",
+      "punto": "en el hoyuelo de la espalda baja sobre la articulación sacroilíaca, del lado DERECHO de la persona; en esta foto de ESPALDA el lado derecho de la persona queda a la DERECHA de la imagen",
       "ubicacion": "En el hoyuelo derecho de la espalda baja, sobre la articulación sacroilíaca.",
       "funcion": "Corresponde a la articulación sacroilíaca, que une la columna con la pelvis.",
-      "anatomia": "la articulación sacroilíaca"
+      "anatomia": "la articulación sacroilíaca",
+      "nota": "Debajo del título va el subtítulo «Imán negro (−)» con el círculo negro."
     },
     {
       "archivo": "seno_auriculoventricular_derecho",
@@ -3489,6 +3499,292 @@
       "punto": "en la línea media de la nuca, justo por debajo del hueso de atrás de la cabeza (occipital)",
       "ubicacion": "En la línea media de la nuca, justo por debajo del occipital.",
       "funcion": "Corresponde a la nuca y a la unión de la cabeza con el cuello."
+    },
+    {
+      "archivo": "ano_izquierdo",
+      "base": "ano_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "ANO",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "prostata_izquierdo",
+      "base": "prostata_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "PRÓSTATA",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "pene_izquierdo",
+      "base": "pene_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "PENE",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "ombligo_izquierdo",
+      "base": "ombligo_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "OMBLIGO"
+    },
+    {
+      "archivo": "lumbares_izquierdo",
+      "base": "lumbares_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "LUMBARES"
+    },
+    {
+      "archivo": "dorsales_izquierdo",
+      "base": "dorsales_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "DORSALES"
+    },
+    {
+      "archivo": "yeyuno_izquierdo",
+      "base": "yeyuno_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "YEYUNO"
+    },
+    {
+      "archivo": "ganglios_mesentericos_izquierdo",
+      "base": "ganglios_mesentericos_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "GANGLIOS MESENTÉRICOS"
+    },
+    {
+      "archivo": "aorta_izquierdo",
+      "base": "aorta_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "AORTA"
+    },
+    {
+      "archivo": "mastoides_izquierdo",
+      "base": "mastoides_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "MASTOIDES IZQUIERDA",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "costo_diafragmatico_izquierdo",
+      "base": "costo_diafragmatico_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "COSTO DIAFRAGMÁTICO",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "mama_izquierdo",
+      "base": "mama_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "MAMA IZQUIERDA",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "nervio_femoral_izquierdo",
+      "base": "nervio_femoral_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "NERVIO FEMORAL",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "maxilar_izquierdo",
+      "base": "maxilar_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "MAXILAR",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "dedo_anular_izquierdo",
+      "base": "dedo_anular_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "DEDO ANULAR IZQUIERDO",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "talon_izquierdo",
+      "base": "talon_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "TALÓN IZQUIERDO",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+    },
+    {
+      "archivo": "ano_ano",
+      "base": "ano_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ANO – ANO",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "prostata_prostata",
+      "base": "prostata_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PRÓSTATA – PRÓSTATA",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "pene_pene",
+      "base": "pene_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PENE – PENE",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "ombligo_ombligo",
+      "base": "ombligo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "OMBLIGO – OMBLIGO"
+    },
+    {
+      "archivo": "lumbares_lumbares",
+      "base": "lumbares_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "LUMBARES – LUMBARES"
+    },
+    {
+      "archivo": "dorsales_dorsales",
+      "base": "dorsales_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DORSALES – DORSALES"
+    },
+    {
+      "archivo": "yeyuno_yeyuno",
+      "base": "yeyuno_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "YEYUNO – YEYUNO"
+    },
+    {
+      "archivo": "vena_porta_vena_porta",
+      "base": "vena_porta_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "VENA PORTA – VENA PORTA"
+    },
+    {
+      "archivo": "aorta_aorta",
+      "base": "aorta_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "AORTA – AORTA"
+    },
+    {
+      "archivo": "colon_sigmoides_colon_sigmoides",
+      "base": "colon_sigmoides_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "COLON SIGMOIDES – COLON SIGMOIDES"
+    },
+    {
+      "archivo": "cola_de_caballo_cola_de_caballo",
+      "base": "cola_de_caballo_izquierdo",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "COLA DE CABALLO – COLA DE CABALLO"
+    },
+    {
+      "archivo": "bronquio_bronquio",
+      "base": "bronquio_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "BRONQUIO – BRONQUIO"
+    },
+    {
+      "archivo": "mastoides_mastoides",
+      "base": "mastoides_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "MASTOIDES – MASTOIDES"
+    },
+    {
+      "archivo": "costo_diafragmatico_costo_diafragmatico",
+      "base": "costo_diafragmatico_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "COSTO DIAFRAGMÁTICO – COSTO DIAFRAGMÁTICO"
+    },
+    {
+      "archivo": "mama_mama",
+      "base": "mama_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "MAMA – MAMA"
+    },
+    {
+      "archivo": "nervio_femoral_nervio_femoral",
+      "base": "nervio_femoral_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "NERVIO FEMORAL – NERVIO FEMORAL"
+    },
+    {
+      "archivo": "maxilar_maxilar",
+      "base": "maxilar_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "MAXILAR – MAXILAR"
+    },
+    {
+      "archivo": "dedo_anular_dedo_anular",
+      "base": "dedo_anular_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DEDO ANULAR – DEDO ANULAR"
+    },
+    {
+      "archivo": "talon_talon",
+      "base": "talon_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "TALÓN – TALÓN"
+    },
+    {
+      "archivo": "linea_arcuata_linea_arcuata",
+      "base": "linea_arcuata_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "LÍNEA ARCUATA – LÍNEA ARCUATA"
+    },
+    {
+      "archivo": "gluteo_medio_gluteo_medio",
+      "base": "gluteo_medio_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "GLÚTEO MEDIO – GLÚTEO MEDIO"
+    },
+    {
+      "archivo": "cabeza_de_femur_cabeza_de_femur",
+      "base": "cabeza_de_femur_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CABEZA DE FÉMUR – CABEZA DE FÉMUR"
+    },
+    {
+      "archivo": "femur_bajo_femur_bajo",
+      "base": "femur_bajo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "FÉMUR BAJO – FÉMUR BAJO"
     }
   ]
 }
