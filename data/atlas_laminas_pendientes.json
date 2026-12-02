@@ -3901,6 +3901,334 @@
       "cambio": "color",
       "iman": "doble",
       "titulo": "DEDO PULGAR – DEDO PULGAR"
+    },
+    {
+      "archivo": "xifoides_derecho",
+      "base": "esternon_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "XIFOIDES",
+      "punto": "en la línea media del pecho, sobre la punta inferior del esternón (apéndice xifoides), justo encima de la boca del estómago",
+      "ubicacion": "En la línea media, sobre la punta inferior del esternón (apéndice xifoides).",
+      "funcion": "Corresponde al apéndice xifoides, la punta inferior del esternón.",
+      "anatomia": "el esternón con su apéndice xifoides"
+    },
+    {
+      "archivo": "hioides_derecho",
+      "base": "laringe_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "HIOIDES",
+      "punto": "en la línea media del cuello, justo por encima de la manzana de Adán, en el pliegue entre el cuello y la barbilla",
+      "ubicacion": "En la línea media del cuello, justo por encima de la manzana de Adán.",
+      "funcion": "Corresponde al hueso hioides, que sostiene la lengua y la laringe.",
+      "anatomia": "el hueso hioides en forma de herradura"
+    },
+    {
+      "archivo": "epiglotis_derecho",
+      "base": "laringe_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "EPIGLOTIS",
+      "punto": "en la línea media del cuello, a la altura de la parte alta de la laringe, entre el hioides y la manzana de Adán",
+      "ubicacion": "En la línea media del cuello, en la parte alta de la laringe.",
+      "funcion": "Corresponde a la epiglotis, la tapa que cierra la vía del aire al tragar.",
+      "anatomia": "la laringe con la epiglotis"
+    },
+    {
+      "archivo": "tabique_nasal_derecho",
+      "base": "nariz_nariz",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "TABIQUE NASAL",
+      "punto": "en la línea media de la nariz, sobre el puente nasal a media altura (el tabique que separa las fosas nasales)",
+      "ubicacion": "En la línea media de la nariz, a media altura del puente nasal.",
+      "funcion": "Corresponde al tabique nasal, que separa las dos fosas nasales.",
+      "anatomia": "el tabique nasal"
+    },
+    {
+      "archivo": "unguis_derecho",
+      "base": "ojo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "UNGUIS",
+      "punto": "en el ángulo interno del ojo derecho, junto a la raíz de la nariz (hueso lagrimal)",
+      "ubicacion": "En el ángulo interno del ojo derecho, junto a la raíz de la nariz.",
+      "funcion": "Corresponde al hueso unguis o lagrimal, junto al conducto de las lágrimas.",
+      "anatomia": "el hueso lagrimal (unguis) junto al ojo"
+    },
+    {
+      "archivo": "seno_etmoidal_derecho",
+      "base": "seno_frontal_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "SENO ETMOIDAL",
+      "punto": "entre los dos ojos, a la derecha de la raíz de la nariz, un poco más abajo que el seno frontal",
+      "ubicacion": "Entre los ojos, a un lado de la raíz de la nariz.",
+      "funcion": "Corresponde al seno etmoidal, cavidad de aire entre los ojos.",
+      "anatomia": "el seno etmoidal entre los ojos"
+    },
+    {
+      "archivo": "seno_esfenoidal_derecho",
+      "base": "temporal_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "SENO ESFENOIDAL",
+      "punto": "en la sien derecha, por delante de la oreja y a la altura del ojo (proyección del seno esfenoidal)",
+      "ubicacion": "En la sien derecha, por delante de la oreja, a la altura del ojo.",
+      "funcion": "Corresponde al seno esfenoidal, cavidad de aire en el centro del cráneo.",
+      "anatomia": "el seno esfenoidal en lo profundo del cráneo"
+    },
+    {
+      "archivo": "adenoides_derecho",
+      "base": "nariz_nariz",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "ADENOIDES",
+      "punto": "en la línea media, en la base de la nariz, justo debajo de las fosas nasales (proyección de las adenoides, detrás de la nariz)",
+      "ubicacion": "En la línea media, en la base de la nariz, por detrás de las fosas nasales.",
+      "funcion": "Corresponde a las adenoides, tejido de defensa detrás de la nariz.",
+      "anatomia": "la parte de atrás de la cavidad nasal con las adenoides"
+    },
+    {
+      "archivo": "epiclavio_derecho",
+      "base": "clavicula_media_derecha",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "EPICLAVIO",
+      "punto": "justo por encima de la clavícula derecha, en el hueco a media altura de la clavícula",
+      "ubicacion": "Justo por encima de la clavícula derecha, en el hueco supraclavicular.",
+      "funcion": "Corresponde a la zona que está sobre la clavícula."
+    },
+    {
+      "archivo": "costilla_falsa_derecho",
+      "base": "costo_diafragmatico_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "COSTILLA FALSA",
+      "punto": "en el costado derecho, sobre las últimas costillas (costillas falsas), un poco por debajo y por fuera del borde costal",
+      "ubicacion": "En el costado derecho, sobre las últimas costillas.",
+      "funcion": "Corresponde a las costillas falsas, las que no llegan directo al esternón.",
+      "anatomia": "las costillas falsas, las últimas de la caja torácica"
+    },
+    {
+      "archivo": "gracilis_superior_derecho",
+      "base": "tensor_fascia_lata_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "GRACILIS SUPERIOR",
+      "punto": "en la cara interna del muslo derecho, en su parte alta, cerca de la ingle",
+      "ubicacion": "En la cara interna del muslo derecho, en su parte alta, cerca de la ingle.",
+      "funcion": "Corresponde a la parte alta del músculo grácil, en la cara interna del muslo.",
+      "anatomia": "el músculo grácil en la cara interna del muslo"
+    },
+    {
+      "archivo": "prominencia_occipital_derecho",
+      "base": "occipital_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PROMINENCIA OCCIPITAL",
+      "punto": "en la línea media de la parte de atrás de la cabeza, sobre el bulto óseo del occipital (protuberancia occipital externa)",
+      "ubicacion": "En la línea media de la nuca alta, sobre el bulto óseo del occipital.",
+      "funcion": "Corresponde a la protuberancia occipital externa, en la parte de atrás del cráneo.",
+      "anatomia": "el hueso occipital con su protuberancia"
+    },
+    {
+      "archivo": "cisura_lambda_derecho",
+      "base": "parietal_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CISURA LAMBDA",
+      "punto": "en la parte de atrás de la cabeza, en la línea media, donde se unen los parietales con el occipital (sutura lambdoidea)",
+      "ubicacion": "En la parte de atrás de la cabeza, donde se unen los parietales con el occipital.",
+      "funcion": "Corresponde a la sutura lambdoidea, unión de los parietales con el occipital.",
+      "anatomia": "las suturas del cráneo en forma de lambda"
+    },
+    {
+      "archivo": "corona_derecho",
+      "base": "parietal_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CORONA",
+      "punto": "en lo más alto de la cabeza, en la línea media (coronilla): si la foto mira la cabeza desde arriba, el círculo va en el CENTRO de la cabeza, no en el borde",
+      "ubicacion": "En lo más alto de la cabeza, en la línea media (coronilla).",
+      "funcion": "Corresponde a la coronilla, la parte más alta de la cabeza."
+    },
+    {
+      "archivo": "cuerpo_calloso_derecho",
+      "base": "talamo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CUERPO CALLOSO",
+      "punto": "en lo alto de la cabeza, en la línea media, sobre el cuerpo calloso que une los dos hemisferios",
+      "ubicacion": "En lo alto de la cabeza, en la línea media.",
+      "funcion": "Corresponde al cuerpo calloso, el puente que une los dos hemisferios del cerebro.",
+      "anatomia": "el cuerpo calloso entre los dos hemisferios del cerebro"
+    },
+    {
+      "archivo": "cuarto_ventriculo_derecho",
+      "base": "bulbo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CUARTO VENTRÍCULO",
+      "punto": "en la línea media de la nuca, justo por encima del bulbo, en la base del cráneo",
+      "ubicacion": "En la línea media de la base del cráneo, justo por encima del bulbo.",
+      "funcion": "Corresponde al cuarto ventrículo, cavidad del líquido cefalorraquídeo junto al bulbo.",
+      "anatomia": "el cuarto ventrículo entre el cerebelo y el bulbo"
+    },
+    {
+      "archivo": "puente_de_varolo_derecho",
+      "base": "bulbo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PUENTE DE VAROLO",
+      "punto": "en la base del cráneo, un poco por encima del punto del bulbo, en la línea media",
+      "ubicacion": "En la base del cráneo, por encima del bulbo, en la línea media.",
+      "funcion": "Corresponde al puente de Varolio, parte del tronco del encéfalo.",
+      "anatomia": "el tronco del encéfalo con el puente de Varolio"
+    },
+    {
+      "archivo": "hipocampo_derecho",
+      "base": "temporal_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "HIPOCAMPO",
+      "punto": "en el lado derecho de la cabeza, por encima de la oreja (proyección del hipocampo en el lóbulo temporal)",
+      "ubicacion": "En el lado derecho de la cabeza, por encima de la oreja.",
+      "funcion": "Corresponde al hipocampo, relacionado con la memoria.",
+      "anatomia": "el hipocampo dentro del lóbulo temporal"
+    },
+    {
+      "archivo": "prominencia_occipital_izquierdo",
+      "base": "prominencia_occipital_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "PROMINENCIA OCCIPITAL"
+    },
+    {
+      "archivo": "tabique_nasal_izquierdo",
+      "base": "tabique_nasal_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "TABIQUE NASAL"
+    },
+    {
+      "archivo": "puente_de_varolo_izquierdo",
+      "base": "puente_de_varolo_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "PUENTE DE VAROLO"
+    },
+    {
+      "archivo": "xifoides_izquierdo",
+      "base": "xifoides_derecho",
+      "cambio": "color",
+      "iman": "rojo",
+      "titulo": "XIFOIDES"
+    },
+    {
+      "archivo": "gracilis_superior_izquierdo",
+      "base": "gracilis_superior_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "GRACILIS SUPERIOR",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En la cara interna del muslo izquierdo, en su parte alta, cerca de la ingle.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "costilla_falsa_izquierdo",
+      "base": "costilla_falsa_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "COSTILLA FALSA IZQUIERDA",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En el costado izquierdo, sobre las últimas costillas.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "xifoides_xifoides",
+      "base": "xifoides_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "XIFOIDES – XIFOIDES"
+    },
+    {
+      "archivo": "unguis_unguis",
+      "base": "unguis_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "UNGUIS – UNGUIS"
+    },
+    {
+      "archivo": "seno_etmoidal_seno_etmoidal",
+      "base": "seno_etmoidal_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "SENO ETMOIDAL – SENO ETMOIDAL"
+    },
+    {
+      "archivo": "seno_esfenoidal_seno_esfenoidal",
+      "base": "seno_esfenoidal_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "SENO ESFENOIDAL – SENO ESFENOIDAL"
+    },
+    {
+      "archivo": "hipocampo_hipocampo",
+      "base": "hipocampo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HIPOCAMPO – HIPOCAMPO"
+    },
+    {
+      "archivo": "hioides_hioides",
+      "base": "hioides_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HIOIDES – HIOIDES"
+    },
+    {
+      "archivo": "epiclavio_epiclavio",
+      "base": "epiclavio_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "EPICLAVIO – EPICLAVIO"
+    },
+    {
+      "archivo": "cuerpo_calloso_cuerpo_calloso",
+      "base": "cuerpo_calloso_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CUERPO CALLOSO – CUERPO CALLOSO"
+    },
+    {
+      "archivo": "cisura_lambda_cisura_lambda",
+      "base": "cisura_lambda_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CISURA LAMBDA – CISURA LAMBDA"
+    },
+    {
+      "archivo": "adenoides_adenoides",
+      "base": "adenoides_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ADENOIDES – ADENOIDES"
+    },
+    {
+      "archivo": "hueco_maxilar_hueco_maxilar",
+      "base": "hueco_maxilar_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HUECO MAXILAR – HUECO MAXILAR"
+    },
+    {
+      "archivo": "ante_cuerno_ante_cuerno",
+      "base": "ante_cuerno_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ANTE CUERNO – ANTE CUERNO"
     }
   ]
 }

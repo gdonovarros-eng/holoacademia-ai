@@ -233,3 +233,16 @@ y, como aproximación a revisar, oreja / conducto oído / canal auditivo → Oí
 parietales / parietal posterior → Parietal, mediastino inferior → Mediastino, rama mandibular lateral →
 Rama mandibular, infraaxilar / retro axilar → Axila. Índice v=12: 628 láminas; 1243/1407 pares con
 las dos láminas.
+
+**Lote 15 (2 dic, madrugada):** 17 madres nuevas de puntos sin lámina, ubicadas por anatomía (**revisar
+con alguien del área**): Xifoides, Hioides, Epiglotis, Tabique nasal, Unguis, Seno etmoidal, Seno
+esfenoidal, Adenoides, Epiclavio, Costilla falsa, Gracilis superior, Prominencia occipital, Cisura
+lambda, Cuerpo calloso, Cuarto ventrículo, Puente de Varolio e Hipocampo (Corona se rehace).
+Sinónimos aproximados nuevos: seno nasal / paranasal → Hueco maxilar, yunque → Oído, área visual →
+Occipital, carótica yugular → Carótida, amígdala → Angina (amígdalas de la garganta; en «Tálamo –
+Amígdala» quizá sea la amígdala cerebral), alvéolo → Pulmón, epoglotis → Epiglotis, apéndice xifoides →
+Xifoides, coronilla → Corona. Índice v=13: 645 láminas; 1254/1407 pares con las dos láminas.
+
+**Sin lámina por ahora** (nombre poco claro, hace falta alguien del área): Prepolo, Antepolo, Borde
+calloso, Tallo parietal, Glándula palatina, Capitis, Nudo, Staquibraquis, Plexo dorsal, Afin, Presin,
+Agujero, Pasciano, Ecuador, Suprasensorial, Corteza, Percepción, Gen, Cola de mandibular, Pecho.
