@@ -246,3 +246,7 @@ Xifoides, coronilla → Corona. Índice v=13: 645 láminas; 1254/1407 pares con 
 **Sin lámina por ahora** (nombre poco claro, hace falta alguien del área): Prepolo, Antepolo, Borde
 calloso, Tallo parietal, Glándula palatina, Capitis, Nudo, Staquibraquis, Plexo dorsal, Afin, Presin,
 Agujero, Pasciano, Ecuador, Suprasensorial, Corteza, Percepción, Gen, Cola de mandibular, Pecho.
+
+**Lote 16 (2 dic):** primeras 7 gemelas publicadas (Prominencia occipital, Tabique nasal, Puente de
+Varolio y Xifoides en rojo; Gracilis superior y Costilla falsa izquierdas; Xifoides doble). El cupo
+de imágenes se agotó; el resto del lote (12 dobles y Corona) sigue cuando se libere. Índice v=14.
