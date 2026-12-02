@@ -3092,9 +3092,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "ATLAS",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "punto": "en la base del cráneo, ligeramente a la IZQUIERDA de la columna; en esta foto de ESPALDA el lado izquierdo de la persona queda a la IZQUIERDA de la imagen (al revés que en la lámina adjunta)",
       "ubicacion": "En la base del cráneo, ligeramente a la izquierda, sobre la primera vértebra cervical (atlas).",
-      "nota": "En el texto di «izquierda», nunca «derecha»."
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "vena_porta_derecho",
@@ -3572,7 +3572,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "MASTOIDES IZQUIERDA",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "Detrás de la oreja izquierda, sobre la apófisis mastoides, el hueso que sobresale detrás del lóbulo.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "costo_diafragmatico_izquierdo",
@@ -3580,7 +3582,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "COSTO DIAFRAGMÁTICO",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "Sobre el borde de las costillas izquierdas, en la línea que baja desde la mitad de la clavícula.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "mama_izquierdo",
@@ -3588,7 +3592,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "MAMA IZQUIERDA",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "sobre el pezón IZQUIERDO, reflejo exacto del punto de la lámina adjunta; la glándula mamaria translúcida también se dibuja en la mama izquierda",
+      "ubicacion": "Sobre el pezón izquierdo, en el centro de la mama.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "nervio_femoral_izquierdo",
@@ -3596,7 +3602,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "NERVIO FEMORAL",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En la ingle izquierda, justo por debajo del pliegue inguinal.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "maxilar_izquierdo",
@@ -3604,7 +3612,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "MAXILAR",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "Por debajo del pómulo izquierdo, a un lado de la nariz, sobre el maxilar superior.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "dedo_anular_izquierdo",
@@ -3612,7 +3622,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "DEDO ANULAR IZQUIERDO",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "en el pie IZQUIERDO: refleja la foto completa como en un espejo (el dedo gordo queda del otro lado) y pon el círculo sobre la uña del cuarto dedo",
+      "ubicacion": "En el dedo anular del pie izquierdo, sobre la uña.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "talon_izquierdo",
@@ -3620,7 +3632,9 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "TALÓN IZQUIERDO",
-      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)"
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En la parte de atrás del talón izquierdo, sobre el calcáneo.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
       "archivo": "ano_ano",
@@ -3785,6 +3799,108 @@
       "cambio": "color",
       "iman": "doble",
       "titulo": "FÉMUR BAJO – FÉMUR BAJO"
+    },
+    {
+      "archivo": "lumbar_5_izquierdo",
+      "base": "lumbar_5_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "LUMBAR 5 IZQUIERDA",
+      "punto": "del lado IZQUIERDO de la persona; en esta foto de ESPALDA el lado izquierdo queda a la IZQUIERDA de la imagen (reflejo exacto del punto de la lámina adjunta)",
+      "ubicacion": "En la espalda, del lado izquierdo, a la altura de la quinta vértebra lumbar (L5), junto a la columna.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "hoyuelo_del_gluteo_izquierdo",
+      "base": "hoyuelo_del_gluteo_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "HOYUELO DEL GLÚTEO IZQUIERDO",
+      "punto": "del lado IZQUIERDO de la persona; en esta foto de ESPALDA el lado izquierdo queda a la IZQUIERDA de la imagen (reflejo exacto del punto de la lámina adjunta)",
+      "ubicacion": "En el hoyuelo izquierdo de la espalda baja, sobre la articulación sacroilíaca.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "caliz_renal_izquierdo",
+      "base": "caliz_renal_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "CÁLIZ RENAL",
+      "punto": "del lado IZQUIERDO de la persona; en esta foto de ESPALDA el lado izquierdo queda a la IZQUIERDA de la imagen (reflejo exacto del punto de la lámina adjunta); el círculo va en el borde interno del riñón izquierdo",
+      "ubicacion": "Sobre el riñón izquierdo, en su borde interno a media altura.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "plexo_axilar_izquierdo",
+      "base": "plexo_axilar_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "PLEXO AXILAR",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En el fondo de la axila izquierda.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "dental_izquierdo",
+      "base": "dental_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "DENTAL",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "Sobre la mejilla izquierda, a la altura de las muelas superiores.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "dedo_pulgar_izquierdo",
+      "base": "dedo_pulgar_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "DEDO PULGAR IZQUIERDO",
+      "punto": "en el pie IZQUIERDO: refleja la foto completa como en un espejo y pon el círculo sobre la uña del dedo gordo",
+      "ubicacion": "En el dedo gordo (pulgar) del pie izquierdo, sobre la uña.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "lumbar_5_lumbar_5",
+      "base": "lumbar_5_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "LUMBAR 5 – LUMBAR 5"
+    },
+    {
+      "archivo": "hoyuelo_del_gluteo_hoyuelo_del_gluteo",
+      "base": "hoyuelo_del_gluteo_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "HOYUELO DEL GLÚTEO – HOYUELO DEL GLÚTEO"
+    },
+    {
+      "archivo": "caliz_renal_caliz_renal",
+      "base": "caliz_renal_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CÁLIZ RENAL – CÁLIZ RENAL"
+    },
+    {
+      "archivo": "plexo_axilar_plexo_axilar",
+      "base": "plexo_axilar_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PLEXO AXILAR – PLEXO AXILAR"
+    },
+    {
+      "archivo": "dental_dental",
+      "base": "dental_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DENTAL – DENTAL"
+    },
+    {
+      "archivo": "dedo_pulgar_dedo_pulgar",
+      "base": "dedo_pulgar_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DEDO PULGAR – DEDO PULGAR"
     }
   ]
 }

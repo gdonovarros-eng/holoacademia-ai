@@ -219,3 +219,9 @@ doble, Cáliz renal, Lumbar 5 y Hoyuelo del glúteo (salieron del lado equivocad
 solo lado (Ano, Próstata, Pene, Ombligo, Lumbares, Dorsales, Yeyuno, Ganglios mesentéricos, Aorta),
 espejo al lado izquierdo para puntos bilaterales (Mastoides, Costo diafragmático, Mama, Nervio femoral,
 Maxilar, Dedo anular, Talón) y doble polaridad para todos los pares «X – X» que los piden.
+
+**Resultado del lote 13 (1 dic, noche):** 40 láminas publicadas (índice v=11, 608 láminas,
+1223/1407 pares con las dos láminas en el atlas). Las gemelas «espejo» copiaban el texto del lado
+derecho: ahora cada ficha espejo lleva su propia `ubicacion` del lado izquierdo y una nota que prohíbe
+«derecho». Se rehacen en el lote 14 junto con las gemelas de Lumbar 5, Hoyuelo del glúteo, Cáliz renal,
+Plexo axilar, Dental y Dedo pulgar.
