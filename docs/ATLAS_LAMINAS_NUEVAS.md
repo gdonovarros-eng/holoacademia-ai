@@ -225,3 +225,11 @@ Maxilar, Dedo anular, Talón) y doble polaridad para todos los pares «X – X»
 derecho: ahora cada ficha espejo lleva su propia `ubicacion` del lado izquierdo y una nota que prohíbe
 «derecho». Se rehacen en el lote 14 junto con las gemelas de Lumbar 5, Hoyuelo del glúteo, Cáliz renal,
 Plexo axilar, Dental y Dedo pulgar.
+
+**Resultado del lote 14 (1 dic, noche):** las 20 láminas aprobadas (gemelas izquierdas con su texto
+corregido y gemelas de Lumbar 5, Hoyuelo del glúteo, Cáliz renal, Plexo axilar, Dental y Dedo
+pulgar). Sinónimos nuevos para erratas y variantes: antecuerno, temporoccipital, suprapopleo (exactos)
+y, como aproximación a revisar, oreja / conducto oído / canal auditivo → Oído, pezón → Mama,
+parietales / parietal posterior → Parietal, mediastino inferior → Mediastino, rama mandibular lateral →
+Rama mandibular, infraaxilar / retro axilar → Axila. Índice v=12: 628 láminas; 1243/1407 pares con
+las dos láminas.
