@@ -250,3 +250,22 @@ Agujero, Pasciano, Ecuador, Suprasensorial, Corteza, Percepción, Gen, Cola de m
 **Lote 16 (2 dic):** primeras 7 gemelas publicadas (Prominencia occipital, Tabique nasal, Puente de
 Varolio y Xifoides en rojo; Gracilis superior y Costilla falsa izquierdas; Xifoides doble). El cupo
 de imágenes se agotó; el resto del lote (12 dobles y Corona) sigue cuando se libere. Índice v=14.
+Al liberarse el cupo (2 dic, noche) se aprobaron las 12 dobles (Unguis, Senos etmoidal y esfenoidal,
+Hipocampo, Hioides, Epiclavio, Cuerpo calloso, Cisura lambda, Adenoides, Hueco maxilar, Ante cuerno) y
+Corona rehecha, ahora con el círculo al centro de la coronilla.
+
+**Lote 17 (2 dic, noche):** 11 madres nuevas de músculos, plexos y huesos del pie (**revisar con
+alguien del área**): Acromion, Plexo lumbar, Psoas ilíaco, Semimembranoso, Aductor, Sartorio, Ligamento
+externo de rodilla, Arco del pie, Metatarso, Tarso y Canal medular. Psoas ilíaco (salió de espalda y
+del lado izquierdo) y Arco del pie (quedó en el empeine) se rehicieron y quedaron bien. Sinónimos
+exactos nuevos: acromium → Acromion, músculo psoasilíaco → Psoas ilíaco. Aproximaciones nuevas a
+revisar: espiclavia / entre clavícula y cuello → Epiclavio, latisimus → Dorsal ancho, 4ª lumbar →
+Cuarta lumbar, pelvis hueso pélvico → Pelvis, espina ilíaca posterior → Hoyuelo del glúteo, rama
+isquion → Isquion, retrotensor de la fascia lata → Tensor fascia lata, costillas 1 al 12 → Costal,
+cérvico útero → Útero, contracrago → Oído.
+
+**Lote 18 (2 dic, noche):** gemelas de las madres del lote 17 que piden los pares (dobles de Tarso,
+Semimembranoso, Plexo lumbar, Psoas ilíaco, Metatarso, Dorsal ancho, Canal medular, Arco del pie,
+Aductor y Acromion; Sartorio izquierdo). Las 11 aprobadas. Índice v=15: 686 láminas; 1297/1407 pares
+con las dos láminas. Lo que falta son sobre todo patógenos, emociones, etiquetas genéricas («punto
+trauma», «cicatriz», «área de dolor») y los nombres poco claros de arriba.

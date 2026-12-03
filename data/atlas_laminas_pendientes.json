@@ -4229,6 +4229,207 @@
       "cambio": "color",
       "iman": "doble",
       "titulo": "ANTE CUERNO – ANTE CUERNO"
+    },
+    {
+      "archivo": "acromion_derecho",
+      "base": "deltoide_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "ACROMION",
+      "punto": "en la punta ósea del hombro derecho (acromion), en lo más alto del hombro, por encima del deltoides",
+      "anatomia": "la escápula con su acromion en la punta del hombro",
+      "ubicacion": "En la punta ósea del hombro derecho, en lo más alto del hombro.",
+      "funcion": "Corresponde al acromion, la punta de la escápula que forma el techo del hombro."
+    },
+    {
+      "archivo": "plexo_lumbar_derecho",
+      "base": "cuadrado_lumbar_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PLEXO LUMBAR",
+      "punto": "en la espalda baja, a la derecha de la columna, a la altura de las vértebras lumbares 2 a 4; en esta foto de ESPALDA el lado derecho de la persona queda a la DERECHA de la imagen",
+      "anatomia": "los nervios del plexo lumbar saliendo de la columna",
+      "ubicacion": "En la espalda baja, a la derecha de la columna, a la altura de L2–L4.",
+      "funcion": "Corresponde al plexo lumbar, red de nervios que va hacia la ingle y el muslo."
+    },
+    {
+      "archivo": "psoas_iliaco_derecho",
+      "base": "nervio_femoral_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "PSOAS ILÍACO",
+      "punto": "vista de FRENTE: en la parte baja del abdomen del lado DERECHO de la persona (en esta foto de frente queda a la IZQUIERDA de la imagen), un poco por encima del pliegue de la ingle y por dentro del hueso de la cadera",
+      "anatomia": "el músculo psoas ilíaco que baja desde la columna hasta el muslo",
+      "ubicacion": "En la parte baja del abdomen, del lado derecho, por dentro de la cadera y encima de la ingle.",
+      "funcion": "Corresponde al músculo psoas ilíaco, el principal flexor de la cadera."
+    },
+    {
+      "archivo": "semimembranoso_derecho",
+      "base": "femur_posterior_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "SEMIMEMBRANOSO",
+      "punto": "en la parte de atrás del muslo derecho, del lado interno, a media altura entre el glúteo y la rodilla; en esta foto de ESPALDA el lado derecho de la persona queda a la DERECHA de la imagen",
+      "anatomia": "el músculo semimembranoso en la cara posterior e interna del muslo",
+      "ubicacion": "En la parte de atrás del muslo derecho, del lado interno, a media altura.",
+      "funcion": "Corresponde al músculo semimembranoso, uno de los isquiotibiales."
+    },
+    {
+      "archivo": "aductor_derecho",
+      "base": "gracilis_superior_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "ADUCTOR",
+      "punto": "en la cara interna del muslo derecho, a media altura entre la ingle y la rodilla",
+      "anatomia": "los músculos aductores en la cara interna del muslo",
+      "ubicacion": "En la cara interna del muslo derecho, a media altura.",
+      "funcion": "Corresponde a los músculos aductores, que juntan las piernas."
+    },
+    {
+      "archivo": "sartorio_derecho",
+      "base": "cuadriceps_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "SARTORIO",
+      "punto": "en la cara anterior e interna del muslo derecho, a media altura, sobre la banda del músculo sartorio que cruza en diagonal",
+      "anatomia": "el músculo sartorio cruzando el muslo en diagonal",
+      "ubicacion": "En la cara anterior e interna del muslo derecho, a media altura.",
+      "funcion": "Corresponde al músculo sartorio, el más largo del cuerpo, que cruza el muslo en diagonal."
+    },
+    {
+      "archivo": "ligamento_externo_de_rodilla_derecho",
+      "base": "tibia_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "LIGAMENTO EXTERNO DE RODILLA",
+      "punto": "en el lado de afuera de la rodilla derecha, justo en la línea de la articulación",
+      "anatomia": "el ligamento lateral externo de la rodilla",
+      "ubicacion": "En el lado externo de la rodilla derecha, en la línea de la articulación.",
+      "funcion": "Corresponde al ligamento lateral externo, que estabiliza la rodilla por fuera."
+    },
+    {
+      "archivo": "arco_del_pie_derecho",
+      "base": "dedo_gordo_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "ARCO DEL PIE",
+      "punto": "en el BORDE interno del pie (el lado del dedo gordo), a medio camino entre el talón y la base del dedo gordo, justo donde la planta se curva hacia arriba formando el arco; NO lo pongas encima del empeine",
+      "anatomia": "los huesos del pie formando el arco plantar",
+      "ubicacion": "En el borde interno del pie derecho, en el arco, entre el talón y el dedo gordo.",
+      "funcion": "Corresponde al arco del pie o bóveda plantar."
+    },
+    {
+      "archivo": "metatarso_derecho",
+      "base": "dedo_medio_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "METATARSO",
+      "punto": "en el dorso del pie derecho, a media distancia entre los dedos y el tobillo, sobre los huesos largos del pie",
+      "anatomia": "los huesos metatarsianos del pie",
+      "ubicacion": "En el dorso del pie derecho, a media distancia entre los dedos y el tobillo.",
+      "funcion": "Corresponde a los metatarsianos, los cinco huesos largos del pie."
+    },
+    {
+      "archivo": "tarso_derecho",
+      "base": "dedo_medio_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "TARSO",
+      "punto": "en el dorso del pie derecho, justo delante del tobillo, sobre los huesos cortos del empeine",
+      "anatomia": "los huesos del tarso entre el tobillo y los metatarsianos",
+      "ubicacion": "En el dorso del pie derecho, justo delante del tobillo.",
+      "funcion": "Corresponde al tarso, el grupo de huesos cortos del empeine y el talón."
+    },
+    {
+      "archivo": "canal_medular_derecho",
+      "base": "dorsales_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "CANAL MEDULAR",
+      "punto": "en la línea media de la espalda, justo sobre la columna, a la altura de la mitad de la espalda",
+      "anatomia": "la médula espinal dentro del canal de la columna",
+      "ubicacion": "En la línea media de la espalda, sobre la columna.",
+      "funcion": "Corresponde al canal medular, por donde pasa la médula espinal."
+    },
+    {
+      "archivo": "sartorio_izquierdo",
+      "base": "sartorio_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "SARTORIO",
+      "punto": "del lado IZQUIERDO de la persona, a la misma altura (reflejo exacto respecto a la línea media)",
+      "ubicacion": "En la cara anterior e interna del muslo izquierdo, a media altura.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "tarso_tarso",
+      "base": "tarso_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "TARSO – TARSO"
+    },
+    {
+      "archivo": "semimembranoso_semimembranoso",
+      "base": "semimembranoso_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "SEMIMEMBRANOSO – SEMIMEMBRANOSO"
+    },
+    {
+      "archivo": "plexo_lumbar_plexo_lumbar",
+      "base": "plexo_lumbar_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PLEXO LUMBAR – PLEXO LUMBAR"
+    },
+    {
+      "archivo": "psoas_iliaco_psoas_iliaco",
+      "base": "psoas_iliaco_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "PSOAS ILÍACO – PSOAS ILÍACO"
+    },
+    {
+      "archivo": "metatarso_metatarso",
+      "base": "metatarso_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "METATARSO – METATARSO"
+    },
+    {
+      "archivo": "dorsal_ancho_dorsal_ancho",
+      "base": "dorsal_ancho_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "DORSAL ANCHO – DORSAL ANCHO"
+    },
+    {
+      "archivo": "canal_medular_canal_medular",
+      "base": "canal_medular_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "CANAL MEDULAR – CANAL MEDULAR"
+    },
+    {
+      "archivo": "arco_del_pie_arco_del_pie",
+      "base": "arco_del_pie_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ARCO DEL PIE – ARCO DEL PIE"
+    },
+    {
+      "archivo": "aductor_aductor",
+      "base": "aductor_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ADUCTOR – ADUCTOR"
+    },
+    {
+      "archivo": "acromion_acromion",
+      "base": "acromion_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "ACROMION – ACROMION"
     }
   ]
 }

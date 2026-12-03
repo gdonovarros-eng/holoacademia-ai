@@ -94,6 +94,9 @@ SINONIMOS = {
     # En el manual (pág. 46) es un solo punto: «Cervical 7 – Dorsal 1».
     "cervical 7": ["dorsal 1", "dorsal 1ª"],
     "lobulo posterior del higado": ["higado lobulo posterior", "lobulo posterior higado"],
+    "acromion": ["acromium", "acromio"],
+    "psoas iliaco": ["musculo psoasiliaco", "psoasiliaco", "psoas"],
+    "aductor": ["aductores"],
 }
 
 # Aproximaciones (1 dic, a pedido de Gerry): nombres relativos o con texto extra que traen los
@@ -110,8 +113,15 @@ SINONIMOS_APROX = {
     "cisura de silvio": ["cisura silvio"],
     # 2 dic: erratas y variantes que quedaban sin lámina
     "ante cuerno": ["antecuerno"],
+    "epiclavio": ["espiclavia", "entre clavicula y cuello"],
+    "dorsal ancho": ["latisimus", "latisimo"],
+    "cuarta lumbar": ["4ª lumbar", "4a lumbar", "4 lumbar"],
+    "pelvis": ["pelvis hueso pelvico", "hueso pelvico"],
+    "isquion": ["rama isquion"],
+    "tensor fascia lata": ["retrotensor de la fascia lata"],
+    "costal": ["costillas 1 al 12", "costillas 1 a 12"],
     "temporooccipital": ["temporoccipital"],
-    "oido": ["oreja", "conducto oido", "canal auditivo", "yunque"],
+    "oido": ["oreja", "conducto oido", "canal auditivo", "yunque", "contracrago"],
     "hueco maxilar": ["seno nasal", "seno paranasal"],
     "occipital": ["area visual"],
     "epiglotis": ["epoglotis"],
@@ -145,7 +155,7 @@ SINONIMOS_APROX = {
                "conducto central hepatico", "perihepatico", "suprahepatico", "retrohepatico"],
     "bazo": ["bazo horizontal", "bazo vertical", "bazo higado", "bazo punta del pancreas",
              "bazo vertical leucemia", "bazo horizontal yersinia"],
-    "utero": ["utero insomnio"],
+    "utero": ["utero insomnio", "cervico utero"],
     "pulmon": ["pulmon frontal", "pulmon contralateral", "pulmon bilateral", "pulmon streptococcus", "alveolo"],
     "corazon": ["corazon negatividad", "corazon crueldad", "corazon amargura", "punta baja del corazon"],
     "cava": ["cava ansiedad"],
@@ -179,7 +189,7 @@ SINONIMOS_APROX = {
                                  "auriculoventricular"],
     "aorta": ["boton aortico"],
     "costo diafragmatico": ["costo", "diafragmatico", "subdiafragma"],
-    "hoyuelo del gluteo": ["articulacion sacroiliaca", "articulacion sacro"],
+    "hoyuelo del gluteo": ["articulacion sacroiliaca", "articulacion sacro", "espina iliaca posterior"],
     "nervio femoral": ["ingle", "region inguinal", "triangulo de scarpa"],
     "ovario": ["ovario del mismo lado", "anexo"],
     "testiculo": ["testiculo bilateral", "testiculo hongo", "conducto eferente"],
