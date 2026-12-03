@@ -262,10 +262,10 @@ exactos nuevos: acromium → Acromion, músculo psoasilíaco → Psoas ilíaco. 
 revisar: espiclavia / entre clavícula y cuello → Epiclavio, latisimus → Dorsal ancho, 4ª lumbar →
 Cuarta lumbar, pelvis hueso pélvico → Pelvis, espina ilíaca posterior → Hoyuelo del glúteo, rama
 isquion → Isquion, retrotensor de la fascia lata → Tensor fascia lata, costillas 1 al 12 → Costal,
-cérvico útero → Útero, contracrago → Oído.
+cérvico útero → Útero, contracrago → Oído, punta escápula → Escápula, tendón tríceps → Tríceps, plexo rodilla → Hueco poplíteo.
 
 **Lote 18 (2 dic, noche):** gemelas de las madres del lote 17 que piden los pares (dobles de Tarso,
 Semimembranoso, Plexo lumbar, Psoas ilíaco, Metatarso, Dorsal ancho, Canal medular, Arco del pie,
-Aductor y Acromion; Sartorio izquierdo). Las 11 aprobadas. Índice v=15: 686 láminas; 1297/1407 pares
+Aductor y Acromion; Sartorio izquierdo). Las 11 aprobadas. Índice v=15: 686 láminas; 1299/1407 pares
 con las dos láminas. Lo que falta son sobre todo patógenos, emociones, etiquetas genéricas («punto
 trauma», «cicatriz», «área de dolor») y los nombres poco claros de arriba.

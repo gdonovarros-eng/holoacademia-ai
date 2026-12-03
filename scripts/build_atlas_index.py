@@ -65,7 +65,7 @@ SINONIMOS = {
     "aquiles superior": ["aquiles alto"],
     "aquiles inferior": ["aquiles bajo"],
     "supra popliteo": ["suprapopliteo", "suprapopleo"],
-    "hueco popliteo": ["popliteo"],
+    "hueco popliteo": ["popliteo", "plexo rodilla"],
     "glandula salivar": ["salivar"],
     "capsula glisson": ["capsula de glisson"],
     "hiato esofagico": ["hiato del esofago"],
@@ -140,7 +140,7 @@ SINONIMOS_APROX = {
     "coxis": ["coxis 1", "coxis vertical", "coxis ciatico", "coxis plexo", "coccigeo"],
     "mango del esternon": ["mango", "mango del"],
     "costilla 7": ["7a costilla", "costilla 7a"],
-    "escapula": ["omoplato", "centro del omoplato", "escapula mi"],
+    "escapula": ["omoplato", "centro del omoplato", "escapula mi", "punta escapula"],
     "cubito": ["ulna"],
     "palma": ["palma mano"],
     "aquiles": ["tendon aquiles", "aquiles medio"],
@@ -198,7 +198,7 @@ SINONIMOS_APROX = {
     "radio": ["pulso radial"],
     "costilla 1": ["1a costilla"],
     "maxilar": ["maxilar sup"],
-    "triceps": ["tendon triceps", "tendon triceps der"],
+    "triceps": ["tendon triceps", "tendon triceps der", "tendon triceps ."],
     "pancreas": ["peripancreatico"],
 }
 
