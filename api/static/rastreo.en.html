@@ -1600,6 +1600,7 @@ function sanitizeSession(arr) {
 let pairClassifications = {};   // key -> {tipo, patogeno, enfermedades, ...}
 let pairFichas = {};            // key ->ficha_filename
 let pointToMaps = {};           // punto_normalizado -> {canonical, map_zona, map_bloque, ...}
+let pairCorrections = {};      // nombre exacto del par -> {puntos:[neg,pos], fuente} (atlas_pares_correccion.json)
 let atlasIndex = {};            // nombre_normalizado (con lado) -> url imagen del Atlas Biomagnético
 
 // Normaliza igual que el índice del atlas (acentos, dashes, quita 'ras'/'invertido').
@@ -1685,6 +1686,20 @@ function splitPairPoints(pairName) {
 // Para un par dado, devuelve array de {punto, canonical, map_zona, map_bloque, region, zona, bloque}
 // Si los dos puntos son el mismo (bipolar tipo "Pineal - Pineal") solo devuelve uno.
 function lookupPairMaps(pairName) {
+ // Tabla de correcciones: pares mal capturados (patógeno/emoción como punto, guiones, zonas variables).
+ // Un punto que empieza con «~» es una zona variable: se muestra el texto en vez de lámina; «~» solo = nada.
+ const corr = pairCorrections[pairName];
+ if (corr && Array.isArray(corr.puntos)) {
+  const seenC = new Set(); const outC = [];
+  corr.puntos.forEach(pt => {
+   if (!pt || pt === '~') return;
+   if (pt.startsWith('~')) { outC.push({ punto: pt, canonical: pt.slice(1).trim(), texto: true }); return; }
+   const k = normalizePoint(pt); if (seenC.has(k)) return; seenC.add(k);
+   const e = pointToMaps[k] || {};
+   outC.push({ punto: pt, canonical: pt, region: e.region, zona: e.zona, bloque: e.bloque, map_zona: e.map_zona || null, map_bloque: e.map_bloque || null });
+  });
+  if (outC.length) return outC;
+ }
  const points = splitPairPoints(pairName);
  const seen = new Set();
  const out = [];
@@ -1759,7 +1774,8 @@ async function init() {
 
   // 2.6) Índice del Atlas Biomagnético (imágenes precisas por punto+lado)
  try {
- atlasIndex = await fetch('/therapy-static/atlas_index.json?v=15').then(r =>r.json()) || {};
+ atlasIndex = await fetch('/therapy-static/atlas_index.json?v=16').then(r =>r.json()) || {};
+ try { pairCorrections = (await fetch('/therapy-static/atlas_pares_correccion.json?v=1').then(r =>r.json()) || {}).pares || {}; } catch (e) { pairCorrections = {}; }
  console.log(`[rastreo] Atlas cargado: ${Object.keys(atlasIndex).length} imágenes`);
   } catch (e) { atlasIndex = {}; }
 
@@ -2214,8 +2230,8 @@ function buildInstructionList() {
  const mapImg = resolvePointImage(pm.punto, idx, bip) || pm.map_zona || pm.map_bloque;
  const locTxt = pm.region ? `${pm.region} · ${pm.zona} · ${pm.bloque}` : '';
  return `
- <div class="point-map-card" data-point="${escHtml(pm.canonical)}"><div class="point-map-pol" style="background:${polBg}">${escHtml(polLabel)}</div><div class="point-map-name"> ${escHtml(pm.canonical)}</div>
-              ${mapImg ? `<img class="point-map-img instruction-map-img" src="${mapImg}" alt="Location: ${escHtml(pm.canonical)}" loading="lazy"><div class="point-map-zoom-hint">Toca para ampliar</div>` : `<img class="point-map-img point-map-ph" src="/therapy-static/atlas_placeholder.svg?v=1" alt="Image in preparation">`}
+ <div class="point-map-card" data-point="${escHtml(pm.canonical)}"><div class="point-map-pol" style="background:${polBg}">${escHtml(polLabel)}</div><div class="point-map-name"> ${pm.texto ? 'Variable location' : escHtml(pm.canonical)}</div>
+              ${pm.texto ? `<div class="point-map-text" style="padding:14px;font-size:14px;line-height:1.4">${escHtml(pm.canonical)}</div>` : mapImg ? `<img class="point-map-img instruction-map-img" src="${mapImg}" alt="Location: ${escHtml(pm.canonical)}" loading="lazy"><div class="point-map-zoom-hint">Toca para ampliar</div>` : `<img class="point-map-img point-map-ph" src="/therapy-static/atlas_placeholder.svg?v=1" alt="Image in preparation">`}
  </div>
           `;
         }).join('');

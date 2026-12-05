@@ -64,8 +64,9 @@ SINONIMOS = {
     "conducto de vesicula": ["conducto vesicula", "conducto de la vesicula"],
     "aquiles superior": ["aquiles alto"],
     "aquiles inferior": ["aquiles bajo"],
-    "supra popliteo": ["suprapopliteo", "suprapopleo"],
-    "hueco popliteo": ["popliteo", "plexo rodilla"],
+    # Afín: «sobre el hueco poplíteo» (guia-biomagnetismo.net, punto 287), el mismo lugar que Supra poplíteo (288).
+    "supra popliteo": ["suprapopliteo", "suprapopleo", "afin"],
+    "hueco popliteo": ["popliteo"],
     "glandula salivar": ["salivar"],
     "capsula glisson": ["capsula de glisson"],
     "hiato esofagico": ["hiato del esofago"],
@@ -136,7 +137,9 @@ SINONIMOS_APROX = {
     "axila": ["infraaxilar", "infra axilar", "retro axilar", "retroaxilar"],
     "pectoral": ["pectoral mayor", "pectoral interior"],
     "planta": ["planta del pie", "plantar"],
-    "rotula": ["rodilla", "rodilla externa"],
+    # Plexo de rodilla: «área de la rodilla» (guia-biomagnetismo.net, 295); «laterales de rodilla»
+    # (Biomagnetismo Cuántico pág. 188). Antes apuntaba al hueco poplíteo, que es la parte de atrás.
+    "rotula": ["rodilla", "rodilla externa", "plexo rodilla", "plexo de rodilla"],
     "coxis": ["coxis 1", "coxis vertical", "coxis ciatico", "coxis plexo", "coccigeo"],
     "mango del esternon": ["mango", "mango del"],
     "costilla 7": ["7a costilla", "costilla 7a"],
