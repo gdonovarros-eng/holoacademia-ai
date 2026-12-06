@@ -3174,14 +3174,13 @@
     },
     {
       "archivo": "prostata_derecho",
-      "base": "suprapubico_derecho",
+      "base": "ano_derecho",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "PRÓSTATA",
-      "punto": "en la línea media, justo por encima del pubis, sobre el short, un poco más abajo que el punto suprapúbico",
-      "ubicacion": "En la línea media, justo por encima del pubis, sobre la proyección de la próstata.",
+      "punto": "en la línea media, en el periné: más abajo que el punto del ano, entre los muslos, en la entrepierna, sobre el short",
+      "ubicacion": "En el centro del periné, entre el ano y los genitales.",
       "funcion": "Corresponde a la próstata, glándula del aparato reproductor masculino.",
-      "anatomia": "la vejiga y, debajo de ella, la próstata",
       "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
     },
     {
@@ -3201,8 +3200,8 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "CÁLIZ RENAL",
-      "punto": "sobre el borde interno del riñón DERECHO de la persona, a media altura (el hilio); en esta foto de ESPALDA el riñón derecho es el que queda a la DERECHA de la imagen",
-      "ubicacion": "Sobre el riñón derecho, en su borde interno a media altura.",
+      "punto": "justo POR DEBAJO del polo inferior del riñón DERECHO de la persona (en esta foto de ESPALDA el riñón derecho es el que queda a la DERECHA de la imagen), unos 7 cm hacia afuera de la columna",
+      "ubicacion": "Debajo del riñón derecho, unos 7 cm hacia afuera de la columna.",
       "funcion": "Corresponde a los cálices renales, que recogen la orina dentro del riñón.",
       "anatomia": "el riñón derecho con sus cálices",
       "nota": "Debajo del título va el subtítulo «Imán negro (−)» con el círculo negro."
@@ -3231,24 +3230,25 @@
     },
     {
       "archivo": "dedo_pulgar_derecho",
-      "base": "dedo_medio_derecho",
+      "base": "dorso_mano_derecha",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "DEDO PULGAR DERECHO",
-      "punto": "sobre la uña del dedo gordo (pulgar) del pie derecho",
-      "ubicacion": "En el dedo gordo (pulgar) del pie derecho, sobre la uña.",
-      "funcion": "Corresponde al dedo pulgar y sus articulaciones.",
-      "nota": "Es el pie, no la mano: no escribas «mano»."
+      "punto": "sobre la uña del dedo pulgar de la mano derecha",
+      "ubicacion": "En el dedo pulgar de la mano derecha, sobre la uña.",
+      "funcion": "Corresponde al dedo pulgar de la mano y sus articulaciones.",
+      "nota": "Es la MANO, no el pie: no escribas «pie»."
     },
     {
       "archivo": "dedo_anular_derecho",
-      "base": "dedo_medio_derecho",
+      "base": "dorso_mano_derecha",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "DEDO ANULAR DERECHO",
-      "punto": "sobre la uña del cuarto dedo (anular) del pie derecho",
-      "ubicacion": "En el dedo anular del pie derecho, sobre la uña.",
-      "funcion": "Corresponde al dedo anular y sus articulaciones."
+      "punto": "sobre la uña del cuarto dedo (anular) de la mano derecha",
+      "ubicacion": "En el dedo anular de la mano derecha, sobre la uña.",
+      "funcion": "Corresponde al dedo anular de la mano y sus articulaciones.",
+      "nota": "Es la MANO, no el pie: no escribas «pie»."
     },
     {
       "archivo": "bronquio_derecho",
@@ -3300,10 +3300,10 @@
       "cambio": "mover",
       "iman": "negro",
       "titulo": "SENO AURICULOVENTRICULAR",
-      "punto": "sobre el centro del corazón, a la izquierda del esternón de la persona, a la altura del cuarto espacio entre costillas",
-      "ubicacion": "Sobre el corazón, junto al borde izquierdo del esternón, a la altura del cuarto espacio intercostal.",
-      "funcion": "Corresponde al seno auriculoventricular, el surco que separa aurículas y ventrículos.",
-      "anatomia": "el corazón con el surco entre aurículas y ventrículos"
+      "punto": "en el SEGUNDO espacio entre costillas, justo a la izquierda del esternón de la persona (a la DERECHA de la imagen), unos 4 cm hacia afuera de la línea media, sobre la parte alta del corazón",
+      "ubicacion": "En el segundo espacio intercostal, junto al borde izquierdo del esternón, sobre la parte alta del corazón.",
+      "funcion": "Corresponde al seno auriculoventricular, en la parte alta del corazón donde se unen aurículas y ventrículos.",
+      "anatomia": "el corazón con las aurículas en su parte alta"
     },
     {
       "archivo": "vena_mesenterica_izquierdo",
@@ -3463,10 +3463,10 @@
       "cambio": "mover",
       "iman": "doble",
       "titulo": "RETRONASAL – RETRONASAL",
-      "punto": "en la línea media, justo debajo de la nariz, entre las fosas nasales y el labio superior",
-      "ubicacion": "En la línea media, justo debajo de la nariz, entre las fosas nasales y el labio superior.",
+      "punto": "sobre el ala de la nariz del lado DERECHO de la persona (a la IZQUIERDA de la imagen), en el surco junto a la aleta de la nariz",
+      "ubicacion": "En el ala de la nariz, en el surco junto a la aleta.",
       "funcion": "Corresponde a la parte de atrás de la cavidad nasal, que comunica con la garganta.",
-      "anatomia": "la cavidad nasal por detrás de la nariz"
+      "anatomia": "la cavidad nasal por detrás del ala de la nariz"
     },
     {
       "archivo": "tobillo_tobillo",
@@ -3622,8 +3622,8 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "DEDO ANULAR IZQUIERDO",
-      "punto": "en el pie IZQUIERDO: refleja la foto completa como en un espejo (el dedo gordo queda del otro lado) y pon el círculo sobre la uña del cuarto dedo",
-      "ubicacion": "En el dedo anular del pie izquierdo, sobre la uña.",
+      "punto": "en la mano IZQUIERDA: refleja la foto completa como en un espejo y pon el círculo sobre la uña del cuarto dedo (anular)",
+      "ubicacion": "En el dedo anular de la mano izquierda, sobre la uña.",
       "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
@@ -3826,8 +3826,8 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "CÁLIZ RENAL",
-      "punto": "del lado IZQUIERDO de la persona; en esta foto de ESPALDA el lado izquierdo queda a la IZQUIERDA de la imagen (reflejo exacto del punto de la lámina adjunta); el círculo va en el borde interno del riñón izquierdo",
-      "ubicacion": "Sobre el riñón izquierdo, en su borde interno a media altura.",
+      "punto": "del lado IZQUIERDO de la persona; en esta foto de ESPALDA el lado izquierdo queda a la IZQUIERDA de la imagen; justo por debajo del riñón izquierdo (reflejo exacto del punto de la lámina adjunta)",
+      "ubicacion": "Debajo del riñón izquierdo, unos 7 cm hacia afuera de la columna.",
       "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
@@ -3856,8 +3856,8 @@
       "cambio": "espejo",
       "iman": "rojo",
       "titulo": "DEDO PULGAR IZQUIERDO",
-      "punto": "en el pie IZQUIERDO: refleja la foto completa como en un espejo y pon el círculo sobre la uña del dedo gordo",
-      "ubicacion": "En el dedo gordo (pulgar) del pie izquierdo, sobre la uña.",
+      "punto": "en la mano IZQUIERDA: refleja la foto completa como en un espejo y pon el círculo sobre la uña del dedo pulgar",
+      "ubicacion": "En el dedo pulgar de la mano izquierda, sobre la uña.",
       "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     },
     {
@@ -3948,14 +3948,14 @@
     },
     {
       "archivo": "unguis_derecho",
-      "base": "ojo_derecho",
+      "base": "dorso_mano_derecha",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "UNGUIS",
-      "punto": "en el ángulo interno del ojo derecho, junto a la raíz de la nariz (hueso lagrimal)",
-      "ubicacion": "En el ángulo interno del ojo derecho, junto a la raíz de la nariz.",
-      "funcion": "Corresponde al hueso unguis o lagrimal, junto al conducto de las lágrimas.",
-      "anatomia": "el hueso lagrimal (unguis) junto al ojo"
+      "punto": "sobre la uña del dedo medio de la mano derecha",
+      "ubicacion": "Sobre las uñas de los dedos de la mano.",
+      "funcion": "Corresponde a las uñas (unguis) y a la punta de los dedos.",
+      "anatomia": "los huesos de la punta de los dedos bajo las uñas"
     },
     {
       "archivo": "seno_etmoidal_derecho",
@@ -3981,14 +3981,14 @@
     },
     {
       "archivo": "adenoides_derecho",
-      "base": "nariz_nariz",
+      "base": "rama_mandibular_derecho",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "ADENOIDES",
-      "punto": "en la línea media, en la base de la nariz, justo debajo de las fosas nasales (proyección de las adenoides, detrás de la nariz)",
-      "ubicacion": "En la línea media, en la base de la nariz, por detrás de las fosas nasales.",
-      "funcion": "Corresponde a las adenoides, tejido de defensa detrás de la nariz.",
-      "anatomia": "la parte de atrás de la cavidad nasal con las adenoides"
+      "punto": "sobre el ÁNGULO de la mandíbula derecha (la esquina de abajo y atrás del hueso), por debajo del lóbulo de la oreja",
+      "ubicacion": "Sobre el ángulo de la mandíbula, por debajo de la oreja.",
+      "funcion": "Corresponde a las adenoides, tejido de defensa de la garganta y la nariz.",
+      "anatomia": "la mandíbula con su ángulo"
     },
     {
       "archivo": "epiclavio_derecho",
@@ -4067,14 +4067,13 @@
     },
     {
       "archivo": "cuarto_ventriculo_derecho",
-      "base": "bulbo_derecho",
+      "base": "postpineal_derecho",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "CUARTO VENTRÍCULO",
-      "punto": "en la línea media de la nuca, justo por encima del bulbo, en la base del cráneo",
-      "ubicacion": "En la línea media de la base del cráneo, justo por encima del bulbo.",
-      "funcion": "Corresponde al cuarto ventrículo, cavidad del líquido cefalorraquídeo junto al bulbo.",
-      "anatomia": "el cuarto ventrículo entre el cerebelo y el bulbo"
+      "punto": "en la línea media de la cabeza, por DETRÁS de la coronilla (hacia la nuca, hacia ARRIBA de la imagen), en el mismo lugar que el círculo de la lámina adjunta",
+      "ubicacion": "En la línea media de la cabeza, por detrás de la pineal.",
+      "funcion": "Corresponde al cuarto ventrículo, cavidad del líquido cefalorraquídeo en la parte de atrás del cerebro."
     },
     {
       "archivo": "puente_de_varolo_derecho",
@@ -4232,14 +4231,14 @@
     },
     {
       "archivo": "acromion_derecho",
-      "base": "deltoide_derecho",
+      "base": "plexo_cervical_derecho",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "ACROMION",
-      "punto": "en la punta ósea del hombro derecho (acromion), en lo más alto del hombro, por encima del deltoides",
-      "anatomia": "la escápula con su acromion en la punta del hombro",
-      "ubicacion": "En la punta ósea del hombro derecho, en lo más alto del hombro.",
-      "funcion": "Corresponde al acromion, la punta de la escápula que forma el techo del hombro."
+      "punto": "en lo alto del hombro DERECHO de la persona (a la IZQUIERDA de la imagen), sobre el músculo trapecio, a medio camino entre la base del cuello y la punta del hombro",
+      "ubicacion": "Sobre el músculo que va del hombro al cuello (trapecio), a medio camino entre los dos.",
+      "funcion": "Corresponde a la zona del acromion y al músculo que une el hombro con el cuello.",
+      "anatomia": "el músculo trapecio entre el cuello y el hombro"
     },
     {
       "archivo": "plexo_lumbar_derecho",
@@ -4265,14 +4264,14 @@
     },
     {
       "archivo": "semimembranoso_derecho",
-      "base": "femur_posterior_derecho",
+      "base": "supra_poplitio_derecho",
       "cambio": "mover",
       "iman": "negro",
       "titulo": "SEMIMEMBRANOSO",
-      "punto": "en la parte de atrás del muslo derecho, del lado interno, a media altura entre el glúteo y la rodilla; en esta foto de ESPALDA el lado derecho de la persona queda a la DERECHA de la imagen",
-      "anatomia": "el músculo semimembranoso en la cara posterior e interna del muslo",
-      "ubicacion": "En la parte de atrás del muslo derecho, del lado interno, a media altura.",
-      "funcion": "Corresponde al músculo semimembranoso, uno de los isquiotibiales."
+      "punto": "en la parte de atrás del muslo derecho, del lado INTERNO (hacia la otra pierna), tres dedos (unos 5 cm) por ENCIMA del pliegue de la rodilla",
+      "ubicacion": "En la parte de atrás del muslo derecho, del lado interno, tres dedos por encima del hueco poplíteo.",
+      "funcion": "Corresponde al músculo semimembranoso, uno de los isquiotibiales.",
+      "anatomia": "el músculo semimembranoso en la cara posterior e interna del muslo"
     },
     {
       "archivo": "aductor_derecho",
@@ -4430,6 +4429,94 @@
       "cambio": "color",
       "iman": "doble",
       "titulo": "ACROMION – ACROMION"
+    },
+    {
+      "archivo": "borde_calloso_derecho",
+      "base": "pineal_derecho",
+      "cambio": "mover",
+      "iman": "negro",
+      "titulo": "BORDE CALLOSO DERECHO",
+      "punto": "en la parte de arriba de la cabeza, del lado DERECHO de la persona (a la IZQUIERDA de la imagen, porque la frente está hacia abajo), unos 4 cm hacia afuera de la línea media y unos 6 cm por detrás del nacimiento del cabello de la frente",
+      "ubicacion": "En la parte alta de la cabeza, del lado derecho, unos 4 cm afuera de la línea media y unos 6 cm detrás del nacimiento del cabello.",
+      "funcion": "Corresponde al borde del cuerpo calloso, el puente de fibras que une los dos hemisferios del cerebro.",
+      "anatomia": "el cuerpo calloso entre los dos hemisferios"
+    },
+    {
+      "archivo": "borde_calloso_izquierdo",
+      "base": "borde_calloso_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "BORDE CALLOSO IZQUIERDO",
+      "punto": "del lado IZQUIERDO de la persona, que en esta vista desde arriba con la frente hacia abajo queda a la DERECHA de la imagen",
+      "ubicacion": "En la parte alta de la cabeza, del lado izquierdo, unos 4 cm afuera de la línea media y unos 6 cm detrás del nacimiento del cabello.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
+    },
+    {
+      "archivo": "borde_calloso_borde_calloso",
+      "base": "borde_calloso_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "BORDE CALLOSO – BORDE CALLOSO"
+    },
+    {
+      "archivo": "nudo_nudo",
+      "base": "esternocleidomastoideo_derecho",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "NUDO – NUDO",
+      "punto": "en el costado del cuello del lado DERECHO de la persona (a la IZQUIERDA de la imagen), sobre el borde de ATRÁS del músculo esternocleidomastoideo, a la altura de la nuez",
+      "ubicacion": "En el costado del cuello, en el borde de atrás del esternocleidomastoideo, a la altura de la nuez.",
+      "funcion": "Corresponde al punto Nudo, en el costado del cuello."
+    },
+    {
+      "archivo": "staquibraquis_staquibraquis",
+      "base": "sacro_derecho",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "STAQUIBRAQUIS – STAQUIBRAQUIS",
+      "punto": "en el glúteo IZQUIERDO de la persona (en esta foto de ESPALDA el lado izquierdo queda a la IZQUIERDA de la imagen), unos 7 cm hacia afuera de la línea media, a la altura de la parte baja del sacro, sobre el short",
+      "ubicacion": "En el glúteo izquierdo, unos 7 cm afuera de la línea media, a la altura de la parte baja del sacro.",
+      "funcion": "Corresponde al punto Staquibraquis, en el glúteo junto al sacro.",
+      "nota": "La persona lleva puesto el short negro OPACO que cubre por completo la zona genital, sin ningún detalle anatómico visible; la transparencia es MUY mínima y el círculo va encima de la tela."
+    },
+    {
+      "archivo": "plexo_dorsal_plexo_dorsal",
+      "base": "dorsal_3ra_derecha",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "PLEXO DORSAL – PLEXO DORSAL",
+      "punto": "en la línea media de la espalda, sobre la tercera vértebra dorsal (a la altura de la parte alta de las escápulas), centrado",
+      "ubicacion": "Sobre la tercera vértebra dorsal, en la línea media de la espalda.",
+      "funcion": "Corresponde al plexo de nervios dorsales a la altura de la tercera vértebra dorsal.",
+      "anatomia": "los nervios que salen de la columna dorsal"
+    },
+    {
+      "archivo": "pecho_pecho",
+      "base": "pectoral_derecho",
+      "cambio": "mover",
+      "iman": "doble",
+      "titulo": "PECHO – PECHO",
+      "punto": "en el TERCER espacio entre costillas, en la línea vertical del pezón, del lado DERECHO de la persona (a la IZQUIERDA de la imagen), unos 5 cm por encima del pezón",
+      "ubicacion": "En el tercer espacio intercostal, en la línea del pezón, por encima de él.",
+      "funcion": "Corresponde a la pared del pecho y a los músculos del tórax.",
+      "anatomia": "las costillas y los espacios entre ellas"
+    },
+    {
+      "archivo": "supra_poplitio_supra_poplitio",
+      "base": "supra_poplitio_derecho",
+      "cambio": "color",
+      "iman": "doble",
+      "titulo": "SUPRA POPLÍTEO – SUPRA POPLÍTEO"
+    },
+    {
+      "archivo": "frontoparietal_izquierdo",
+      "base": "frontoparietal_derecho",
+      "cambio": "espejo",
+      "iman": "rojo",
+      "titulo": "FRONTOPARIETAL IZQUIERDO",
+      "punto": "del lado IZQUIERDO de la cabeza: refleja la foto completa como en un espejo (perfil izquierdo) y pon el círculo en la parte alta de la cabeza, sobre la unión de los huesos frontal y parietal",
+      "ubicacion": "En la parte alta del lado izquierdo de la cabeza, donde se unen el hueso frontal y el parietal.",
+      "nota": "Todo el texto habla del lado IZQUIERDO: no escribas «derecho» ni «derecha» en ninguna parte."
     }
   ]
 }

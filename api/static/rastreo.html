@@ -1774,7 +1774,7 @@ async function init() {
 
   // 2.6) Índice del Atlas Biomagnético (imágenes precisas por punto+lado)
  try {
- atlasIndex = await fetch('/therapy-static/atlas_index.json?v=16').then(r =>r.json()) || {};
+ atlasIndex = await fetch('/therapy-static/atlas_index.json?v=17').then(r =>r.json()) || {};
  try { pairCorrections = (await fetch('/therapy-static/atlas_pares_correccion.json?v=1').then(r =>r.json()) || {}).pares || {}; } catch (e) { pairCorrections = {}; }
  console.log(`[rastreo] Atlas cargado: ${Object.keys(atlasIndex).length} imágenes`);
   } catch (e) { atlasIndex = {}; }

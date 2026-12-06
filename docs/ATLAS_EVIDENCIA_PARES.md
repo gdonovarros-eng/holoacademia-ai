@@ -18,7 +18,8 @@ Revisión de los pares del Rastreo que no tenían lámina y de las láminas nuev
 
 - 1407 pares en `data/biomagnetic_pairs_db.json`.
 - Antes: 108 pares con algún punto sin lámina.
-- Ahora: **24**. Los demás se resolvieron con equivalencias en `scripts/build_atlas_index.py` o con la tabla `api/static/atlas_pares_correccion.json`.
+- Tras la revisión (5 dic): **24**. Los demás se resolvieron con equivalencias en `scripts/build_atlas_index.py` o con la tabla `api/static/atlas_pares_correccion.json`.
+- Tras el lote de láminas del 6 dic: **15**. Son los de «Sin evidencia suficiente» (sección 2).
 
 ### Tabla de correcciones (`api/static/atlas_pares_correccion.json`)
 
@@ -38,9 +39,11 @@ Qué corrige:
 - **Afín = Supra poplíteo.** Guía 287 Afín: «sobre el hueco poplíteo», el mismo lugar que Supra poplíteo (Guía 288).
 - **Plexo de rodilla = Rótula/Rodilla.** Guía 295: «área de la rodilla»; Cuántico p. 188: «laterales de rodilla». Antes apuntaba al hueco poplíteo, que es la parte de atrás.
 
-## 2. Pares que siguen sin lámina (24)
+## 2. Pares que siguen sin lámina (15)
 
-### Puntos reales: hace falta una lámina nueva
+### Puntos reales: láminas nuevas (hechas el 6 dic)
+
+Las láminas de esta tabla (9 archivos) ya están en `data/pair_visuals/atlas/`. Se generaron en ChatGPT web con fichas de `data/atlas_laminas_pendientes.json` y se revisaron a ojo una por una.
 
 | Lámina nueva | Evidencia |
 |---|---|
@@ -57,7 +60,9 @@ Qué corrige:
 - **V‑8.** Las fuentes chocan: Cuántico dice «donde voltea escápula»; el acupunto V8 (Luoque) está en la cabeza.
 - Tallo parietal (2 pares), Cerebro–Riñón mismo lado, Tálamo–Corteza, Cisura de Silvio–Percepción, Cola de mandibular–Páncreas, Suprasensorial–Hipófisis, Ceja–Sincicial respiratorio, Costilla del mismo lado–Punta baja del corazón, Corazón–Ira explosiva, Micelio intestinal, Cérvico útero–Infección vaginal, 154 + Sacro, Posterior–Posterior. No hay ubicación clara en los manuales ni en la Guía. Varios parecen notas de captura más que puntos («Ira explosiva», «Infección vaginal», «Percepción»).
 
-## 3. Láminas existentes que contradicen la evidencia (rehacer)
+## 3. Láminas existentes que contradicen la evidencia (rehechas el 6 dic)
+
+Las 11 láminas de esta tabla se rehicieron con la ubicación de la evidencia, con todas sus variantes (derecha, izquierda y doble cuando existen): 23 archivos en total, más los 9 nuevos de la sección 2.
 
 | Lámina | Hoy dice | La evidencia dice |
 |---|---|---|
