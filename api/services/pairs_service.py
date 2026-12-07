@@ -120,7 +120,7 @@ class PairsLLMClient:
         if provider == "openrouter":
             api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
             base_url = os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1").strip()
-            model = os.getenv("OPENAI_MODEL", "google/gemini-2.5-flash").strip()
+            model = os.getenv("OPENAI_MODEL", "google/gemini-3.5-flash").strip()
         elif provider == "groq":
             api_key = os.getenv("GROQ_API_KEY", "").strip()
             base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").strip()

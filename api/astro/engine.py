@@ -36,7 +36,7 @@ def _get_llm_client():
         raise RuntimeError("openai package not installed")
 
     astro_model   = os.getenv("ASTRO_LLM_MODEL", "").strip()
-    default_model = os.getenv("OPENAI_MODEL", "google/gemini-2.5-flash")
+    default_model = os.getenv("OPENAI_MODEL", "google/gemini-3.5-flash")
 
     # 1. OpenRouter (prioridad principal)
     or_key = os.getenv("OPENROUTER_API_KEY", "").strip()

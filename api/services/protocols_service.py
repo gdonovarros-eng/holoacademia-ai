@@ -354,7 +354,7 @@ def _build_llm_client():
             api_key = os.getenv("OPENROUTER_API_KEY")
             base_url = os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1")
             if not model:
-                model = "google/gemini-2.5-flash"
+                model = "google/gemini-3.5-flash"
         elif os.getenv("OPENAI_API_KEY"):
             api_key = os.getenv("OPENAI_API_KEY")
             if not model:

@@ -25,7 +25,7 @@ def _get_llm_client():
 
     num_model   = os.getenv("NUMEROLOGY_LLM_MODEL", "").strip()
     astro_model = os.getenv("ASTRO_LLM_MODEL", "").strip()
-    default_model = os.getenv("OPENAI_MODEL", "google/gemini-2.5-flash")
+    default_model = os.getenv("OPENAI_MODEL", "google/gemini-3.5-flash")
 
     # Prioridad 1: OpenRouter
     or_key = os.getenv("OPENROUTER_API_KEY", "").strip()

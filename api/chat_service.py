@@ -634,7 +634,7 @@ def _get_client() -> "OpenAI | None":
 
 def _model() -> str:
     if os.getenv("OPENROUTER_API_KEY", "").strip():
-        return os.getenv("OPENAI_MODEL", "google/gemini-2.5-flash")
+        return os.getenv("OPENAI_MODEL", "google/gemini-3.5-flash")
     if os.getenv("OPENAI_API_KEY", "").strip():
         return os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     return os.getenv("OPENAI_MODEL", "llama-3.3-70b-versatile")
@@ -1049,7 +1049,7 @@ def generar_respuesta_holos(prompt: str, lang: str = "es") -> dict:
     try:
         # Modelo dedicado al Cuadro Holos (OpenRouter). No comparte con el
         # Sinodal académico, que corre en Groq con otro modelo.
-        holos_model = os.getenv("HOLOS_MODEL", "").strip() or "google/gemini-2.5-flash"
+        holos_model = os.getenv("HOLOS_MODEL", "").strip() or "google/gemini-3.5-flash"
         resp = client.chat.completions.create(
             model=holos_model,
             messages=messages,
@@ -1253,7 +1253,7 @@ def _generar_con_sistema(system_prompt: str, prompt: str, etiqueta: str, tempera
     if client is None:
         return {"answer": "", "ok": False, "error": "llm_no_configurado"}
     try:
-        holos_model = os.getenv("HOLOS_MODEL", "").strip() or "google/gemini-2.5-flash"
+        holos_model = os.getenv("HOLOS_MODEL", "").strip() or "google/gemini-3.5-flash"
         tope = max_tokens or int(os.getenv("HOLOS_MAX_TOKENS", "3500"))
         resp = client.chat.completions.create(
             model=holos_model,

@@ -26,7 +26,7 @@ CACHE_DIR = "/tmp/nmg_trad_cache"
 from openai import OpenAI
 _emb = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 _llm = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1")
-TRAD_MODEL = os.getenv("HOLOS_MODEL", "google/gemini-2.5-flash")
+TRAD_MODEL = os.getenv("HOLOS_MODEL", "google/gemini-3.5-flash")
 
 SYS_TRAD = (
     "Traduce fielmente al español el siguiente texto de la Nueva Medicina Germánica "

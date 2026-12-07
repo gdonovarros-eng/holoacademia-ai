@@ -31,7 +31,7 @@ DEFAULT_FALLBACK_MODELS = ("gpt-5-mini", "gpt-4.1")
 DEFAULT_GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_GROQ_MODEL = "llama-3.1-70b-versatile"
 DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-DEFAULT_OPENROUTER_MODEL = "google/gemini-2.5-flash"
+DEFAULT_OPENROUTER_MODEL = "google/gemini-3.5-flash"
 DEFAULT_EMBEDDING_PROVIDER = "disabled"
 
 SAEL_SYSTEM_PROMPT = """

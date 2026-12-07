@@ -35,7 +35,7 @@ for line in open(f"{ROOT}/.env"):
 from openai import OpenAI
 _emb = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 _llm = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1")
-CURA_MODEL = os.getenv("HOLOS_MODEL", "google/gemini-2.5-flash")
+CURA_MODEL = os.getenv("HOLOS_MODEL", "google/gemini-3.5-flash")
 
 SYS_CURAR = (
     "Eres editor de contenido educativo de un método terapéutico holístico. "
