@@ -1055,12 +1055,53 @@ def generar_respuesta_holos(prompt: str, lang: str = "es") -> dict:
             messages=messages,
             max_tokens=int(os.getenv("HOLOS_MAX_TOKENS", "3500")),
             temperature=0.4,
+            timeout=float(os.getenv("HOLOS_TIMEOUT_SECONDS", "120")),
         )
         text = (resp.choices[0].message.content or "").strip()
         return {"answer": text, "ok": bool(text)}
     except Exception as exc:
         logger.error("Error generando Cuadro Holos: %s", exc)
         return {"answer": "", "ok": False, "error": str(exc)}
+
+
+def stream_holos(prompt: str, lang: str = "es") -> "Generator[str, None, None]":
+    """Versión STREAMING del Cuadro Holos (SSE). Emite el texto token por token
+    para que el copiloto lo muestre en vivo y nunca se quede en un spinner en
+    blanco. Mismo modelo/prompt que generar_respuesta_holos, con stream=True y
+    timeout (anti-cuelgue). Formato: `data: {"text": "..."}` y cierre con [DONE]."""
+    client = _get_client()
+    if client is None:
+        yield f"data: {json.dumps({'text': '⚠️ Motor no configurado.'})}\n\n"
+        yield "data: [DONE]\n\n"
+        return
+    _eff = _norm_lang(lang)
+    system = HOLOS_SYSTEM_PROMPT + ((_LANG_DIRECTIVES.get(_eff) if _eff in ("en", "pt") else _holos_directive()) or "")
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt or ""},
+    ]
+    try:
+        holos_model = os.getenv("HOLOS_MODEL", "").strip() or "google/gemini-3.5-flash"
+        stream = client.chat.completions.create(
+            model=holos_model,
+            messages=messages,
+            max_tokens=int(os.getenv("HOLOS_MAX_TOKENS", "3500")),
+            temperature=0.4,
+            stream=True,
+            timeout=float(os.getenv("HOLOS_TIMEOUT_SECONDS", "120")),
+        )
+        got = False
+        for chunk in stream:
+            delta = chunk.choices[0].delta.content if chunk.choices else None
+            if delta:
+                got = True
+                yield f"data: {json.dumps({'text': delta}, ensure_ascii=False)}\n\n"
+        if not got:
+            yield f"data: {json.dumps({'text': '⚠️ El motor no devolvió contenido. Intenta de nuevo.'})}\n\n"
+    except Exception as exc:
+        logger.error("Error en stream_holos: %s", exc)
+        yield f"data: {json.dumps({'text': '\\n\\n⚠️ El motor tardó demasiado o falló. Intenta de nuevo.'})}\n\n"
+    yield "data: [DONE]\n\n"
 
 
 # ── Motor dedicado de Biodescodificación ────────────────────────────────────
@@ -1263,6 +1304,7 @@ def _generar_con_sistema(system_prompt: str, prompt: str, etiqueta: str, tempera
             ],
             max_tokens=tope,
             temperature=temperature,
+            timeout=float(os.getenv("HOLOS_TIMEOUT_SECONDS", "120")),
         )
         text = (resp.choices[0].message.content or "").strip()
         return {"answer": text, "ok": bool(text)}

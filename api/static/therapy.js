@@ -299,6 +299,53 @@ async function postJson(url, body) {
   return response.json();
 }
 
+// Streaming del Motor Terapéutico (Cuadro Holos) vía SSE.
+// Llama a onToken(delta, acumulado) a medida que llega el texto para mostrarlo
+// en vivo (sin spinner en blanco). Devuelve { answer, ok } igual que postJson,
+// así que el código que ya existía sigue funcionando con la respuesta completa.
+// Si el endpoint de streaming no está disponible, cae a /therapeutic/holos (JSON).
+async function postHolosStream(body, onToken) {
+  let resp;
+  try {
+    resp = await fetch("/therapeutic/holos/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch (_e) {
+    resp = null;
+  }
+  if (!resp || !resp.ok || !resp.body) {
+    // Respaldo: endpoint JSON de siempre (el backend ya trae timeout anti-cuelgue).
+    const r = await postJson("/therapeutic/holos", body);
+    const full = (r && r.answer) || "";
+    if (onToken && full) onToken(full, full);
+    return { answer: full, ok: !!full };
+  }
+  const reader = resp.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", full = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf("\n\n")) >= 0) {
+      const raw = buf.slice(0, idx);
+      buf = buf.slice(idx + 2);
+      const line = raw.trim();
+      if (!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if (data === "[DONE]") return { answer: full, ok: !!full };
+      try {
+        const obj = JSON.parse(data);
+        if (obj && obj.text) { full += obj.text; if (onToken) onToken(obj.text, full); }
+      } catch (_e) { /* ignora líneas que no son JSON */ }
+    }
+  }
+  return { answer: full, ok: !!full };
+}
+
 async function runViewRequest({ container, loadingMessage, request }) {
   setStatus(container, loadingMessage);
   try {

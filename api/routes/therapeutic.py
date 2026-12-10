@@ -336,6 +336,25 @@ def generar_cuadro_holos(request: HolosRequest, http_request: Request) -> HolosR
     return HolosResponse(fuentes=fuentes, **result)
 
 
+@router.post("/holos/stream")
+def generar_cuadro_holos_stream(request: HolosRequest, http_request: Request):
+    """Versión STREAMING (SSE) de /holos: el copiloto muestra el texto token por
+    token, sin spinner en blanco ni cuelgues. Misma protección de sesión que
+    /holos (middleware motor_guard). Devuelve text/event-stream con
+    `data: {"text": "..."}` y cierre `data: [DONE]`."""
+    _apply_lang(http_request)
+    from api.chat_service import stream_holos
+    from fastapi.responses import StreamingResponse
+
+    lang = http_request.query_params.get("lang") or http_request.cookies.get("holo_lang") or "es"
+    prompt, _fuentes = _inyectar_material(request.prompt, request.query)
+    return StreamingResponse(
+        stream_holos(prompt, lang=lang),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
 @router.post("/analyze", response_model=TherapeuticResponse)
 def analyze_case(request: TherapeuticRequest) -> TherapeuticResponse:
     started = time.monotonic()

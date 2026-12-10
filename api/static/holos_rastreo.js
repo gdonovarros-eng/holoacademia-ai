@@ -452,15 +452,20 @@ Para CADA par, usa EXACTAMENTE este formato:
 Al final, cierra con:
 ## Diagnóstico integrativo
 La historia clínica que cuenta el conjunto de pares: patrón general, sistema u órgano dominante, conflicto emocional de fondo y hacia dónde apunta el tratamiento. 3 a 6 líneas, afirmativo y clínico. Sin advertencias ni descargos médicos.`;
+    // Cierre clínico en STREAMING: el texto aparece en vivo (sin spinner en blanco).
+    p.innerHTML = `
+      <div class="holos-rastreo-head"><strong>Cierre clínico del rastreo</strong><span>${activos.length} ${activos.length === 1 ? "par" : "pares"} · significado y diagnóstico</span></div>
+      <div class="holos-mapa holos-mapa-clinico" id="hr-cierre-live"><p class="holos-rastreo-aviso">El Motor está redactando el cierre…</p></div>
+      <div class="holos-rastreo-acciones"><button type="button" class="secondary-btn" id="hr-m-nuevo">Nuevo rastreo</button></div>`;
+    p.querySelector("#hr-m-nuevo")?.addEventListener("click", reset);
+    const live = p.querySelector("#hr-cierre-live");
     try {
-      const res = await window.postJson("/therapeutic/holos", { prompt });
+      const res = await window.postHolosStream({ prompt }, (_delta, acc) => {
+        if (live) { live.innerHTML = mdClinico(acc); live.scrollTop = live.scrollHeight; }
+      });
       const cuerpo = mdClinico((res && res.answer) || "");
       if (!cuerpo.trim()) { renderAviso("El Motor no devolvió la interpretación. Intenta cerrar el rastreo de nuevo."); return; }
-      p.innerHTML = `
-        <div class="holos-rastreo-head"><strong>Cierre clínico del rastreo</strong><span>${activos.length} ${activos.length === 1 ? "par" : "pares"} · significado y diagnóstico</span></div>
-        <div class="holos-mapa holos-mapa-clinico">${cuerpo}</div>
-        <div class="holos-rastreo-acciones"><button type="button" class="secondary-btn" id="hr-m-nuevo">Nuevo rastreo</button></div>`;
-      p.querySelector("#hr-m-nuevo")?.addEventListener("click", reset);
+      if (live) live.innerHTML = cuerpo;
     } catch {
       renderAviso("No se pudo generar el cierre, pero los pares quedaron confirmados en el cuadro.");
     }
