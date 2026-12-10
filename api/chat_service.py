@@ -1100,7 +1100,8 @@ def stream_holos(prompt: str, lang: str = "es") -> "Generator[str, None, None]":
             yield f"data: {json.dumps({'text': '⚠️ El motor no devolvió contenido. Intenta de nuevo.'})}\n\n"
     except Exception as exc:
         logger.error("Error en stream_holos: %s", exc)
-        yield f"data: {json.dumps({'text': '\\n\\n⚠️ El motor tardó demasiado o falló. Intenta de nuevo.'})}\n\n"
+        _err = json.dumps({"text": "\n\n⚠️ El motor tardó demasiado o falló. Intenta de nuevo."})
+        yield f"data: {_err}\n\n"
     yield "data: [DONE]\n\n"
 
 
