@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mesa Holo 3D</title>
+<meta name="claude:search" content="Mesa de constelación familiar en 3D para terapeutas. Arrastra figuras con roles (Paciente, Padre, Madre, Abuelos) sobre una mesa redonda, gíralas para que miren hacia donde quieras, mira la escena desde los ojos de cada figura, carga arreglos listos y comparte en pantalla. Herramienta tipo tablero sistémico, parecida a la Mesa Sistémica 3D, con marca Holo en morado y turquesa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7C3AED; --purple-d:#4A1D96; --teal:#16b8b0; --teal-l:#5eead4;
+    --gold:#F59E0B; --ink:#ffffff; --mut:#c3bdd6; --line:rgba(255,255,255,.14);
+    --card:rgba(255,255,255,.06); --card2:rgba(255,255,255,.1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#0d0720}
+  #app{position:fixed;inset:0;background:radial-gradient(1200px 820px at 50% -10%, #3a1d7a 0%, #1b0f3a 46%, #0d0720 100%)}
+  canvas{display:block;touch-action:none}
+  /* Barra superior */
+  .top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px 16px;z-index:20;pointer-events:none}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2px;font-size:16px;pointer-events:auto}
+  .brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--teal));display:grid;place-items:center;font-size:14px}
+  .brand small{font-weight:600;color:var(--mut);font-size:12px;margin-left:2px}
+  .spacer{flex:1}
+  .tbtn{pointer-events:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:600;font-size:13px;padding:9px 13px;border-radius:11px;display:inline-flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+  .tbtn:hover{background:var(--card2)}
+  .tbtn.primary{background:linear-gradient(135deg,var(--purple),#9b5cf6);border-color:transparent}
+  .tbtn.teal{background:linear-gradient(135deg,var(--teal),#0f9a93);border-color:transparent;color:#042}
+  /* Panel izquierdo (paleta) */
+  .panel{position:fixed;z-index:20;left:16px;top:64px;width:238px;max-height:calc(100% - 150px);overflow:auto;background:rgba(18,10,40,.72);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(14px)}
+  .panel h3{margin:2px 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-l)}
+  .panel h3:not(:first-child){margin-top:16px}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .role{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 7px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;color:var(--ink)}
+  .role:hover{background:var(--card2)}
+  .role .sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+  .presets{display:flex;flex-direction:column;gap:7px}
+  .preset{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:600;text-align:left;color:var(--ink)}
+  .preset:hover{background:var(--card2)}
+  .eyesel{width:100%;margin-top:2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;font-family:inherit;font-size:12.5px;font-weight:600}
+  /* Panel de figura seleccionada */
+  .selbar{position:fixed;z-index:21;left:50%;bottom:22px;transform:translateX(-50%);display:none;align-items:center;gap:8px;background:rgba(18,10,40,.82);border:1px solid var(--line);border-radius:14px;padding:8px 10px;backdrop-filter:blur(14px)}
+  .selbar.show{display:flex}
+  .selbar .name{font-weight:700;font-size:13px;padding:0 6px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ico{cursor:pointer;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px;font-weight:700}
+  .ico:hover{background:var(--card2)}
+  .ico.del{color:#ff8e8e}
+  /* Hint */
+  .hint{position:fixed;z-index:19;left:50%;top:72px;transform:translateX(-50%);background:rgba(18,10,40,.8);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12.5px;color:var(--mut);backdrop-filter:blur(10px);transition:opacity .4s}
+  /* Modo solo mesa */
+  body.clean .top .brand small, body.clean .panel, body.clean .selbar, body.clean .hint{display:none!important}
+  body.clean .top{background:transparent}
+  #exit{display:none}
+  body.clean #exit{display:inline-flex}
+  body.clean #cleanBtn{display:none}
+  /* Toast */
+  .toast{position:fixed;z-index:40;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#131;border:1px solid var(--line);border-radius:12px;padding:11px 18px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;background:rgba(18,10,40,.95)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:720px){
+    .panel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:46vh;border-radius:18px 18px 0 0}
+    .roles{grid-template-columns:1fr 1fr 1fr}
+    .selbar{bottom:calc(46vh + 10px)}
+    .brand small{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="top">
+  <div class="brand"><span class="dot">✦</span> Mesa Holo <small>· Constelación 3D</small></div>
+  <div class="spacer"></div>
+  <button class="tbtn" id="cleanBtn" title="Ocultar controles para compartir pantalla">◻︎ Solo la mesa</button>
+  <button class="tbtn" id="exit">Salir</button>
+  <button class="tbtn" id="copyBtn">⧉ Copiar imagen</button>
+  <button class="tbtn teal" id="clearBtn">Nueva mesa</button>
+</div>
+
+<div class="panel">
+  <h3>Agregar figura</h3>
+  <div class="roles" id="roles"></div>
+  <h3>Constelaciones base</h3>
+  <div class="presets" id="presets"></div>
+  <h3>Ver desde los ojos de</h3>
+  <select class="eyesel" id="eyesel"><option value="">— Vista general —</option></select>
+</div>
+
+<div class="selbar" id="selbar">
+  <span class="name" id="selname">Figura</span>
+  <div class="ico" id="rotL" title="Girar a la izquierda">↺</div>
+  <div class="ico" id="rotR" title="Girar a la derecha">↻</div>
+  <div class="ico" id="eyeBtn" title="Ver desde esta figura">◉</div>
+  <div class="ico del" id="delBtn" title="Eliminar">✕</div>
+</div>
+
+<div class="hint" id="hint">Toca un muñequito para seleccionarlo · arrástralo para moverlo · gíralo con ↺ ↻ (mantén presionado) o con ← →</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  "use strict";
+  var ROLES = [
+    {k:"Paciente", c:0x16b8b0}, {k:"Pareja", c:0x8b5cf6},
+    {k:"Padre", c:0x3b82f6}, {k:"Madre", c:0xec4899},
+    {k:"Hijo", c:0x22c55e}, {k:"Hija", c:0xa855f7},
+    {k:"Hermano", c:0x14b8a6}, {k:"Hermana", c:0xf59e0b},
+    {k:"Abuelo pat.", c:0x1d4ed8}, {k:"Abuela pat.", c:0xbe185d},
+    {k:"Abuelo mat.", c:0x0ea5e9}, {k:"Abuela mat.", c:0xdb2777},
+    {k:"Expareja", c:0xa78bfa}, {k:"Difunto", c:0x9ca3af},
+    {k:"No nacido", c:0xfcd34d}, {k:"Excluido", c:0x64748b},
+    {k:"Síntoma", c:0xef4444}, {k:"Elemento", c:0x94a3b8}
+  ];
+  // helpers de orientación: fc = mirar al centro; ft = mirar a un punto
+  function ft(x,z,px,pz){ return Math.atan2(px-x, pz-z); }
+  function fc(x,z){ return ft(x,z,0,0); }
+  // Constelaciones base: punto de partida para ajustar, no dogma rígido.
+  // Cada una trae una nota de conducción (frase/consigna para el terapeuta).
+  var PRESETS = {
+    "Orden familiar (órdenes del amor)":{
+      nota:"El orden sana: los grandes atrás, los que llegaron después delante, todos mirando a la vida. Observa la escena desde cada lugar.",
+      figs:[
+        {k:"Padre",c:0x3b82f6,x:-0.8,z:-1.9,r:0},
+        {k:"Madre",c:0xec4899,x:0.8,z:-1.9,r:0},
+        {k:"Paciente",c:0x16b8b0,x:-1.3,z:0.4,r:0},
+        {k:"Hermano",c:0x14b8a6,x:0,z:0.4,r:0},
+        {k:"Hermana",c:0xf59e0b,x:1.3,z:0.4,r:0}
+      ]
+    },
+    "Tomar a papá y mamá":{
+      nota:"El paciente frente a papá y mamá. Prueba la frase: «Les tomo como mis padres: ustedes grandes, yo pequeño».",
+      figs:[
+        {k:"Padre",c:0x3b82f6,x:-0.8,z:-1.6,r:ft(-0.8,-1.6,0,1.8)},
+        {k:"Madre",c:0xec4899,x:0.8,z:-1.6,r:ft(0.8,-1.6,0,1.8)},
+        {k:"Paciente",c:0x16b8b0,x:0,z:1.8,r:ft(0,1.8,0,-1.6)}
+      ]
+    },
+    "Orden de los hermanos":{
+      nota:"Los hermanos en fila por edad, de mayor a menor. Cada quien ocupa su lugar sin cargar al otro.",
+      figs:[
+        {k:"Paciente",c:0x16b8b0,x:-1.9,z:0,r:0},
+        {k:"Hermano",c:0x14b8a6,x:-0.6,z:0,r:0},
+        {k:"Hermana",c:0xf59e0b,x:0.7,z:0,r:0},
+        {k:"Hijo",c:0x22c55e,x:2.0,z:0,r:0}
+      ]
+    },
+    "Hijo parentalizado (desorden)":{
+      nota:"El desorden: el hijo se puso delante de los padres, cargando algo que no le toca. Nota el peso. Luego devuélvelo a su lugar y observa el cambio.",
+      figs:[
+        {k:"Padre",c:0x3b82f6,x:-1.8,z:-0.2,r:fc(-1.8,-0.2)},
+        {k:"Madre",c:0xec4899,x:1.8,z:-0.2,r:fc(1.8,-0.2)},
+        {k:"Paciente",c:0x16b8b0,x:0,z:-1.1,r:0}
+      ]
+    },
+    "Un excluido":{
+      nota:"Alguien quedó fuera del sistema. Acércalo y dale un lugar: «Te veo, perteneces». Observa qué cambia en los demás.",
+      figs:[
+        {k:"Padre",c:0x3b82f6,x:-0.9,z:-1.0,r:fc(-0.9,-1.0)},
+        {k:"Madre",c:0xec4899,x:0.9,z:-1.0,r:fc(0.9,-1.0)},
+        {k:"Paciente",c:0x16b8b0,x:0,z:0.6,r:fc(0,0.6)},
+        {k:"Excluido",c:0x64748b,x:3.4,z:2.2,r:ft(3.4,2.2,6.8,4.4)}
+      ]
+    },
+    "Duelo / un difunto":{
+      nota:"El difunto tiene un lugar. Míralo a los ojos: «Te recuerdo con amor; me quedo un tiempo más».",
+      figs:[
+        {k:"Difunto",c:0x9ca3af,x:0,z:-2.0,r:ft(0,-2.0,0,1.6)},
+        {k:"Paciente",c:0x16b8b0,x:0,z:1.6,r:ft(0,1.6,0,-2.0)}
+      ]
+    },
+    "Hijo no nacido / aborto":{
+      nota:"El que no nació también pertenece. Dale un lugar en el corazón del sistema: «Te reconozco».",
+      figs:[
+        {k:"Padre",c:0x3b82f6,x:-0.8,z:-1.2,r:ft(-0.8,-1.2,0,0.8)},
+        {k:"Madre",c:0xec4899,x:0.8,z:-1.2,r:ft(0.8,-1.2,0,0.8)},
+        {k:"No nacido",c:0xfcd34d,x:0,z:0.8,r:ft(0,0.8,0,-1.2)}
+      ]
+    },
+    "Pareja y expareja":{
+      nota:"La relación anterior ocupa su lugar: primero en el tiempo, va detrás. Reconócela para que la actual fluya.",
+      figs:[
+        {k:"Paciente",c:0x16b8b0,x:-0.9,z:0.8,r:ft(-0.9,0.8,0.9,0.8)},
+        {k:"Pareja",c:0x8b5cf6,x:0.9,z:0.8,r:ft(0.9,0.8,-0.9,0.8)},
+        {k:"Expareja",c:0xa78bfa,x:0,z:-2.0,r:0}
+      ]
+    },
+    "Síntoma frente al paciente":{
+      nota:"Pon el síntoma frente al paciente. Pregúntale: «¿Para qué estás aquí? ¿A quién representas?».",
+      figs:[
+        {k:"Paciente",c:0x16b8b0,x:0,z:1.6,r:ft(0,1.6,0,-1.2)},
+        {k:"Síntoma",c:0xef4444,x:0,z:-1.2,r:0}
+      ]
+    },
+    "Familia nuclear":{
+      nota:"La familia base: padres atrás, paciente al frente. Ajusta distancias y miradas según lo que surja.",
+      figs:[
+        {k:"Padre",c:0x3b82f6,x:-1.6,z:-1.2,r:0.5},
+        {k:"Madre",c:0xec4899,x:1.6,z:-1.2,r:-0.5},
+        {k:"Paciente",c:0x16b8b0,x:0,z:1.4,r:Math.PI}
+      ]
+    },
+    "Pareja (frente a frente)":{
+      nota:"Pareja cara a cara. Acércalos o aléjalos y observa qué distancia es cómoda para cada uno.",
+      figs:[
+        {k:"Paciente",c:0x16b8b0,x:-1.7,z:0,r:Math.PI/2},
+        {k:"Pareja",c:0x8b5cf6,x:1.7,z:0,r:-Math.PI/2}
+      ]
+    },
+    "Tres generaciones":{
+      nota:"Tres generaciones: abuelos atrás, padres en medio, paciente al frente. Mira de dónde viene lo que carga.",
+      figs:[
+        {k:"Abuelo pat.",c:0x1d4ed8,x:-2.4,z:-2,r:0.5},
+        {k:"Abuela pat.",c:0xbe185d,x:-0.9,z:-2.4,r:0.2},
+        {k:"Abuelo mat.",c:0x0ea5e9,x:0.9,z:-2.4,r:-0.2},
+        {k:"Abuela mat.",c:0xdb2777,x:2.4,z:-2,r:-0.5},
+        {k:"Padre",c:0x3b82f6,x:-1.3,z:-0.2,r:0.4},
+        {k:"Madre",c:0xec4899,x:1.3,z:-0.2,r:-0.4},
+        {k:"Paciente",c:0x16b8b0,x:0,z:1.9,r:Math.PI}
+      ]
+    }
+  };
+
+  var TABLE_R = 5, CLAMP = 4.4;
+  var app = document.getElementById('app');
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(48, app.clientWidth/app.clientHeight, 0.1, 400);
+  var DEF_CAM = new THREE.Vector3(0, 9.5, 11.5);
+  camera.position.copy(DEF_CAM);
+  var renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(app.clientWidth, app.clientHeight);
+  app.appendChild(renderer.domElement);
+
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.minDistance = 5; controls.maxDistance = 26;
+  controls.maxPolarAngle = 1.46; controls.target.set(0,0.4,0);
+  controls.enablePan = false;
+
+  // Luces
+  scene.add(new THREE.HemisphereLight(0xcdbbff, 0x241046, 0.95));
+  var key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(6,14,8); scene.add(key);
+  var fill = new THREE.DirectionalLight(0x7c3aed, 0.5); fill.position.set(-8,6,-6); scene.add(fill);
+
+  // Mesa
+  var tableTop = new THREE.Mesh(
+    new THREE.CylinderGeometry(TABLE_R, TABLE_R, 0.5, 72),
+    new THREE.MeshStandardMaterial({color:0xe9d9bf, roughness:.85, metalness:.05})
+  );
+  tableTop.position.y = -0.25; scene.add(tableTop);
+  var rim = new THREE.Mesh(
+    new THREE.TorusGeometry(TABLE_R, 0.14, 16, 80),
+    new THREE.MeshStandardMaterial({color:0x7c3aed, roughness:.4, metalness:.2, emissive:0x3a1d7a, emissiveIntensity:.4})
+  );
+  rim.rotation.x = Math.PI/2; rim.position.y = 0.01; scene.add(rim);
+  // círculo guía central
+  var guide = new THREE.Mesh(new THREE.RingGeometry(0.0, 0.14, 24), new THREE.MeshBasicMaterial({color:0x16b8b0, transparent:true, opacity:.5}));
+  guide.rotation.x = -Math.PI/2; guide.position.y = 0.02; scene.add(guide);
+
+  // Figuras
+  var figures = [];
+  var STYLE = 'min'; // figuras minimalistas lisas (sin cara), estilo ViaMétodo
+  function makeLabel(text){
+    var cv = document.createElement('canvas'); cv.width=256; cv.height=72;
+    var g = cv.getContext('2d');
+    g.font = '700 34px Poppins, sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+    var w = g.measureText(text).width + 36;
+    g.fillStyle='rgba(13,7,32,.82)'; roundRect(g,(256-w)/2,10,w,52,16); g.fill();
+    g.strokeStyle='rgba(255,255,255,.22)'; g.lineWidth=2; roundRect(g,(256-w)/2,10,w,52,16); g.stroke();
+    g.fillStyle='#fff'; g.fillText(text,128,37);
+    var tex = new THREE.CanvasTexture(cv); tex.anisotropy=4;
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false}));
+    sp.scale.set(2.3,0.65,1); sp.position.y = 2.5; sp.renderOrder = 5;
+    return sp;
+  }
+  function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+
+  var SKINS=[0xf2c9a4,0xe7b78f,0xd49a6a,0xc6875a,0xf6d9bd];
+  var HAIRS=[0x2a1a10,0x4b2e1e,0x6b4a2e,0x120d0a,0x8a5a2b];
+  function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+  function faceMat(){return new THREE.MeshStandardMaterial({color:0x20141f, roughness:.6});}
+
+  // Muñeco con cara, cabello y ropa
+  function pastel(c){ // acerca el color al blanco (tono pastel de barro)
+    var r=(c>>16&255), g=(c>>8&255), b=(c&255), t=0.5;
+    r=Math.round(r+(255-r)*t); g=Math.round(g+(255-g)*t); b=Math.round(b+(255-b)*t);
+    return (r<<16)|(g<<8)|b;
+  }
+  function buildPerson(role,color){
+    var g=new THREE.Group();
+    var h=hashStr(role)+(color%97);
+    var isF=/Madre|Hija|Hermana|Abuela|Pareja/.test(role);
+    var isChild=/Hijo|Hija|No nacido/.test(role);
+    var isOld=/Abuel/.test(role);
+    var skin=0xf3c9a6; // tono carnita único para todos
+    var hairCol=isOld?0xcfc8bd:HAIRS[(h>>3)%HAIRS.length];
+    var cloth=new THREE.MeshStandardMaterial({color:pastel(color), roughness:.95, metalness:0});
+    var skinMat=new THREE.MeshStandardMaterial({color:skin, roughness:.9, metalness:0});
+    var hairMat=new THREE.MeshStandardMaterial({color:hairCol, roughness:.9, metalness:0});
+
+    // SILUETA POR ROL: mujer=falda, hombre=hombros, niño=chico, abuelo=encorvado
+    var btype = isChild?(isF?'childF':'child'):(isOld?'old':(isF?'fem':'male'));
+    var PROF={
+      // falda acampanada, cintura marcada
+      fem:[[0,0],[0.54,0],[0.60,0.04],[0.40,0.24],[0.27,0.48],[0.33,0.66],[0.40,0.84],[0.30,1.0],[0.16,1.08],[0.001,1.1]],
+      // hombros anchos, torso recto
+      male:[[0,0],[0.40,0],[0.44,0.06],[0.40,0.34],[0.42,0.60],[0.54,0.88],[0.46,1.02],[0.20,1.09],[0.001,1.1]],
+      // mas angosto, barriga leve (abuelo/a)
+      old:[[0,0],[0.36,0],[0.42,0.06],[0.47,0.34],[0.46,0.62],[0.39,0.86],[0.29,1.0],[0.15,1.07],[0.001,1.1]],
+      // niño: chaparro y redondito
+      child:[[0,0],[0.36,0],[0.46,0.08],[0.49,0.34],[0.45,0.64],[0.34,0.86],[0.19,0.97],[0.08,1.03],[0.001,1.05]],
+      // niña: faldita acampanada chaparra
+      childF:[[0,0],[0.46,0],[0.50,0.04],[0.30,0.26],[0.26,0.5],[0.33,0.72],[0.30,0.9],[0.16,1.0],[0.001,1.04]]
+    };
+    var prof=PROF[btype];
+    var bwj=0.96+((h>>5)%5)*0.02; // variacion leve de complexion
+    var maxw=0; prof.forEach(function(p){ if(p[0]>maxw) maxw=p[0]; });
+    var pts=prof.map(function(p){return new THREE.Vector2(p[0]*bwj,p[1]);});
+    var body=new THREE.Mesh(new THREE.LatheGeometry(pts,44), cloth); g.add(body);
+    [-1,1].forEach(function(s){
+      var hand=new THREE.Mesh(new THREE.SphereGeometry(0.12,14,12), skinMat);
+      hand.position.set(s*(maxw*bwj+0.06),0.62,0.08); g.add(hand);
+    });
+
+    var headR = isChild?0.56:0.5; // niños cabezones (chibi)
+    var head=new THREE.Mesh(new THREE.SphereGeometry(headR,32,26), skinMat);
+    head.position.y=isChild?1.5:1.45; head.scale.set(1,1.0,0.97); g.add(head);
+    [-0.47,0.47].forEach(function(x){
+      var ear=new THREE.Mesh(new THREE.SphereGeometry(0.085,12,10), skinMat);
+      ear.position.set(x,1.43,0); g.add(ear);
+    });
+
+    // ---- PEINADOS variados ----
+    function cap(){ var c=new THREE.Mesh(new THREE.SphereGeometry(0.55,32,26,0,Math.PI*2,0,Math.PI*0.64), hairMat); c.position.y=1.47; c.rotation.x=-0.34; c.scale.set(1.03,1.02,1.03); g.add(c); }
+    function sideCurtains(ln){ [-1,1].forEach(function(s){ var cu=new THREE.Mesh(new THREE.SphereGeometry(0.2,16,14), hairMat); cu.position.set(s*0.42,1.4,-0.02); cu.scale.set(0.5,ln,0.82); g.add(cu);}); }
+    function backMane(ln){ var b=new THREE.Mesh(new THREE.SphereGeometry(0.5,20,16,0,Math.PI*2,Math.PI*0.42,Math.PI*0.6), hairMat); b.position.set(0,1.42,-0.07); b.scale.set(1.06,ln,1.0); g.add(b); }
+    function bun(){ var bn=new THREE.Mesh(new THREE.SphereGeometry(0.2,16,14), hairMat); bn.position.set(0,1.92,-0.08); g.add(bn); }
+    function ponytail(){ var tie=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,10), hairMat); tie.position.set(0,1.62,-0.32); g.add(tie); var t=new THREE.Mesh(new THREE.SphereGeometry(0.16,14,12), hairMat); t.position.set(0,1.12,-0.42); t.scale.set(0.7,1.9,0.7); g.add(t); }
+    function messy(){ cap(); [[-0.2,1.78,0.08],[0.16,1.82,0],[0,1.8,-0.14],[0.28,1.72,0.08]].forEach(function(p){ var m=new THREE.Mesh(new THREE.SphereGeometry(0.14,12,10), hairMat); m.position.set(p[0],p[1],p[2]); g.add(m);}); }
+    function sidePart(){ cap(); var fr=new THREE.Mesh(new THREE.SphereGeometry(0.3,16,14), hairMat); fr.position.set(-0.14,1.68,0.3); fr.scale.set(0.95,0.5,0.42); g.add(fr); }
+    function oldBald(){ var rim=new THREE.Mesh(new THREE.SphereGeometry(0.54,24,18,0,Math.PI*2,Math.PI*0.52,Math.PI*0.55), hairMat); rim.position.y=1.45; g.add(rim); [-0.44,0.44].forEach(function(x){ var tuft=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,12), hairMat); tuft.position.set(x,1.42,-0.02); tuft.scale.set(0.6,0.8,0.95); g.add(tuft);}); }
+
+    if(isOld && isF){ cap(); bun(); }
+    else if(isOld){ oldBald(); }
+    else if(isF){
+      cap(); var fs=(h>>7)%4;
+      if(fs===0){ backMane(1.25); sideCurtains(1.0); }
+      else if(fs===1){ bun(); }
+      else if(fs===2){ ponytail(); }
+      else { sideCurtains(0.82); }
+    } else {
+      var ms=(h>>7)%3;
+      if(ms===0){ cap(); } else if(ms===1){ messy(); } else { sidePart(); }
+    }
+
+    // Cara (frente hacia +Z)
+    var fm=faceMat();
+    var mouthMat=new THREE.MeshStandardMaterial({color:0xb05a52, roughness:.85, metalness:0});
+    [-0.185,0.185].forEach(function(x){
+      var eye=new THREE.Mesh(new THREE.SphereGeometry(0.105,20,16), fm);
+      eye.position.set(x,1.46,0.4); eye.scale.set(0.8,1.25,0.5); g.add(eye);
+      var glint=new THREE.Mesh(new THREE.SphereGeometry(0.032,10,8), new THREE.MeshBasicMaterial({color:0xffffff}));
+      glint.position.set(x+0.04,1.51,0.47); g.add(glint);
+      var brow=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.038,0.05), hairMat);
+      brow.position.set(x,1.59,0.42); brow.rotation.z=(x>0?-0.08:0.08); g.add(brow);
+    });
+    var nose=new THREE.Mesh(new THREE.SphereGeometry(0.052,12,10), skinMat);
+    nose.position.set(0,1.41,0.49); nose.scale.set(1.1,0.9,0.9); g.add(nose);
+    [-0.29,0.29].forEach(function(x){
+      var ch=new THREE.Mesh(new THREE.CircleGeometry(0.078,18), new THREE.MeshBasicMaterial({color:0xffa0a0, transparent:true, opacity:.5}));
+      ch.position.set(x,1.35,0.43); g.add(ch);
+    });
+    var smile=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.03,12,26,Math.PI), mouthMat);
+    smile.rotation.z=Math.PI; smile.position.set(0,1.33,0.46); g.add(smile);
+
+    // Lentes para abuelos
+    if(isOld){
+      var gm=new THREE.MeshStandardMaterial({color:0x2a2a2a, roughness:.4, metalness:.3});
+      [-0.185,0.185].forEach(function(x){ var lens=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.022,8,20), gm); lens.position.set(x,1.46,0.47); g.add(lens);});
+      var bridge=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.022,0.02), gm); bridge.position.set(0,1.46,0.48); g.add(bridge);
+    }
+
+    // Barba para algunos hombres adultos (otra diferencia de un vistazo)
+    if(btype==='male' && (h>>11)%2===0){
+      var bd=new THREE.Mesh(new THREE.SphereGeometry(0.42,20,16,0,Math.PI*2,Math.PI*0.5,Math.PI*0.5), hairMat);
+      bd.position.set(0,1.3,0.06); bd.scale.set(0.95,0.82,0.95); g.add(bd);
+    }
+
+    // Estatura DRAMÁTICA por generación (se nota de un vistazo)
+    var hsc;
+    if(/No nacido/.test(role)) hsc=0.42;      // bebé/no nacido: diminuto
+    else if(isChild) hsc=0.62;                // niños: mucho más chicos
+    else if(isOld) hsc=0.88;                  // abuelos: más bajos
+    else hsc=1.0;
+    if(btype==='male') hsc*=1.05;             // hombres un poco más altos
+    hsc*=0.97+((h>>9)%4)*0.02;                // variación individual
+    g.scale.multiplyScalar(hsc);
+    return g;
+  }
+  // Muñeco MINIMALISTA (estilo ViaMétodo): silueta lisa, sin cara ni pelo
+  function buildPersonMinimal(role,color){
+    var g=new THREE.Group();
+    var h=hashStr(role)+(color%97);
+    var isF=/Madre|Hija|Hermana|Abuela|Pareja/.test(role);
+    var isChild=/Hijo|Hija|No nacido/.test(role);
+    var isOld=/Abuel/.test(role);
+    // acabado satinado premium
+    var mat=new THREE.MeshStandardMaterial({color:color, roughness:.42, metalness:.14});
+    // Forma por sexo: mujer = falda acampanada; hombre = columna con hombros
+    var prof = isF
+      ? [[0,0],[0.47,0],[0.50,0.05],[0.30,0.24],[0.175,0.55],[0.20,0.92],[0.185,1.2],[0.11,1.4],[0.001,1.45]]  // falda acampanada
+      : [[0,0],[0.33,0],[0.35,0.05],[0.23,0.2],[0.215,0.82],[0.32,1.18],[0.255,1.42],[0.12,1.56],[0.001,1.6]]; // columna con hombros anchos
+    var pts=prof.map(function(p){return new THREE.Vector2(p[0],p[1]);});
+    var body=new THREE.Mesh(new THREE.LatheGeometry(pts,56), mat);
+    g.add(body);
+    // bracitos lisos pegados al cuerpo
+    [-1,1].forEach(function(s){
+      var arm=new THREE.Mesh(new THREE.SphereGeometry(0.1,16,12), mat);
+      arm.position.set(s*(isF?0.26:0.30),0.82,0.02); arm.scale.set(0.8,1.6,0.8); g.add(arm);
+    });
+    // cuellito + cabeza lisa sin rostro (frente hacia +Z por convención)
+    var hy=isF?1.62:1.8;
+    var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.13,0.16,16), mat);
+    neck.position.y=hy-0.26; g.add(neck);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.28,36,28), mat);
+    head.position.y=hy; head.scale.set(1,1.06,1); g.add(head);
+    // Estatura DRAMÁTICA por generación (se nota de un vistazo)
+    var hsc;
+    if(/No nacido/.test(role)) hsc=0.5;       // no nacido: diminuto
+    else if(isChild) hsc=0.66;                // niños: mucho más chicos
+    else if(isOld) hsc=0.9;                   // abuelos: más bajos
+    else hsc=1.0;
+    hsc*=0.97+((h>>4)%4)*0.02;                // variación individual
+    g.scale.multiplyScalar(hsc);
+    return g;
+  }
+  // Síntoma / Elemento: orbe abstracto (no es persona)
+  function buildToken(role,color){
+    var g=new THREE.Group();
+    var isSym=/Síntoma/.test(role);
+    var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.09,0.5,12), new THREE.MeshStandardMaterial({color:0x3a2d5a, roughness:.6}));
+    stem.position.y=0.25; g.add(stem);
+    var geo=isSym?new THREE.IcosahedronGeometry(0.34,0):new THREE.OctahedronGeometry(0.36,0);
+    var orb=new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:color, emissive:color, emissiveIntensity:.5, roughness:.3, metalness:.2}));
+    orb.position.y=0.95; g.add(orb); g.userData.spin=orb;
+    return g;
+  }
+
+  function makeFigure(role, color){
+    var grp = new THREE.Group();
+    var isAbstract=/Síntoma|Elemento/.test(role);
+    var inner=isAbstract?buildToken(role,color):buildPersonMinimal(role,color);
+    grp.add(inner);
+    // sombra de contacto
+    var sh = new THREE.Mesh(new THREE.CircleGeometry(0.5,24), new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.26}));
+    sh.rotation.x=-Math.PI/2; sh.position.y=0.03; grp.add(sh);
+    // aro de selección
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.62,0.05,10,36), new THREE.MeshBasicMaterial({color:0x5eead4}));
+    ring.rotation.x=-Math.PI/2; ring.position.y=0.05; ring.visible=false; grp.add(ring);
+    grp.add(makeLabel(role));
+    grp.userData = {role:role, color:color, ring:ring, spin:(inner.userData&&inner.userData.spin)||null};
+    figures.push(grp); scene.add(grp);
+    return grp;
+  }
+  function addFigure(role,color,x,z,r){
+    var g = makeFigure(role,color);
+    g.position.set(x||0, 0, z||0);
+    g.rotation.y = (r==null? Math.PI : r);
+    select(g); return g;
+  }
+
+  // Selección
+  var selected = null;
+  var selbar=document.getElementById('selbar'), selname=document.getElementById('selname');
+  function select(g){
+    if(selected && selected.userData) selected.userData.ring.visible=false;
+    selected = g;
+    if(g){ g.userData.ring.visible=true; selname.textContent=g.userData.role; selbar.classList.add('show'); }
+    else selbar.classList.remove('show');
+  }
+
+  // Arrastre
+  var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  var plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
+  var dragging=null, hit=new THREE.Vector3(), moved=false, downXY=null;
+  function setNDC(e){ var r=renderer.domElement.getBoundingClientRect(); ndc.x=((e.clientX-r.left)/r.width)*2-1; ndc.y=-((e.clientY-r.top)/r.height)*2+1; }
+  renderer.domElement.addEventListener('pointerdown',function(e){
+    if(eyeMode) return; setNDC(e); ray.setFromCamera(ndc,camera);
+    var inter = ray.intersectObjects(figures,true);
+    if(inter.length){
+      var g=inter[0].object; while(g.parent && figures.indexOf(g)<0) g=g.parent;
+      dragging=g; select(g); controls.enabled=false; moved=false; downXY=[e.clientX,e.clientY];
+      renderer.domElement.setPointerCapture(e.pointerId);
+    }
+  });
+  renderer.domElement.addEventListener('pointermove',function(e){
+    if(!dragging) return; setNDC(e); ray.setFromCamera(ndc,camera);
+    if(ray.ray.intersectPlane(plane,hit)){
+      var d=Math.hypot(hit.x,hit.z); if(d>CLAMP){ hit.x=hit.x/d*CLAMP; hit.z=hit.z/d*CLAMP; }
+      dragging.position.x=hit.x; dragging.position.z=hit.z;
+    }
+    if(downXY && Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>4) moved=true;
+  });
+  function endDrag(e){ if(dragging){ dragging=null; controls.enabled=!eyeMode; } }
+  renderer.domElement.addEventListener('pointerup',endDrag);
+  renderer.domElement.addEventListener('pointercancel',endDrag);
+  // click en vacío deselecciona
+  renderer.domElement.addEventListener('pointerup',function(e){
+    if(moved) return; setNDC(e); ray.setFromCamera(ndc,camera);
+    if(!ray.intersectObjects(figures,true).length && !eyeMode) select(null);
+  });
+
+  // Controles de figura
+  function rotateSel(d){ if(selected){ selected.rotation.y += d; } }
+  // Botones girar: un toque gira un paso; mantener presionado gira continuo (táctil + mouse)
+  function holdRotate(btn, dir){
+    var iv=null, held=false;
+    function stop(){ if(iv){clearInterval(iv);iv=null;} held=false; }
+    btn.addEventListener('pointerdown', function(e){
+      e.preventDefault(); if(!selected) return;
+      rotateSel(dir*Math.PI/10); held=false;
+      iv=setInterval(function(){ held=true; rotateSel(dir*Math.PI/14); }, 90);
+    });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ btn.addEventListener(ev, stop); });
+    btn.addEventListener('click', function(e){ e.preventDefault(); }); // evita doble giro
+  }
+  holdRotate(document.getElementById('rotL'), 1);
+  holdRotate(document.getElementById('rotR'), -1);
+  // Teclado: flechas giran la figura seleccionada
+  window.addEventListener('keydown', function(e){
+    if(!selected) return;
+    if(e.key==='ArrowLeft'){ rotateSel(Math.PI/12); e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ rotateSel(-Math.PI/12); e.preventDefault(); }
+  });
+  document.getElementById('delBtn').onclick=function(){
+    if(!selected) return; scene.remove(selected); figures.splice(figures.indexOf(selected),1);
+    select(null); refreshEyes();
+  };
+  document.getElementById('eyeBtn').onclick=function(){ if(selected) enterEye(selected); };
+
+  // Vista "desde los ojos"
+  var eyeMode=false, savedCam=new THREE.Vector3(), savedTarget=new THREE.Vector3();
+  function enterEye(g){
+    if(!eyeMode){ savedCam.copy(camera.position); savedTarget.copy(controls.target); }
+    eyeMode=true; controls.enabled=false;
+    var fwd=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),g.rotation.y);
+    var eye=new THREE.Vector3(g.position.x,1.45,g.position.z).add(fwd.clone().multiplyScalar(0.4));
+    camera.position.copy(eye);
+    camera.lookAt(eye.clone().add(fwd.multiplyScalar(4)).setY(1.1));
+    document.getElementById('eyesel').value=figures.indexOf(g);
+  }
+  function exitEye(){
+    eyeMode=false; controls.enabled=true;
+    camera.position.copy(DEF_CAM); controls.target.set(0,0.4,0);
+    document.getElementById('eyesel').value="";
+  }
+
+  // UI: roles
+  var rolesEl=document.getElementById('roles');
+  ROLES.forEach(function(r){
+    var b=document.createElement('button'); b.className='role';
+    b.innerHTML='<span class="sw" style="background:#'+r.c.toString(16).padStart(6,'0')+'"></span>'+r.k;
+    b.onclick=function(){ var a=(Math.random()*6.28); addFigure(r.k,r.c,Math.cos(a)*1.6,Math.sin(a)*1.6, a+Math.PI); fade(); };
+    rolesEl.appendChild(b);
+  });
+  // UI: presets
+  var presEl=document.getElementById('presets');
+  function showNota(txt){ hintEl.textContent=txt; hintEl.style.display='block'; hintEl.style.opacity=1; faded=false; }
+  Object.keys(PRESETS).forEach(function(name){
+    var b=document.createElement('button'); b.className='preset'; b.textContent=name;
+    b.onclick=function(){ var P=PRESETS[name]; clearAll(); P.figs.forEach(function(f){ addFigure(f.k,f.c,f.x,f.z,f.r); }); select(null); refreshEyes(); if(P.nota) showNota(P.nota); };
+    presEl.appendChild(b);
+  });
+  // UI: eye selector
+  var eyesel=document.getElementById('eyesel');
+  function refreshEyes(){
+    eyesel.innerHTML='<option value="">— Vista general —</option>';
+    figures.forEach(function(g,i){ var o=document.createElement('option'); o.value=i; o.textContent=g.userData.role; eyesel.appendChild(o); });
+  }
+  eyesel.onchange=function(){ var v=eyesel.value; if(v==="") exitEye(); else enterEye(figures[+v]); };
+  var _add=addFigure; addFigure=function(){ var g=_add.apply(null,arguments); refreshEyes(); return g; };
+
+  function clearAll(){ figures.slice().forEach(function(g){scene.remove(g);}); figures.length=0; select(null); }
+  document.getElementById('clearBtn').onclick=function(){ clearAll(); exitEye(); refreshEyes(); };
+
+  // Cambio de estilo de figura (chibi <-> minimalista), reconstruye lo que haya en la mesa
+  function setStyle(s){
+    STYLE=s;
+    var snap=figures.map(function(g){return {k:g.userData.role,c:g.userData.color,x:g.position.x,z:g.position.z,r:g.rotation.y};});
+    clearAll();
+    snap.forEach(function(f){ addFigure(f.k,f.c,f.x,f.z,f.r); });
+    select(null); refreshEyes();
+  }
+
+  // Solo la mesa
+  document.getElementById('cleanBtn').onclick=function(){ document.body.classList.add('clean'); select(null); resize(); };
+  document.getElementById('exit').onclick=function(){ document.body.classList.remove('clean'); resize(); };
+
+  // Copiar imagen
+  var toast=document.getElementById('toast');
+  function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},2200); }
+  document.getElementById('copyBtn').onclick=function(){
+    renderer.render(scene,camera);
+    renderer.domElement.toBlob(function(blob){
+      if(!blob){ showToast('No se pudo generar la imagen.'); return; }
+      try{
+        navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(
+          function(){ showToast('✓ Imagen copiada — pégala donde quieras'); },
+          function(){ showToast('En la versión Holo final podrás descargarla.'); }
+        );
+      }catch(err){ showToast('En la versión Holo final podrás descargarla.'); }
+    });
+  };
+
+  var hintEl=document.getElementById('hint'); var faded=false;
+  function fade(){ if(faded)return; faded=true; hintEl.style.opacity=0; setTimeout(function(){hintEl.style.display='none';},500); }
+
+  function resize(){ var w=app.clientWidth,h=app.clientHeight; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); }
+  window.addEventListener('resize',resize);
+
+  (function loop(){ requestAnimationFrame(loop);
+    for(var i=0;i<figures.length;i++){ var s=figures[i].userData.spin; if(s){ s.rotation.y+=0.01; s.rotation.x+=0.004; } }
+    if(!eyeMode) controls.update(); renderer.render(scene,camera); })();
+
+  // Arreglo inicial de muestra
+  PRESETS["Familia nuclear"].figs.forEach(function(f){ addFigure(f.k,f.c,f.x,f.z,f.r); });
+  select(null);
+})();
+</script>
+</body>
+</html>
