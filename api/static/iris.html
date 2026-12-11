@@ -162,12 +162,34 @@
 
   .btn:focus-visible,textarea:focus-visible,.eye button:focus-visible,.eyeswitch button:focus-visible,.out:focus-visible,.chg:focus-visible{outline:3px solid var(--v600);outline-offset:2px}
 
+  #printDoc{display:none}
   @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     body{background:#fff}
-    .hero,.rail,.card-h,.hint,.callout,.eyes,#notaCard,.runbar,aside,.statusbar,.actions,.warn{display:none!important}
-    .card{border:none;box-shadow:none;padding:0;margin:0}.wrap{max-width:none}.layout{display:block}
-    .out{border:none;padding:0}
-    body::before{content:'Diagnóstico del iris · lectura de terreno — no sustituye valoración médica';display:block;font-size:.8rem;color:#666;margin-bottom:12px}
+    @page{margin:15mm 13mm 18mm}
+    .wrap > *:not(#printDoc){display:none!important}
+    #printDoc{display:block!important}
+    .pd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #5B21B6;padding-bottom:8px;margin-bottom:14px}
+    .pd-brand{display:flex;align-items:center;gap:7px;font-size:12pt;color:#2E1065}
+    .pd-brand b{font-weight:800}
+    .pd-logo{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#5B21B6}
+    .pd-meta{font-size:9.5pt;color:#555;text-align:right}
+    .pd-title{font-size:18pt;color:#2E1065;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+    .pd-maps{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px}
+    .pd-map{margin:0;text-align:center;width:150px}
+    .pd-clock{width:150px;height:150px}
+    .pd-map figcaption{font-size:8pt;color:#444;margin-top:4px;line-height:1.35}
+    .pd-map figcaption span{color:#5B21B6}
+    .pd-report{border:none!important;padding:0!important;box-shadow:none!important;font-size:10.5pt;line-height:1.55;color:#1E1B2E}
+    .pd-report h1{font-size:13pt;color:#2E1065} .pd-report h2{font-size:12pt;color:#5B21B6;border-bottom:1px solid #ddd}
+    .pd-report h3{font-size:10.5pt} .pd-report strong{color:#5B21B6}
+    .pd-foot-fixed{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:8pt;color:#999;padding-top:4px;border-top:1px solid #eee}
+    #printDoc .pd-clock .ring{fill:#fff;stroke:#DCD6EC}
+    #printDoc .pd-clock .hub{fill:#F5F3FF;stroke:#C4B5FD}
+    #printDoc .pd-clock .tick{stroke:#DCD6EC;stroke-width:1}
+    #printDoc .pd-clock .tickMaj{stroke:#C4B5FD;stroke-width:1.6}
+    #printDoc .pd-clock .num{fill:#5B21B6;font-weight:800}
+    #printDoc .pd-clock .eyeTag{fill:#9A96AD;font-weight:800;letter-spacing:.1em}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -283,6 +305,8 @@
     </div>
   </section>
 
+  <div id="printDoc" aria-hidden="true"></div>
+
 </div>
 <script>
 var isEmbed = (window.parent && window.parent !== window);
@@ -290,6 +314,11 @@ var imgs = { derecho:null, izquierdo:null };
 var clockEye = 'derecho';
 var fullReport = '';
 var busy = false;
+var therapist = '';
+try{ var _q = new URLSearchParams(location.search); therapist = (_q.get('terapeuta') || _q.get('t') || '').slice(0,80); }catch(e){}
+window.addEventListener('message', function(ev){
+  try{ var d = ev.data; if(d && d.type === 'iris-therapist' && d.name){ therapist = String(d.name).slice(0,80); } }catch(e){}
+});
 
 function MD(x){ try{ return DOMPurify.sanitize(marked.parse(x)); }catch(e){ return ''; } }
 function announce(m){ var a=document.getElementById('sr-announce'); a.textContent=''; setTimeout(function(){a.textContent=m;},60); }
@@ -353,8 +382,8 @@ function setClock(e){
   document.getElementById('swL').classList.toggle('on',e==='izquierdo'); document.getElementById('swL').setAttribute('aria-pressed',e==='izquierdo');
   drawClock();
 }
-function drawClock(){
-  var svg=document.getElementById('clockSvg'),cx=60,cy=60,R=48;
+function buildClockInner(eye){
+  var cx=60,cy=60,R=48;
   var s='<circle class="ring" cx="60" cy="60" r="49"/><circle class="hub" cx="60" cy="60" r="15"/>';
   for(var h=1;h<=12;h++){
     var a=(h/12)*2*Math.PI-Math.PI/2, maj=(h%3===0), r1=maj?R-9:R-6, r2=R-2;
@@ -362,10 +391,16 @@ function drawClock(){
     var x=cx+Math.cos(a)*(R-16),y=cy+Math.sin(a)*(R-16)+3.3;
     s+='<text class="num" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="9" text-anchor="middle">'+h+'</text>';
   }
-  s+='<text class="eyeTag" x="60" y="63.5" font-size="6.5" text-anchor="middle">'+(clockEye==='derecho'?'DER':'IZQ')+'</text>';
-  svg.innerHTML=s; svg.classList.remove('in'); void svg.offsetWidth; svg.classList.add('in');
-  var leg=CLOCK[clockEye].map(function(p){return p[1]?'<b>'+p[0]+'h</b> '+p[1]:'';}).filter(Boolean).join(' · ');
-  document.getElementById('clockLeg').innerHTML=leg;
+  s+='<text class="eyeTag" x="60" y="63.5" font-size="6.5" text-anchor="middle">'+(eye==='derecho'?'DER':'IZQ')+'</text>';
+  return s;
+}
+function legFor(eye){
+  return CLOCK[eye].map(function(p){return p[1]?'<b>'+p[0]+'h</b> '+p[1]:'';}).filter(Boolean).join(' · ');
+}
+function drawClock(){
+  var svg=document.getElementById('clockSvg');
+  svg.innerHTML=buildClockInner(clockEye); svg.classList.remove('in'); void svg.offsetWidth; svg.classList.add('in');
+  document.getElementById('clockLeg').innerHTML=legFor(clockEye);
 }
 
 function postH(){ try{ window.parent.postMessage({type:'iframeHeight',height:document.body.scrollHeight},'*'); }catch(e){} }
@@ -457,9 +492,23 @@ function copyOut(){
   }).catch(function(){ var b=document.getElementById('btnCopy'),t=b.textContent; b.textContent='⚠ No se pudo copiar'; setTimeout(function(){b.textContent=t;},2000); });
 }
 function printReport(){
-  var out=document.getElementById('out'), keep=out.innerHTML;
-  out.innerHTML=MD(fullReport); window.print();
-  setTimeout(function(){ out.innerHTML=keep; },300);
+  if(!fullReport) return;
+  var eyes=[]; if(imgs.derecho) eyes.push('derecho'); if(imgs.izquierdo) eyes.push('izquierdo');
+  if(!eyes.length) eyes=[clockEye];
+  var fecha=''; try{ fecha=new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'}); }catch(e){ fecha=new Date().toLocaleDateString(); }
+  var maps=eyes.map(function(e){
+    return '<figure class="pd-map"><svg viewBox="0 0 120 120" class="pd-clock" xmlns="http://www.w3.org/2000/svg">'+buildClockInner(e)+'</svg>'+
+           '<figcaption><b>Iris '+e+'</b> ('+(e==='derecho'?'DER':'IZQ')+')<br><span>'+legFor(e)+'</span></figcaption></figure>';
+  }).join('');
+  var meta=(therapist? 'Terapeuta: '+therapist+'<br>' : '') + fecha;
+  var brand='<span class="pd-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></span><span><b>HoloHub</b> · Holoacademia</span>';
+  document.getElementById('printDoc').innerHTML =
+    '<div class="pd-head"><div class="pd-brand">'+brand+'</div><div class="pd-meta">'+meta+'</div></div>'+
+    '<h1 class="pd-title">Diagnóstico del Iris</h1>'+
+    '<div class="pd-maps">'+maps+'</div>'+
+    '<div class="out pd-report">'+MD(fullReport)+'</div>'+
+    '<div class="pd-foot-fixed">'+(therapist? therapist+' · ':'')+'Diagnóstico del Iris · HoloHub · Holoacademia</div>';
+  window.print();
 }
 
 setClock('derecho'); updateState();
