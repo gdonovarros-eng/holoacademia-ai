@@ -452,15 +452,23 @@ function runAll(){
   document.getElementById('rn3').className='node on';
 
   fullReport='';
-  function step(i){
+  function step(i, attempt){
     if(i>=ojos.length){ finish(); return; }
     var ojo=ojos[i];
     var prefix = i===0 ? '' : (fullReport + '\n\n---\n\n');
     if(ojos.length>1){ prefix += '# Iris '+ojo+'\n\n'; }
     readEye(ojo, prefix).then(function(raw){
       fullReport = prefix + raw;
-      step(i+1);
-    }).catch(function(e){ fail(e, i); });
+      step(i+1, 0);
+    }).catch(function(e){
+      if((attempt||0) < 2){
+        document.getElementById('statusbar').classList.add('on');
+        document.getElementById('statusmsg').textContent='Reintentando el iris '+ojo+'...';
+        setTimeout(function(){ step(i, (attempt||0)+1); }, 1800);
+        return;
+      }
+      fail(e, i);
+    });
   }
   function finish(){
     var out=document.getElementById('out'), sb=document.getElementById('statusbar');
@@ -478,14 +486,21 @@ function runAll(){
     var out=document.getElementById('out'), sb=document.getElementById('statusbar');
     sb.classList.remove('on'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
     busy=false; updateState();
+    var prevOK = i>0 && fullReport;
+    var reason = (e && e.message) ? (''+e.message) : '';
     out.innerHTML =
       (fullReport ? MD(fullReport) + '<hr>' : '') +
-      '<div style="color:var(--coral);font-weight:700;margin-bottom:6px">No se pudo completar la lectura.</div>'+
-      '<div style="color:var(--muted);font-size:.88rem">Suele ser una conexión interrumpida o una foto muy pesada. Revisa que se vea nítida y vuelve a pulsar «Leer el iris completo».</div>';
+      '<div style="color:var(--coral);font-weight:700;margin-bottom:6px">'+
+        (prevOK ? 'No se pudo leer el iris '+ojos[i]+'.' : 'No se pudo completar la lectura.')+'</div>'+
+      '<div style="color:var(--muted);font-size:.88rem">'+
+        (prevOK ? 'El iris '+ojos[i-1]+' sí quedó listo (arriba). ' : '')+
+        'Espera un momento y vuelve a pulsar «Leer el iris completo».'+
+        (reason ? ' <span style="opacity:.5">['+reason+']</span>' : '')+
+      '</div>';
     announce('No se pudo completar la lectura. Vuelve a intentarlo.');
     if(isEmbed) setTimeout(postH,400);
   }
-  step(0);
+  step(0, 0);
 }
 
 function copyOut(){
