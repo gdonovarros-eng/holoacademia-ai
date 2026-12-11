@@ -606,17 +606,21 @@ function printReport(){
     '.pd-report h3{font-size:11pt} .pd-report strong{color:#5B21B6}'+
     '.pd-report ul,.pd-report ol{padding-left:1.2em} .pd-report p{margin:.5em 0}'+
     '.pd-foot{margin-top:22px;padding-top:6px;border-top:1px solid #eee;text-align:center;font-size:8pt;color:#999}';
+  // Las etiquetas estructurales se arman por partes para que NO aparezcan como
+  // texto literal en el script; si no, el proxy de Wix inyecta sus scripts antes
+  // del primer cierre de body (que estaria dentro de este JS) y rompe la pagina.
+  var T=function(t){ return '<'+t+'>'; };
   var html =
-    '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Diagnóstico del Iris</title>'+
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+
-    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">'+
-    '<style>'+css+'</style></head><body>'+
+    T('!DOCTYPE html')+T('html lang="es"')+T('head')+T('meta charset="utf-8"')+T('title')+'Diagnóstico del Iris'+T('/title')+
+    T('link rel="preconnect" href="https://fonts.gstatic.com" crossorigin')+
+    T('link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"')+
+    T('style')+css+T('/style')+T('/head')+T('body')+
     '<div class="pd-head"><img class="pd-logo-img" src="'+logoURL+'" alt="HoloHub by Holoacademia"><div class="pd-meta">'+meta+'</div></div>'+
     '<h1 class="pd-title">Diagnóstico del Iris</h1>'+
     '<div class="pd-maps">'+maps+'</div>'+
     '<div class="pd-report">'+report+'</div>'+
     '<div class="pd-foot">'+foot+'</div>'+
-    '</body></html>';
+    T('/body')+T('/html');
   var w=null; try{ w=window.open('','_blank','width=840,height=1040'); }catch(e){ w=null; }
   if(!w){
     // Popup bloqueado (iframe): aviso claro en vez de imprimir la web de alrededor.
