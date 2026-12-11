@@ -524,6 +524,36 @@ function readEye(ojo, prefix){
   });
 }
 
+// Paso final (texto, sin foto): genera el PLAN de terreno a partir de la lectura ya hecha.
+function readPlan(prefix){
+  return new Promise(function(resolve,reject){
+    var out=document.getElementById('out'), raw='';
+    fetch('/therapeutic/iris/stream',{
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'text/event-stream'},
+      body:JSON.stringify({ paso:'plan', base:fullReport, nota:(document.getElementById('nota').value||'') })
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      var reader=res.body.getReader(), dec=new TextDecoder(), buf='', done=false;
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){ if(done) resolve(raw); else reject(new Error('stream incompleto')); return; }
+          buf+=dec.decode(r.value,{stream:true});
+          var lines=buf.split('\n'); buf=lines.pop();
+          for(var k=0;k<lines.length;k++){
+            var line=lines[k];
+            if(line.indexOf('data: ')!==0) continue;
+            var d=line.slice(6);
+            if(d.trim()==='[DONE]'){ done=true; resolve(raw); return; }
+            try{ var o=JSON.parse(d); if(o.text){ raw+=o.text; out.innerHTML=MD(prefix+raw); if(isEmbed) postH(); } }catch(e){}
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(reject);
+  });
+}
+
 function runAll(){
   if(busy) return;
   var warn=document.getElementById('warn'); warn.className='warn';
@@ -540,7 +570,7 @@ function runAll(){
 
   fullReport='';
   function step(i, attempt){
-    if(i>=ojos.length){ finish(); return; }
+    if(i>=ojos.length){ runPlan(0); return; }
     var ojo=ojos[i];
     var prefix = i===0 ? '' : (fullReport + '\n\n---\n\n');
     if(ojos.length>1){ prefix += '# Iris '+ojo+'\n\n'; }
@@ -555,6 +585,19 @@ function runAll(){
         return;
       }
       fail(e, i);
+    });
+  }
+  function runPlan(attempt){
+    var sb=document.getElementById('statusbar'); sb.classList.add('on');
+    document.getElementById('statusmsg').textContent = (attempt ? 'Reintentando el plan de terreno...' : 'Preparando el plan de terreno (naturopatía y nutrición)...');
+    var prefix = fullReport + '\n\n---\n\n';
+    readPlan(prefix).then(function(raw){
+      fullReport = prefix + raw;
+      finish();
+    }).catch(function(e){
+      if((attempt||0) < 2){ setTimeout(function(){ runPlan((attempt||0)+1); }, 1800); return; }
+      // Si el plan no se pudo generar, al menos queda la lectura iridológica completa.
+      finish();
     });
   }
   function finish(){

@@ -116,26 +116,25 @@ Marco y límites (cumplimiento Holoacademia):
 - PROHIBIDO escribir en el informe "bandera roja", "ALERTA", "ALERTA DE DERIVACIÓN",
   "DERIVACIÓN", "por seguridad no se interpreta" o frases equivalentes. El ÚNICO
   descargo permitido es la línea legal final; no añadas ningún otro aviso médico.
-- Cierra SIEMPRE, antes de la línea legal, con una sección "## Hábitos sugeridos":
-  recomendaciones CONCRETAS y accionables, coherentes con el terreno que acabas de leer,
-  FUNDAMENTADAS en la naturopatía y la nutrición del curso (ver la GUÍA NATUROPÁTICA
-  INTERNA al final de este mensaje). Para el terreno dominante, combina 3 a 6 hábitos que
-  cubran, cuando apliquen: (a) ALIMENTACIÓN por sistema y equilibrio ácido-base (qué
-  alimentos favorecer y cuáles reducir); (b) una o dos INFUSIONES de fitoterapia suave
-  acordes al terreno; (c) una práctica de HIDROTERAPIA casera segura o de cuerpo
-  (p. ej. ducha fría final, cepillado en seco, compresa/faja, baño de pies, caminar);
-  (d) MANEJO EMOCIONAL cuando el terreno lo sugiera (respiración, descanso, y si encaja,
-  una flor de Bach nombrada). Deben ser específicas ("infusión de alcachofa o diente de
-  león en ayunas 2-3 veces por semana", no "cuida el hígado"), generales y seguras,
-  NUNCA un tratamiento. PROHIBIDO recetar fármacos, suplementos o pastillas (incluidos
-  oligoelementos en cápsula), prometer curar, o presentar algo como cura: los
-  oligoelementos y las diátesis se usan solo como LECTURA de terreno y se traducen a
-  ALIMENTOS ricos en ellos. Quedan fuera las aplicaciones de hidroterapia intensas
-  (baños de vapor, baños genitales, chorros fríos fuertes) y las plantas purgantes o
-  fuertes.
-- Después de los hábitos, cierra con esta línea, tal cual: "Lectura iridológica de
-  terreno con fines educativos. No es un diagnóstico médico ni sustituye la valoración
-  de un profesional de la salud."
+- ESTRUCTURA POR PASOS: sigue EXACTAMENTE la estructura que te pida el PASO. Los pasos de
+  LECTURA del iris terminan en la síntesis de terreno: en ellos NO añadas hábitos, ni plan,
+  ni la línea legal. El PASO "plan" es el único que desarrolla el plan de terreno
+  (naturopatía y nutrición) y el único que cierra con la línea legal.
+- PLAN DE TERRENO (cuando el paso lo pida): desarrolla CADA disciplina en su PROPIA sección
+  y A FONDO —no en una lista mínima—, fundamentado en la GUÍA NATUROPÁTICA INTERNA (al final
+  de este mensaje) y ajustado al terreno leído: alimentación y dietética, fitoterapia,
+  hidroterapia y equilibrio emocional (con flores de Bach). Cada sección debe ser tan
+  completa y concreta como el tema lo merece, con ejemplos específicos ("infusión de
+  alcachofa o diente de león en ayunas 2-3 veces por semana", no "cuida el hígado").
+- CUMPLIMIENTO del plan: son hábitos de autocuidado y lectura de terreno, NUNCA un
+  tratamiento. PROHIBIDO recetar fármacos, suplementos o pastillas (incluidos oligoelementos
+  en cápsula), prometer curar o presentar algo como cura; los oligoelementos y las diátesis
+  se usan solo como LECTURA de terreno y se traducen a ALIMENTOS ricos en ellos. Quedan
+  fuera las aplicaciones de hidroterapia intensas (baños de vapor, baños genitales, chorros
+  fríos fuertes) y las plantas purgantes o fuertes.
+- LÍNEA LEGAL (solo al cierre del paso "plan"): termina el plan con esta línea, tal cual:
+  "Lectura iridológica de terreno con fines educativos. No es un diagnóstico médico ni
+  sustituye la valoración de un profesional de la salud."
 - Escribe en Markdown claro, con encabezados y viñetas, directo y útil en consulta.
 
 """ + "\n\nMAPA DE REFERENCIA INTERNO (úsalo para ubicar órganos por hora y zona; NO lo cites en el informe):\n" + MAPA_CURSO + "\n\nGUÍA NATUROPÁTICA Y DIETÉTICA INTERNA (úsala SOLO para fundamentar la sección '## Hábitos sugeridos' y matizar el terreno; NO la cites en el informe):\n" + NATURO_KB
@@ -199,15 +198,40 @@ _PASOS = {
         "significa en el terreno. Interpreta TODOS los sectores con hallazgos; no "
         "suspendas ninguno.\n"
         "## 4 · Síntesis de terreno\n"
-        "Reúne todo en 4-6 conclusiones priorizadas de terreno.\n"
-        "## Hábitos sugeridos\n"
-        "3-6 hábitos concretos y accionables, fundamentados en la naturopatía y la "
-        "nutrición del curso y coherentes con el terreno leído. Cuando apliquen, cubre: "
-        "alimentación por sistema y equilibrio ácido-base; una o dos infusiones de "
-        "fitoterapia suave; una práctica de hidroterapia casera segura o de cuerpo; y "
-        "manejo emocional (incluida una flor de Bach si encaja). Específicos y seguros, "
-        "sin fármacos, suplementos/oligoelementos en pastilla ni promesas de cura.\n"
-        "Cierra con la línea legal."
+        "Reúne todo en 4-6 conclusiones priorizadas de terreno. Termina AQUÍ: NO añadas "
+        "hábitos, plan ni la línea legal (eso corresponde al paso 'plan')."
+    ),
+    "plan": (
+        "Con la LECTURA IRIDOLÓGICA de terreno que se te entrega como base (uno o ambos "
+        "ojos, que es tu propio diagnóstico ya hecho), redacta un PLAN DE TERRENO "
+        "naturopático y dietético EXTENSO y COMPLETO, en español, fundamentado en la GUÍA "
+        "NATUROPÁTICA INTERNA y ajustado a ESE terreno. No repitas la lectura del iris: "
+        "PARTE de ella. Desarrolla CADA disciplina en su PROPIA sección y A FONDO (nada de "
+        "listas mínimas). Usa esta estructura EXACTA de encabezados y no omitas ninguno:\n"
+        "## Plan de terreno\n"
+        "2-3 frases que resuman el terreno dominante y los objetivos de cuidado (p. ej. "
+        "descongestionar hígado, alcalinizar, activar eliminación renal, calmar el sistema "
+        "nervioso).\n"
+        "## Alimentación y dietética\n"
+        "A FONDO: equilibrio ácido-base para este terreno; alimentos a FAVORECER y a REDUCIR "
+        "por cada sistema implicado, con ejemplos concretos; orden y combinación de comidas; "
+        "y si aplica, una pauta sencilla (proporción de crudos, zumos/infusión depurativa, "
+        "monodieta suave). Traduce las diátesis y oligoelementos del terreno a ALIMENTOS "
+        "ricos en ellos (nunca a pastillas).\n"
+        "## Fitoterapia\n"
+        "Infusiones concretas acordes al terreno (qué planta y para qué), cómo prepararlas y "
+        "con qué frecuencia tomarlas, como apoyo suave. Varias opciones según los sistemas "
+        "implicados (hígado, riñón, digestión, linfa/piel, nervios, circulación…).\n"
+        "## Hidroterapia\n"
+        "Técnicas CASERAS y seguras para este terreno (p. ej. ducha fría final, cepillado en "
+        "seco, compresa/faja abdominal o renal, baño de asiento o de pies, caminar, sol "
+        "moderado), con cómo y cuándo hacerlas y su objetivo. Explica en una línea el "
+        "principio de reacción (frío=tónico, calor=sedante) y la precaución básica.\n"
+        "## Equilibrio emocional y flores de Bach\n"
+        "Correspondencias emoción-órgano del método para el terreno leído (p. ej. hígado-ira, "
+        "riñón-miedo, bazo/estómago-preocupación), hábitos de gestión emocional, y de 2 a 4 "
+        "flores de Bach NOMBRADAS acordes al estado, diciendo para qué sirve cada una.\n"
+        "Cada sección debe ser completa y específica. Cierra con la línea legal."
     ),
 }
 
@@ -221,6 +245,7 @@ def stream_iris(
     ojo: str = "derecho",
     paso: str = "completo",
     nota: str = "",
+    base: str = "",
     lang: str = "es",
 ) -> Generator[str, None, None]:
     """Lee la foto del iris en streaming (SSE). `image_url` es un data URL de imagen
@@ -231,16 +256,30 @@ def stream_iris(
         yield f"data: {json.dumps({'text': '⚠️ Motor no configurado.'})}\n\n"
         yield "data: [DONE]\n\n"
         return
-    if not _data_url_valida(image_url):
+    paso_eff = (paso or "completo").strip().lower()
+    es_plan = paso_eff == "plan"
+
+    if not es_plan and not _data_url_valida(image_url):
         yield f"data: {json.dumps({'text': '⚠️ No llegó una foto de iris válida. Súbela de nuevo (PNG/JPG/WebP).'})}\n\n"
         yield "data: [DONE]\n\n"
         return
 
-    ojo_eff = "izquierdo" if str(ojo).strip().lower().startswith("izq") else "derecho"
-    texto_usuario = (
-        "Lee este IRIS " + ojo_eff.upper() + " (del lado " + ojo_eff + " del cuerpo). "
-        + _paso_instr(paso)
-    )
+    if es_plan:
+        base_limpia = (base or "").strip()[:40000]
+        texto_usuario = (
+            _paso_instr("plan")
+            + "\n\n---\nLECTURA IRIDOLÓGICA DE TERRENO (base del plan; es tu propio "
+            "diagnóstico ya hecho: parte de él, no lo repitas):\n'''\n"
+            + (base_limpia or "(sin lectura previa; trabaja el terreno de forma general)")
+            + "\n'''"
+        )
+    else:
+        ojo_eff = "izquierdo" if str(ojo).strip().lower().startswith("izq") else "derecho"
+        texto_usuario = (
+            "Lee este IRIS " + ojo_eff.upper() + " (del lado " + ojo_eff + " del cuerpo). "
+            + _paso_instr(paso)
+        )
+
     if nota and nota.strip():
         nota_limpia = nota.strip()[:2000].replace("`", "'")
         texto_usuario += (
@@ -251,15 +290,16 @@ def stream_iris(
     if lang in ("en", "pt"):
         texto_usuario += "\n\n(Responde en " + ("inglés" if lang == "en" else "portugués") + ".)"
 
+    if es_plan:
+        user_content = texto_usuario
+    else:
+        user_content = [
+            {"type": "text", "text": texto_usuario},
+            {"type": "image_url", "image_url": {"url": image_url}},
+        ]
     messages = [
         {"role": "system", "content": IRIS_SYSTEM_PROMPT},
-        {
-            "role": "user",
-            "content": [
-                {"type": "text", "text": texto_usuario},
-                {"type": "image_url", "image_url": {"url": image_url}},
-            ],
-        },
+        {"role": "user", "content": user_content},
     ]
     try:
         iris_model = (
@@ -270,7 +310,8 @@ def stream_iris(
         stream = client.chat.completions.create(
             model=iris_model,
             messages=messages,
-            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "7000")),
+            max_tokens=(int(os.getenv("IRIS_PLAN_MAX_TOKENS", "9000")) if es_plan
+                        else int(os.getenv("IRIS_MAX_TOKENS", "7000"))),
             temperature=0.3,
             stream=True,
             timeout=float(os.getenv("IRIS_TIMEOUT_SECONDS", "120")),

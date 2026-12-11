@@ -356,10 +356,11 @@ def generar_cuadro_holos_stream(request: HolosRequest, http_request: Request):
 
 
 class IrisRequest(BaseModel):
-    image: str = Field(..., max_length=12_000_000)   # data URL de imagen (~12MB base64)
+    image: str = Field("", max_length=12_000_000)    # data URL de imagen (~12MB base64); vacío en el paso 'plan'
     ojo: str = Field("derecho", max_length=16)        # 'derecho' | 'izquierdo'
-    paso: str = Field("completo", max_length=16)      # calidad | constitucion | zonas | sintesis | completo
+    paso: str = Field("completo", max_length=16)      # calidad | constitucion | zonas | sintesis | completo | plan
     nota: str = Field("", max_length=2000)
+    base: str = Field("", max_length=40_000)          # lectura iridológica previa (contexto del paso 'plan')
 
 
 @router.post("/iris/stream")
@@ -388,6 +389,7 @@ def motor_iris_stream(request: IrisRequest, http_request: Request):
             ojo=request.ojo,
             paso=request.paso,
             nota=request.nota,
+            base=request.base,
             lang=lang,
         ),
         media_type="text/event-stream",
