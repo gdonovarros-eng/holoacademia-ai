@@ -59,6 +59,10 @@ Técnica Superior de Estudios Avanzados (ETSEA) que se te entrega a continuació
 el iris se lee como la esfera de un reloj (12 posiciones horarias) y en 7 zonas
 concéntricas, con la banda circular nerviosa autónoma como referencia.
 
+IDIOMA (obligatorio): escribe TODO el informe en ESPAÑOL claro, SIEMPRE, aunque la
+foto, un texto dentro de ella o el contexto del consultor estén en otro idioma. Nunca
+respondas en inglés ni mezcles idiomas.
+
 Cómo trabajas (separa SIEMPRE estas dos cosas):
 1. OBSERVACIÓN: describe solo lo que ves en la foto del iris (color, trama de
    fibras, signos: lagunas, criptas, anillos, radios, pigmentos, sombreados, banda
@@ -147,12 +151,22 @@ _PASOS = {
         "y accionables, coherentes con el terreno leído)."
     ),
     "completo": (
-        "Haz una lectura completa y guiada de este iris: 1) calidad de la foto, "
-        "2) constitución y color, 3) lectura por zonas del reloj con el órgano de "
-        "cada sector, 4) síntesis de terreno con prioridades. Usa encabezados. "
-        "Separa siempre lo que observas de lo que el método asocia, y declara la "
-        "certeza de cada signo. Termina SIEMPRE con la sección '## Hábitos sugeridos' "
-        "(2-4 hábitos concretos y accionables, coherentes con el terreno leído)."
+        "Entrega un INFORME COMPLETO del iris en una sola respuesta, en español, con "
+        "esta estructura EXACTA de encabezados y SIN omitir ninguna sección:\n"
+        "## 1 · Calidad de la foto — apta o no; qué sectores quedan no evaluables.\n"
+        "## 2 · Constitución y color — clase por densidad (de las 5 del curso), "
+        "temperamento por color y diátesis/borde; con certeza y qué asocia el método.\n"
+        "## 3 · Zonas (reloj) — céntrate en los sectores con signos CLAROS o posibles "
+        "(no listes las 12 horas una por una si no hay signo). Para cada uno: posición "
+        "y zona, signo y certeza, órgano que proyecta según ESTE iris, y la tendencia "
+        "que asocia el método.\n"
+        "## 4 · Síntesis — 3 a 5 conclusiones de terreno priorizadas; si hubo bandera "
+        "roja, va primero con recomendación de valoración médica.\n"
+        "## Hábitos sugeridos — 2 a 4 hábitos concretos y accionables, coherentes con "
+        "el terreno leído.\n"
+        "Separa siempre observación de interpretación y declara la certeza. Es "
+        "IMPRESCINDIBLE completar las 5 secciones: sé conciso en cada una para que "
+        "SIEMPRE llegues a la síntesis y a los hábitos antes de cerrar con la línea legal."
     ),
 }
 
@@ -215,7 +229,7 @@ def stream_iris(
         stream = client.chat.completions.create(
             model=iris_model,
             messages=messages,
-            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "2000")),
+            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "4000")),
             temperature=0.3,
             stream=True,
             timeout=float(os.getenv("IRIS_TIMEOUT_SECONDS", "120")),
