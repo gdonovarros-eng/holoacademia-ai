@@ -4,87 +4,146 @@
 <link rel="stylesheet" href="/therapy-static/holo_design_system.css?v=5">
 <link rel="stylesheet" href="/therapy-static/holo_module.css?v=2">
 <link rel="stylesheet" href="/therapy-static/holo_module_override.css?v=2">
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <style>
-  :root{ --iris-ink:#0E1116; }
   *{box-sizing:border-box}
   body{font-family:var(--holo-font-body);color:var(--holo-text);background:var(--holo-bg);margin:0;padding:0}
   .wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-  .head .dot{width:40px;height:40px;border-radius:50%;background:var(--holo-grad-violet);flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;color:#fff}
-  .head h1{font-size:1.4rem;margin:0;font-weight:800;letter-spacing:-.02em}
+  .head .dot{width:44px;height:44px;border-radius:50%;background:var(--holo-grad-violet);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--holo-shadow-sm)}
+  .head h1{font-size:1.55rem;margin:0;font-weight:800;letter-spacing:-.025em;color:var(--holo-text-strong)}
   .sub{color:var(--holo-text-muted);font-size:.9rem;margin:2px 0 14px}
-  .disc{background:var(--holo-bg-cream);border:1px solid var(--holo-border);border-radius:12px;
-    padding:10px 14px;font-size:.82rem;color:var(--holo-text-muted);margin-bottom:18px}
-  .card{background:var(--holo-bg-soft);border:1px solid var(--holo-border);border-radius:16px;padding:16px;margin-bottom:16px}
+  .disc{background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);border-left:3px solid var(--holo-violet);
+    border-radius:var(--holo-radius-md);padding:11px 15px;font-size:.82rem;color:var(--holo-text-muted);margin-bottom:18px;line-height:1.55}
+  .card{background:var(--holo-white);border:1px solid var(--holo-border);border-radius:var(--holo-radius-lg);
+    padding:20px;margin-bottom:18px;box-shadow:var(--holo-shadow-sm)}
   .card h2{font-size:1.02rem;margin:0 0 4px;font-weight:700}
-  .card p.hint{font-size:.82rem;color:var(--holo-text-subtle);margin:0 0 12px}
+  .card p.hint{font-size:.82rem;color:var(--holo-text-muted);margin:0 0 12px;line-height:1.5}
   .eyes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:560px){.eyes{grid-template-columns:1fr}}
-  .eye{border:1.5px dashed var(--holo-border-strong);border-radius:14px;padding:12px;text-align:center;position:relative}
-  .eye.filled{border-style:solid;border-color:var(--holo-violet)}
-  .eye label.tt{font-weight:700;font-size:.92rem;display:block;margin-bottom:8px}
-  .eye .prev{width:100%;height:150px;border-radius:10px;object-fit:cover;background:var(--holo-bg-muted);display:none;margin-bottom:8px}
-  .eye.filled .prev{display:block}
+  .eye{border:1.5px dashed var(--holo-border-strong);border-radius:var(--holo-radius-lg);padding:14px;text-align:center;position:relative;
+    background:var(--holo-bg-soft);transition:border-color var(--holo-duration-fast) var(--holo-ease),background var(--holo-duration-fast) var(--holo-ease)}
+  .eye:hover{border-color:var(--holo-violet);background:var(--holo-bg-cream)}
+  .eye.filled{border-style:solid;border-color:var(--holo-violet);background:var(--holo-white);animation:eyeFill .45s ease}
+  @keyframes eyeFill{0%{box-shadow:0 0 0 0 rgba(124,58,237,.35)}100%{box-shadow:0 0 0 7px rgba(124,58,237,0)}}
+  .eye label.tt,.eye .tt{font-weight:700;font-size:.92rem;display:block;margin-bottom:8px;color:var(--holo-text)}
+  .eye .tt span{font-weight:500;color:var(--holo-text-muted);font-size:.78rem}
+  .eye .prev{width:100%;height:160px;border-radius:var(--holo-radius-md);object-fit:cover;background:var(--holo-bg-muted);display:none;margin-bottom:10px}
+  .eye.filled .prev{display:block;animation:prevIn .35s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes prevIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
   .eye input[type=file]{display:none}
+  .eye .hintimg{font-size:.72rem;color:var(--holo-text-muted);margin-top:8px;display:block}
+  .eye.filled .hintimg{display:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:none;
-    border-radius:10px;font-weight:700;font-size:.88rem;padding:10px 16px;font-family:inherit}
-  .btn.primary{background:var(--holo-grad-violet);color:#fff}
-  .btn.ghost{background:var(--holo-white);color:var(--holo-violet-dark);border:1.5px solid var(--holo-violet-light)}
-  .btn.sm{padding:7px 12px;font-size:.8rem}
+    border-radius:var(--holo-radius-md);font-weight:700;font-size:.88rem;padding:11px 18px;font-family:inherit;
+    transition:transform var(--holo-duration-fast) var(--holo-ease),box-shadow var(--holo-duration-fast) var(--holo-ease),background var(--holo-duration-fast) var(--holo-ease),border-color var(--holo-duration-fast) var(--holo-ease)}
+  .btn.primary{background:var(--holo-grad-violet);color:#fff;box-shadow:var(--holo-shadow-sm)}
+  .btn.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,.3)}
+  .btn.primary:active:not(:disabled){transform:translateY(0);box-shadow:var(--holo-shadow-sm)}
+  .btn.ghost{background:var(--holo-white);color:var(--holo-violet-dark);border:1.5px solid var(--holo-violet)}
+  .btn.ghost:hover:not(:disabled){background:var(--holo-bg-cream);border-color:var(--holo-violet-dark)}
+  .btn.sm{padding:8px 13px;font-size:.8rem;min-height:32px}
   .btn:disabled{opacity:.45;cursor:not-allowed}
-  textarea{width:100%;border:1px solid var(--holo-border);border-radius:10px;padding:10px;font-family:inherit;font-size:.9rem;resize:vertical;min-height:62px}
+  .btn.ok{background:var(--holo-bg-cream);color:var(--holo-violet-dark);animation:okPop .3s ease}
+  @keyframes okPop{0%{transform:scale(.97)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .btn.pulse{animation:pulse 1.2s ease infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}50%{box-shadow:0 0 0 5px rgba(124,58,237,.18)}}
+  textarea{width:100%;border:1px solid var(--holo-border);border-radius:var(--holo-radius-md);padding:10px;font-family:inherit;font-size:.9rem;resize:vertical;min-height:62px}
   .tabs{display:flex;gap:8px;margin:4px 0 14px}
-  .tab{flex:1;text-align:center;padding:9px;border-radius:10px;border:1.5px solid var(--holo-border);cursor:pointer;font-weight:700;font-size:.9rem;background:#fff}
+  .tab{flex:1;text-align:center;padding:9px;border-radius:var(--holo-radius-md);border:1.5px solid var(--holo-border);cursor:pointer;font-weight:700;font-size:.9rem;background:#fff;min-height:32px;
+    transition:background var(--holo-duration-fast) var(--holo-ease),border-color var(--holo-duration-fast) var(--holo-ease),color var(--holo-duration-fast) var(--holo-ease)}
   .tab.on{border-color:var(--holo-violet);background:var(--holo-bg-cream);color:var(--holo-violet-dark)}
+  .tab:not(.on):not(:disabled):hover{border-color:var(--holo-violet-light)}
+  .tab.nofoto::after{content:' ·';color:var(--holo-coral)}
   .tab:disabled{opacity:.4;cursor:not-allowed}
-  .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-  .step{padding:8px 12px;border-radius:999px;border:1.5px solid var(--holo-border);background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--holo-text-muted)}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .step{padding:8px 12px;border-radius:999px;border:1.5px solid var(--holo-border);background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--holo-text-muted);min-height:32px;
+    transition:background var(--holo-duration-fast) var(--holo-ease),border-color var(--holo-duration-fast) var(--holo-ease),color var(--holo-duration-fast) var(--holo-ease),transform .12s ease}
   .step.on{background:var(--holo-violet);border-color:var(--holo-violet);color:#fff}
   .step.done{border-color:var(--holo-violet-light);color:var(--holo-violet-dark)}
+  .step.done::after{content:'✓';margin-left:6px;display:inline-block;color:var(--holo-violet);animation:prevIn .3s ease both}
+  .step.on.done::after{color:#fff}
+  .step:not(.on):hover{border-color:var(--holo-violet-light);color:var(--holo-text);transform:translateY(-1px)}
+  #stepDesc{font-size:.82rem;color:var(--holo-text-muted);margin:-2px 0 12px;line-height:1.5}
   .layout{display:grid;grid-template-columns:1fr 210px;gap:16px}
   @media(max-width:620px){.layout{grid-template-columns:1fr}}
-  .out{min-height:120px;border:1px solid var(--holo-border);border-radius:12px;padding:14px 16px;background:#fff;font-size:.92rem;line-height:1.55}
-  .out h1,.out h2,.out h3{font-size:1rem;margin:.6em 0 .3em}
-  .out ul{padding-left:1.1em;margin:.3em 0}
-  .statusbar{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--holo-text-subtle);margin:8px 0}
+  .out{min-height:120px;border:1px solid var(--holo-border);border-radius:var(--holo-radius-md);padding:16px 18px;background:var(--holo-white);font-size:.92rem;line-height:1.6;color:var(--holo-text)}
+  .out h1{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--holo-text-strong);margin:.2em 0 .5em}
+  .out h2{font-size:1.02rem;font-weight:700;color:var(--holo-violet-dark);margin:1em 0 .35em;padding-bottom:.25em;border-bottom:1px solid var(--holo-border)}
+  .out h3{font-size:.92rem;font-weight:700;color:var(--holo-text);margin:.8em 0 .25em}
+  .out strong{color:var(--holo-violet-dark);font-weight:700}
+  .out ul{padding-left:1.15em;margin:.4em 0}
+  .out li{margin:.2em 0}
+  .out p{margin:.4em 0}
+  .out.streaming::after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--holo-violet);border-radius:1px;animation:caret 1.05s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .fx-swap{animation:fxSwap .26s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes fxSwap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .statusbar{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--holo-text-muted);margin:8px 0}
   .spin{width:14px;height:14px;border:2px solid var(--holo-violet-light);border-top-color:var(--holo-violet);border-radius:50%;animation:sp .7s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .clock{border:1px solid var(--holo-border);border-radius:12px;padding:10px;background:var(--holo-bg-soft)}
+  .warn{color:var(--holo-coral);font-size:.82rem;margin-top:8px}
+  .bothEyes{font-size:.82rem;color:var(--holo-violet-dark);margin:8px 0}
+  .clock{border:1px solid var(--holo-border);border-radius:var(--holo-radius-md);padding:10px;background:var(--holo-bg-soft);transition:outline var(--holo-duration-fast) var(--holo-ease)}
+  .clock .ctitle{font-size:.72rem;font-weight:700;color:var(--holo-violet-dark);margin-bottom:4px}
   .clock .leg{font-size:.72rem;color:var(--holo-text-muted);margin-top:6px;line-height:1.5}
+  #clockSvg .ring{fill:var(--holo-white);stroke:var(--holo-border)}
+  #clockSvg .hub{fill:var(--holo-bg-muted);stroke:var(--holo-border-strong)}
+  #clockSvg .tick{stroke:var(--holo-border-strong);stroke-width:1}
+  #clockSvg .tickMaj{stroke:var(--holo-violet-light);stroke-width:1.5}
+  #clockSvg .num{fill:var(--holo-violet-dark);font-weight:700}
+  #clockSvg .eyeTag{fill:var(--holo-text-muted);font-weight:700;letter-spacing:.08em}
+  #clockSvg.clock-in{animation:clockIn .4s cubic-bezier(.2,.7,.3,1) both;transform-origin:50% 50%}
+  @keyframes clockIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
   .hidden{display:none}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .warn{color:var(--holo-coral);font-size:.82rem;margin-top:8px}
+  .btn:focus-visible,.tab:focus-visible,.step:focus-visible,textarea:focus-visible,.out:focus-visible,#panelLectura:focus-visible,.eye button:focus-visible{outline:3px solid var(--holo-violet-dark);outline-offset:2px}
+  @media print{
+    .disc,.card>h2,.card p.hint,.eyes,#nota,.tabs,.steps,#stepDesc,.actions,aside,.statusbar,.bothEyes{display:none!important}
+    .card{border:none;padding:0;margin:0;box-shadow:none} .wrap{max-width:none}
+    .out{border:none;padding:0}
+    body::before{content:'Diagnóstico del iris · lectura de terreno, no sustituye valoración médica';display:block;font-size:.8rem;color:#555;margin-bottom:10px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+    .spin{animation:sp .9s linear infinite!important}
+    .out.streaming::after{animation:none!important;opacity:1!important}
+  }
 </style></head>
 <body><div class="wrap">
 
   <div class="head">
     <span class="dot">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
         <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
     </span>
     <h1>Diagnóstico del Iris</h1>
   </div>
   <p class="sub">Lectura guiada ojo por ojo y zona por zona, con el método del curso de Iridología.</p>
-  <div class="disc">📸 Sube una foto nítida y de cerca de cada iris, con luz lateral. El motor lee lo que ve en la imagen. Es una <b>valoración de terreno y tendencias</b>; no sustituye valoración médica.</div>
+  <div class="disc"><span aria-hidden="true">📸</span> Sube una foto nítida y de cerca de cada iris, con luz lateral. El motor lee lo que ve en la imagen. Es una <b>lectura de terreno y tendencias</b>; no es un diagnóstico médico ni sustituye valoración profesional.</div>
 
   <!-- 1. Captura -->
   <div class="card">
     <h2>1 · Fotos del iris</h2>
-    <p class="hint">Acércate hasta que el iris ocupe casi todo el cuadro. Enfocado, sin flash de frente (mejor luz desde un lado).</p>
+    <p class="hint">Acércate hasta que el iris ocupe casi todo el cuadro. <b>✔</b> Enfocado y parejo · <b>✔</b> Luz desde un lado · <b>✖</b> Sin flash de frente (crea reflejos que tapan la trama) · <b>✖</b> Sin movimiento.</p>
+    <p class="hint" style="background:var(--holo-bg-cream);border-radius:var(--holo-radius-md);padding:8px 10px"><span aria-hidden="true">💡</span> Es el ojo del <b>consultante</b>, no el que ves enfrente. Si lo fotografías de frente, su ojo derecho aparece a <b>tu</b> izquierda (y muchas cámaras espejan). Verifica con el reloj: «DER»/«IZQ» indica de qué ojo lees.</p>
     <div class="eyes">
-      <div class="eye" id="eyeR">
-        <label class="tt">👁️ Ojo derecho</label>
+      <div class="eye" id="eyeR" role="group" aria-labelledby="lblR">
+        <span class="tt" id="lblR">👁️ Ojo derecho <span>· el del lado derecho del consultante</span></span>
         <img class="prev" id="prevR" alt="">
-        <input type="file" id="fileR" accept="image/*">
+        <input type="file" id="fileR" accept="image/*" capture="environment" aria-label="Foto del ojo derecho del consultante">
         <button class="btn ghost sm" type="button" onclick="document.getElementById('fileR').click()">Subir / tomar foto</button>
+        <span class="hintimg">JPG o PNG · iris centrado y enfocado</span>
       </div>
-      <div class="eye" id="eyeL">
-        <label class="tt">👁️ Ojo izquierdo</label>
+      <div class="eye" id="eyeL" role="group" aria-labelledby="lblL">
+        <span class="tt" id="lblL">👁️ Ojo izquierdo <span>· el del lado izquierdo del consultante</span></span>
         <img class="prev" id="prevL" alt="">
-        <input type="file" id="fileL" accept="image/*">
+        <input type="file" id="fileL" accept="image/*" capture="environment" aria-label="Foto del ojo izquierdo del consultante">
         <button class="btn ghost sm" type="button" onclick="document.getElementById('fileL').click()">Subir / tomar foto</button>
+        <span class="hintimg">JPG o PNG · iris centrado y enfocado</span>
       </div>
     </div>
   </div>
@@ -92,35 +151,40 @@
   <!-- 2. Nota -->
   <div class="card">
     <h2>2 · Contexto (opcional)</h2>
-    <p class="hint">Síntomas o foco del consultor. Ayuda a orientar la lectura, no la condiciona.</p>
-    <textarea id="nota" placeholder="Ej.: digestión lenta, dolores de cabeza, cansancio..."></textarea>
+    <label for="nota" class="sr-only">Síntomas o foco del consultor</label>
+    <p class="hint" id="ctxHint">Síntomas o foco del consultor. Ayuda a orientar la lectura, no la condiciona.</p>
+    <textarea id="nota" aria-describedby="ctxHint" placeholder="Ej.: digestión lenta, dolores de cabeza, cansancio..."></textarea>
   </div>
 
   <!-- 3. Lectura guiada -->
   <div class="card">
     <h2>3 · Lectura guiada</h2>
     <p class="hint">Elige el ojo y avanza paso por paso. Cada paso lee la foto de ese ojo.</p>
-    <div class="tabs">
-      <button class="tab on" id="tabR" onclick="setEye('derecho')">Iris derecho</button>
-      <button class="tab" id="tabL" onclick="setEye('izquierdo')">Iris izquierdo</button>
+    <div class="tabs" role="tablist" aria-label="Elegir ojo a leer">
+      <button class="tab on" id="tabR" role="tab" aria-selected="true" aria-controls="panelLectura" tabindex="0" onclick="setEye('derecho')">Iris derecho</button>
+      <button class="tab" id="tabL" role="tab" aria-selected="false" aria-controls="panelLectura" tabindex="-1" onclick="setEye('izquierdo')">Iris izquierdo</button>
     </div>
-    <div class="steps" id="steps"></div>
-    <div class="layout">
+    <div class="steps" id="steps" role="tablist" aria-label="Pasos de la lectura"></div>
+    <p id="stepDesc"></p>
+    <div class="bothEyes hidden" id="bothEyes">Para una valoración completa, repite los pasos con el otro iris antes de cerrar el informe.</div>
+    <div class="layout" id="panelLectura" role="tabpanel" tabindex="0" aria-label="Lectura del iris">
       <div>
-        <div class="statusbar hidden" id="statusbar"><span class="spin"></span><span id="statusmsg">Leyendo el iris...</span></div>
-        <div class="out" id="out"><span style="color:var(--holo-text-subtle)">Sube la foto del ojo y pulsa un paso para empezar.</span></div>
-        <div class="warn hidden" id="warn"></div>
+        <div class="statusbar hidden" id="statusbar" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span id="statusmsg">Leyendo el iris...</span></div>
+        <div class="out" id="out" role="region" aria-label="Resultado de la lectura" aria-busy="false" tabindex="-1"><span style="color:var(--holo-text-muted)">Sube la foto del ojo y pulsa un paso para empezar.</span></div>
+        <div class="warn hidden" id="warn" role="alert"></div>
+        <div id="sr-announce" class="sr-only" role="status" aria-live="polite"></div>
         <div class="actions">
           <button class="btn primary" id="btnRun" onclick="runCurrent()">Leer este paso</button>
-          <button class="btn ghost sm" id="btnNext" onclick="nextStep()">Siguiente paso →</button>
-          <button class="btn ghost sm hidden" id="btnCopy" onclick="copyOut()">Copiar informe</button>
-          <button class="btn ghost sm hidden" id="btnPrint" onclick="window.print()">Imprimir / PDF</button>
+          <button class="btn ghost sm" id="btnNext" onclick="nextStep()">Continuar con el siguiente paso →</button>
+          <button class="btn ghost sm hidden" id="btnCopy" onclick="copyOut()">Copiar informe completo</button>
+          <button class="btn ghost sm hidden" id="btnPrint" onclick="printReport()">Imprimir / PDF</button>
         </div>
       </div>
       <aside>
         <div class="clock">
-          <svg id="clockSvg" viewBox="0 0 120 120" width="100%"></svg>
-          <div class="leg" id="clockLeg"></div>
+          <div class="ctitle">Mapa del iris</div>
+          <svg id="clockSvg" viewBox="0 0 120 120" width="100%" aria-hidden="true" focusable="false"></svg>
+          <div class="leg" id="clockLeg" role="img" aria-label="Mapa de zonas del iris por hora del reloj"></div>
         </div>
       </aside>
     </div>
@@ -132,21 +196,23 @@ var isEmbed = (window.parent && window.parent !== window);
 var imgs = { derecho:null, izquierdo:null };
 var eye = 'derecho';
 var PASOS = [
-  {k:'calidad',     t:'Calidad'},
-  {k:'constitucion',t:'Constitución'},
-  {k:'zonas',       t:'Zonas (reloj)'},
-  {k:'sintesis',    t:'Síntesis'}
+  {k:'calidad',     t:'Calidad',       d:'Densidad y nitidez de la trama: qué tan reactivo o cargado está el terreno.'},
+  {k:'constitucion',t:'Constitución',  d:'Tipo de iris y predisposición de base (clase por densidad, color/diátesis).'},
+  {k:'zonas',       t:'Zonas (reloj)', d:'Recorrido por las horas del reloj y los órganos de cada sector.'},
+  {k:'sintesis',    t:'Síntesis',      d:'Lo esencial de este ojo reunido en conclusiones y tendencias.'}
 ];
 var stepIdx = 0;
-var done = {};           // "<ojo>:<paso>" -> true
-var reports = {};        // "<ojo>:<paso>" -> markdown
+var done = {};        // "<ojo>:<paso>" -> true
+var reports = {};     // "<ojo>:<paso>" -> markdown
 var _busy = false;
 
-// Posiciones clave del reloj por ojo (aviso visual, resumen del mapa del curso)
 var CLOCK = {
   derecho: [['12','Cerebro'],['1','Colon/duodeno'],['2','Bronquios'],['3','Cara'],['5','Vejiga/útero'],['6','Riñón · piernas'],['7','Ovarios/pelvis'],['8','Hígado · brazo'],['9','Tórax'],['10','Hombro · tiroides'],['11','Médula/nuca']],
-  izquierdo:[['12','Cerebro · cráneo'],['1','Médula'],['2','Pulmón · hombro'],['3','Corazón · tórax'],['4','Bazo · brazo'],['5','Ovarios/pelvis'],['6','Riñón · piernas'],['7','Útero/vejiga'],['8','Bronquios'],['9','Cara · escápula'],['10','']]
+  izquierdo:[['12','Cerebro · cráneo'],['1','Médula'],['2','Pulmón · hombro'],['3','Corazón · tórax'],['4','Bazo · brazo'],['5','Ovarios/pelvis'],['6','Riñón · piernas'],['7','Útero/vejiga'],['8','Bronquios'],['9','Cara · escápula']]
 };
+
+function MD(x){ try{ return DOMPurify.sanitize(marked.parse(x)); }catch(e){ return ''; } }
+function announce(msg){ var a=document.getElementById('sr-announce'); a.textContent=''; setTimeout(function(){ a.textContent=msg; }, 60); }
 
 function fileToEye(inp, key, prevId, cardId){
   inp.addEventListener('change', function(){
@@ -154,8 +220,13 @@ function fileToEye(inp, key, prevId, cardId){
     var r = new FileReader();
     r.onload = function(){
       imgs[key] = r.result;
-      var p = document.getElementById(prevId); p.src = r.result;
+      var p = document.getElementById(prevId); p.src = r.result; p.alt = 'Vista previa de la foto del iris '+key;
       document.getElementById(cardId).classList.add('filled');
+      var b = document.querySelector('#'+cardId+' button'); b.textContent='Cambiar foto';
+      p.style.cursor='zoom-in'; p.onclick=function(){ try{ window.open(r.result,'_blank'); }catch(e){} };
+      announce('Foto del iris '+key+' cargada.');
+      if(eye===key) syncRun();
+      markTabs();
     };
     r.readAsDataURL(f);
   });
@@ -163,56 +234,76 @@ function fileToEye(inp, key, prevId, cardId){
 fileToEye(document.getElementById('fileR'),'derecho','prevR','eyeR');
 fileToEye(document.getElementById('fileL'),'izquierdo','prevL','eyeL');
 
+function markTabs(){
+  document.getElementById('tabR').classList.toggle('nofoto', !imgs.derecho);
+  document.getElementById('tabL').classList.toggle('nofoto', !imgs.izquierdo);
+}
+function syncRun(){
+  var hasImg = !!imgs[eye];
+  var btn = document.getElementById('btnRun');
+  btn.disabled = !hasImg;
+  btn.textContent = hasImg ? 'Leer este paso' : 'Sube la foto de este ojo primero';
+}
+
 function renderSteps(){
   var el = document.getElementById('steps'); el.innerHTML='';
   PASOS.forEach(function(p,i){
     var b=document.createElement('button');
-    b.className='step'+(i===stepIdx?' on':'')+(done[eye+':'+p.k]?' done':'');
-    b.textContent=(i+1)+' '+p.t;
+    var isOn = i===stepIdx, isDone = !!done[eye+':'+p.k];
+    b.className='step'+(isOn?' on':'')+(isDone?' done':'');
+    b.setAttribute('role','tab'); b.setAttribute('aria-selected', isOn?'true':'false'); b.tabIndex = isOn?0:-1;
+    b.innerHTML=(i+1)+' '+p.t+(isDone?'<span class="sr-only"> (completado)</span>':'');
     b.onclick=function(){ stepIdx=i; renderSteps(); showStored(); };
     el.appendChild(b);
   });
+  document.getElementById('stepDesc').textContent = PASOS[stepIdx].d;
 }
 function setEye(e){
   eye=e;
-  document.getElementById('tabR').classList.toggle('on',e==='derecho');
-  document.getElementById('tabL').classList.toggle('on',e==='izquierdo');
-  renderSteps(); drawClock(); showStored();
+  var r=e==='derecho';
+  document.getElementById('tabR').classList.toggle('on',r); document.getElementById('tabR').setAttribute('aria-selected',r?'true':'false'); document.getElementById('tabR').tabIndex=r?0:-1;
+  document.getElementById('tabL').classList.toggle('on',!r); document.getElementById('tabL').setAttribute('aria-selected',!r?'true':'false'); document.getElementById('tabL').tabIndex=!r?0:-1;
+  renderSteps(); drawClock(); showStored(); syncRun();
 }
 function showStored(){
   var key=eye+':'+PASOS[stepIdx].k;
   var out=document.getElementById('out');
-  if(reports[key]){ out.innerHTML=marked.parse(reports[key]); toggleExtra(true); }
-  else { out.innerHTML='<span style="color:var(--holo-text-subtle)">Pulsa «Leer este paso» para la lectura de '+PASOS[stepIdx].t.toLowerCase()+' del iris '+eye+'.</span>'; toggleExtra(false); }
+  if(reports[key]){ out.innerHTML=MD(reports[key]); toggleExtra(true); }
+  else { out.innerHTML='<span style="color:var(--holo-text-muted)">Pulsa «Leer este paso» para la lectura de '+PASOS[stepIdx].t.toLowerCase()+' del iris '+eye+'.</span>'; toggleExtra(false); }
+  document.querySelector('.clock').style.outline = (PASOS[stepIdx].k==='zonas') ? '2px solid var(--holo-violet-light)' : 'none';
+  fxSwap(out);
 }
+function fxSwap(el){ if(!el) return; el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap'); }
 function toggleExtra(show){
   document.getElementById('btnCopy').classList.toggle('hidden',!show);
   document.getElementById('btnPrint').classList.toggle('hidden',!show);
 }
-function nextStep(){ if(stepIdx<PASOS.length-1){stepIdx++;renderSteps();showStored();} }
+function nextStep(){ if(stepIdx<PASOS.length-1){stepIdx++;renderSteps();showStored();document.getElementById('btnNext').classList.remove('pulse');} }
 
 function drawClock(){
   var svg=document.getElementById('clockSvg'); var cx=60,cy=60,R=48;
-  var s='<circle cx="60" cy="60" r="49" fill="#fff" stroke="#EAEAEA"/><circle cx="60" cy="60" r="16" fill="#F4F4F5" stroke="#D4D4D4"/>';
+  var s='<circle class="ring" cx="60" cy="60" r="49"/><circle class="hub" cx="60" cy="60" r="15"/>';
   for(var h=1;h<=12;h++){
-    var a=(h/12)*2*Math.PI - Math.PI/2;
-    var x=cx+Math.cos(a)*(R-4), y=cy+Math.sin(a)*(R-4)+3;
-    s+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="7" text-anchor="middle" fill="#5b21b6" font-weight="700">'+h+'</text>';
+    var a=(h/12)*2*Math.PI - Math.PI/2; var maj=(h%3===0);
+    var r1=maj?R-9:R-6, r2=R-2;
+    s+='<line class="tick'+(maj?' tickMaj':'')+'" x1="'+(cx+Math.cos(a)*r1).toFixed(1)+'" y1="'+(cy+Math.sin(a)*r1).toFixed(1)+'" x2="'+(cx+Math.cos(a)*r2).toFixed(1)+'" y2="'+(cy+Math.sin(a)*r2).toFixed(1)+'"/>';
+    var x=cx+Math.cos(a)*(R-16), y=cy+Math.sin(a)*(R-16)+3.3;
+    s+='<text class="num" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="9" text-anchor="middle">'+h+'</text>';
   }
-  s+='<text x="60" y="63" font-size="6.5" text-anchor="middle" fill="#8B8F9A">'+(eye==='derecho'?'DER':'IZQ')+'</text>';
+  s+='<text class="eyeTag" x="60" y="63.5" font-size="6.5" text-anchor="middle">'+(eye==='derecho'?'DER':'IZQ')+'</text>';
   svg.innerHTML=s;
-  var leg=CLOCK[eye].map(function(p){ return '<b>'+p[0]+'h</b> '+p[1]; }).filter(function(x){return x.indexOf('</b> ')<x.length-5;}).join(' · ');
+  svg.classList.remove('clock-in'); void svg.offsetWidth; svg.classList.add('clock-in');
+  var leg=CLOCK[eye].map(function(p){ return p[1] ? '<b>'+p[0]+'h</b> '+p[1] : ''; }).filter(Boolean).join(' · ');
   document.getElementById('clockLeg').innerHTML=leg;
 }
 
 function runCurrent(){
   if(_busy) return;
   var paso=PASOS[stepIdx].k;
-  var warn=document.getElementById('warn');
-  warn.classList.add('hidden');
-  if(!imgs[eye]){ warn.textContent='Sube primero la foto del iris '+eye+'.'; warn.classList.remove('hidden'); return; }
+  var warn=document.getElementById('warn'); warn.classList.add('hidden');
+  if(!imgs[eye]){ warn.textContent='Sube primero la foto del iris '+eye+'.'; warn.classList.remove('hidden'); announce(warn.textContent); return; }
   _busy=true;
-  var out=document.getElementById('out'); out.innerHTML='';
+  var out=document.getElementById('out'); out.innerHTML=''; out.classList.add('streaming'); out.setAttribute('aria-busy','true');
   var sb=document.getElementById('statusbar'); sb.classList.remove('hidden');
   document.getElementById('statusmsg').textContent='Leyendo '+PASOS[stepIdx].t.toLowerCase()+' del iris '+eye+'...';
   document.getElementById('btnRun').disabled=true;
@@ -233,33 +324,74 @@ function runCurrent(){
           if(line.indexOf('data: ')!==0) return;
           var d=line.slice(6);
           if(d.trim()==='[DONE]'){ finish(); return; }
-          try{ var o=JSON.parse(d); if(o.text){ raw+=o.text; out.innerHTML=marked.parse(raw); if(isEmbed) postH(); } }catch(e){}
+          try{ var o=JSON.parse(d); if(o.text){ raw+=o.text; out.innerHTML=MD(raw); if(isEmbed) postH(); } }catch(e){}
         });
         return pump();
       });
     }
     function finish(){
-      sb.classList.add('hidden'); document.getElementById('btnRun').disabled=false; _busy=false;
-      if(raw){ reports[eye+':'+paso]=raw; done[eye+':'+paso]=true; toggleExtra(true); renderSteps(); }
+      sb.classList.add('hidden'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
+      document.getElementById('btnRun').disabled=false; _busy=false;
+      if(raw){
+        reports[eye+':'+paso]=raw; done[eye+':'+paso]=true; toggleExtra(true); renderSteps();
+        announce('Lectura de '+PASOS[stepIdx].t+' lista.');
+        try{ out.focus({preventScroll:true}); }catch(e){ out.focus(); }
+        if(stepIdx < PASOS.length-1){ document.getElementById('btnNext').classList.add('pulse'); }
+        var otro = eye==='derecho'?'izquierdo':'derecho';
+        var leidoOtro = Object.keys(reports).some(function(k){return k.indexOf(otro+':')===0;});
+        document.getElementById('bothEyes').classList.toggle('hidden', leidoOtro);
+      }
       if(isEmbed) setTimeout(postH,400);
     }
     return pump();
   }).catch(function(e){
-    sb.classList.add('hidden'); document.getElementById('btnRun').disabled=false; _busy=false;
-    out.innerHTML='<span style="color:var(--holo-coral)">No se pudo leer el iris: '+(e.message||e)+'. Intenta de nuevo.</span>';
+    sb.classList.add('hidden'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
+    document.getElementById('btnRun').disabled=false; _busy=false;
+    var prev = reports[eye+':'+paso];
+    out.innerHTML =
+      '<div style="color:var(--holo-coral);font-weight:600;margin-bottom:6px">No se pudo completar la lectura.</div>'+
+      '<div style="color:var(--holo-text-muted);font-size:.85rem">Suele ser una conexión interrumpida o una foto demasiado pesada. Revisa que la imagen se vea nítida y vuelve a pulsar «Leer este paso».</div>'+
+      (prev ? '<hr style="border:none;border-top:1px solid var(--holo-border);margin:12px 0"><div style="font-size:.8rem;color:var(--holo-text-muted);margin-bottom:6px">Lectura anterior de este paso:</div>'+MD(prev) : '');
+    announce('No se pudo completar la lectura. Vuelve a intentarlo.');
   });
 }
 
+function informeTexto(){
+  var parts=[]; ['derecho','izquierdo'].forEach(function(e){ PASOS.forEach(function(p){ var k=e+':'+p.k; if(reports[k]) parts.push('## Iris '+e+' — '+p.t+'\n\n'+reports[k]); }); });
+  return '# Diagnóstico del iris\n\n'+parts.join('\n\n---\n\n')+'\n\n_Lectura iridológica de terreno con fines educativos. No es un diagnóstico médico ni sustituye la valoración de un profesional de la salud._';
+}
 function copyOut(){
-  var parts=[]; var order=['derecho','izquierdo'];
-  order.forEach(function(e){ PASOS.forEach(function(p){ var k=e+':'+p.k; if(reports[k]) parts.push('## Iris '+e+' — '+p.t+'\n\n'+reports[k]); }); });
-  var txt='# Diagnóstico del iris\n\n'+parts.join('\n\n---\n\n')+'\n\n_Es una valoración de terreno; no sustituye valoración médica._';
-  navigator.clipboard.writeText(txt).then(function(){
-    var b=document.getElementById('btnCopy'); var t=b.textContent; b.textContent='✓ Copiado'; setTimeout(function(){b.textContent=t;},1500);
+  navigator.clipboard.writeText(informeTexto()).then(function(){
+    var b=document.getElementById('btnCopy'); var t=b.textContent; b.classList.add('ok'); b.textContent='✓ Copiado';
+    announce('Informe copiado al portapapeles.');
+    setTimeout(function(){b.textContent=t;b.classList.remove('ok');},1500);
+  }).catch(function(){
+    var b=document.getElementById('btnCopy'); var t=b.textContent; b.textContent='⚠ No se pudo copiar';
+    setTimeout(function(){b.textContent=t;},2000);
   });
+}
+function printReport(){
+  var out=document.getElementById('out'); var keep=out.innerHTML;
+  out.innerHTML=MD(informeTexto().replace(/^# .*\n\n/,''));
+  window.print();
+  setTimeout(function(){ out.innerHTML=keep; }, 300);
 }
 function postH(){ try{ window.parent.postMessage({type:'iframeHeight',height:document.body.scrollHeight},'*'); }catch(e){} }
 
-setEye('derecho');
+// Navegación por flechas en tabs y pasos
+function arrowNav(container, selector, onPick){
+  container.addEventListener('keydown', function(ev){
+    if(ev.key!=='ArrowRight' && ev.key!=='ArrowLeft') return;
+    var btns=[].slice.call(container.querySelectorAll(selector)).filter(function(b){return !b.disabled;});
+    var cur=btns.indexOf(document.activeElement); if(cur<0) return;
+    ev.preventDefault();
+    var nx=ev.key==='ArrowRight'? (cur+1)%btns.length : (cur-1+btns.length)%btns.length;
+    btns[nx].focus(); onPick(btns[nx]);
+  });
+}
+arrowNav(document.querySelector('.tabs'),'.tab',function(b){ b.click(); });
+arrowNav(document.getElementById('steps'),'.step',function(b){ b.click(); });
+
+markTabs(); setEye('derecho');
 </script>
 </body></html>

@@ -371,6 +371,12 @@ async def motor_guard(request: Request, call_next):
     if (_EMBED_SECRET and request.method == "POST" and path.startswith("/therapeutic/")
             and _get_session_user(request) is None):
         return JSONResponse({"ok": False, "error": "no_autorizado"}, status_code=401)
+    # Rechazo temprano por tamaño en la subida de foto del iris (evita OOM del worker).
+    if request.method == "POST" and path == "/therapeutic/iris/stream":
+        _max = int(os.getenv("IRIS_MAX_BYTES", str(14 * 1024 * 1024)))
+        _cl = request.headers.get("content-length", "")
+        if _cl.isdigit() and int(_cl) > _max:
+            return JSONResponse({"ok": False, "error": "imagen_demasiado_grande"}, status_code=413)
     return await call_next(request)
 
 

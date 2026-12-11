@@ -163,4 +163,18 @@ tendencia constructiva o destructiva de las crisis, y esperanza de vida.
   médica. (Marco de cumplimiento Holoacademia.)
 """
 
-__all__ = ["MAPA_CURSO"]
+BANDERAS_ROJAS = """\
+## Banderas rojas — derivar SIEMPRE a valoración médica (no interpretar)
+Si la nota del consultor o lo que observas sugieren cualquiera de estos, antepón de
+forma destacada la recomendación de acudir a valoración médica y NO hagas lectura
+interpretativa del signo asociado:
+- Dolor agudo, intenso o súbito.
+- Síntomas neurológicos (pérdida de fuerza, habla o visión; convulsiones; confusión).
+- Embarazo o lactancia.
+- Bebés y niños.
+- Sangrados, pérdida de peso inexplicada, fiebre persistente.
+- Cualquier condición crónica ya diagnosticada que esté empeorando.
+Estos casos no son terreno iridológico: son motivo de consulta médica.
+"""
+
+__all__ = ["MAPA_CURSO", "BANDERAS_ROJAS"]

@@ -4,7 +4,7 @@ import logging
 import time
 
 from fastapi import APIRouter, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.schemas.therapeutic import TherapeuticRequest, TherapeuticResponse
 from api.services.therapeutic_service import run_therapeutic_analysis
@@ -356,10 +356,10 @@ def generar_cuadro_holos_stream(request: HolosRequest, http_request: Request):
 
 
 class IrisRequest(BaseModel):
-    image: str                  # data URL: data:image/...;base64,....
-    ojo: str = "derecho"        # 'derecho' | 'izquierdo'
-    paso: str = "completo"      # calidad | constitucion | zonas | sintesis | completo
-    nota: str = ""
+    image: str = Field(..., max_length=12_000_000)   # data URL de imagen (~12MB base64)
+    ojo: str = Field("derecho", max_length=16)        # 'derecho' | 'izquierdo'
+    paso: str = Field("completo", max_length=16)      # calidad | constitucion | zonas | sintesis | completo
+    nota: str = Field("", max_length=2000)
 
 
 @router.post("/iris/stream")
@@ -368,8 +368,18 @@ def motor_iris_stream(request: IrisRequest, http_request: Request):
     ojo y el paso del flujo guiado; devuelve la lectura token por token, anclada en
     el método del curso ETSEA. Misma zona protegida que los demás motores."""
     _apply_lang(http_request)
-    from api.iris_service import stream_iris
-    from fastapi.responses import StreamingResponse
+    from api.iris_service import stream_iris, iris_rate_ok
+    from fastapi.responses import StreamingResponse, JSONResponse
+
+    # Rate limit por usuario (corta el abuso del modelo de visión, que es caro).
+    try:
+        from api.main import _get_session_user
+        sess = _get_session_user(http_request)
+        uid = sess[0] if sess else "anon"
+    except Exception:
+        uid = "anon"
+    if not iris_rate_ok(uid):
+        return JSONResponse({"ok": False, "error": "demasiadas_peticiones"}, status_code=429)
 
     lang = http_request.query_params.get("lang") or http_request.cookies.get("holo_lang") or "es"
     return StreamingResponse(
@@ -381,7 +391,11 @@ def motor_iris_stream(request: IrisRequest, http_request: Request):
             lang=lang,
         ),
         media_type="text/event-stream",
-        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "X-Content-Type-Options": "nosniff",
+        },
     )
 
 
