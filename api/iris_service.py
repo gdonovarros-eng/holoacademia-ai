@@ -207,7 +207,11 @@ def stream_iris(
         },
     ]
     try:
-        iris_model = os.getenv("IRIS_MODEL", "").strip() or "google/gemini-3.5-flash"
+        iris_model = (
+            os.getenv("IRIS_MODEL", "").strip()
+            or os.getenv("HOLOS_MODEL", "").strip()   # reutiliza el modelo que ya funciona en los demás motores
+            or "google/gemini-3.5-flash"
+        )
         stream = client.chat.completions.create(
             model=iris_model,
             messages=messages,

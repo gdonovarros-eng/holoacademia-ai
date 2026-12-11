@@ -212,6 +212,23 @@ var CLOCK = {
 };
 
 function MD(x){ try{ return DOMPurify.sanitize(marked.parse(x)); }catch(e){ return ''; } }
+
+// Reduce la foto antes de enviarla: una foto de teléfono de varios MB -> pocos cientos de KB.
+// Conserva el detalle del iris (lado largo 1600px) y evita timeouts por payload gigante.
+function downscale(dataUrl, cb){
+  try{
+    var img = new Image();
+    img.onload = function(){
+      var max = 1600, w = img.width, h = img.height;
+      if (Math.max(w, h) > max){ var s = max / Math.max(w, h); w = Math.round(w*s); h = Math.round(h*s); }
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      try { cb(c.toDataURL('image/jpeg', 0.85)); } catch(e){ cb(dataUrl); }
+    };
+    img.onerror = function(){ cb(dataUrl); };
+    img.src = dataUrl;
+  } catch(e){ cb(dataUrl); }
+}
 function announce(msg){ var a=document.getElementById('sr-announce'); a.textContent=''; setTimeout(function(){ a.textContent=msg; }, 60); }
 
 function fileToEye(inp, key, prevId, cardId){
