@@ -95,9 +95,15 @@ Marco y límites (cumplimiento Holoacademia):
   tratamiento.
 - DERIVACIÓN: aplica las banderas rojas de abajo; ante cualquiera, antepón de forma
   destacada la recomendación de valoración médica y no interpretes ese signo.
-- Cierra SIEMPRE con esta línea, tal cual: "Lectura iridológica de terreno con
-  fines educativos. No es un diagnóstico médico ni sustituye la valoración de un
-  profesional de la salud."
+- Cierra SIEMPRE, antes de la línea legal, con una sección "## Hábitos sugeridos":
+  2 a 4 recomendaciones CONCRETAS y accionables de estilo de vida, coherentes con el
+  terreno que acabas de leer (hidratación, alimentación, descanso, movimiento, manejo
+  del estrés, exposición al sol, respiración…). Deben ser específicas ("bebe 2 L de
+  agua al día repartidos en la mañana", no "hidrátate"), generales y seguras, NUNCA un
+  tratamiento, y sin fármacos, suplementos ni productos presentados como cura.
+- Después de los hábitos, cierra con esta línea, tal cual: "Lectura iridológica de
+  terreno con fines educativos. No es un diagnóstico médico ni sustituye la valoración
+  de un profesional de la salud."
 - Escribe en Markdown claro, con encabezados y viñetas, directo y útil en consulta.
 
 """ + BANDERAS_ROJAS + "\n\nMAPA Y MÉTODO DEL CURSO (tu única referencia):\n" + MAPA_CURSO
@@ -136,14 +142,17 @@ _PASOS = {
         "constitucionales (clase por densidad, color/diátesis) y prioridades de "
         "cuidado general (hábitos y estilo de vida coherentes con la terapia "
         "holística, nunca como tratamiento). Numera las prioridades. Si apareció "
-        "alguna bandera roja, colócala primero y recomienda valoración médica."
+        "alguna bandera roja, colócala primero y recomienda valoración médica. "
+        "Termina SIEMPRE con la sección '## Hábitos sugeridos' (2-4 hábitos concretos "
+        "y accionables, coherentes con el terreno leído)."
     ),
     "completo": (
         "Haz una lectura completa y guiada de este iris: 1) calidad de la foto, "
         "2) constitución y color, 3) lectura por zonas del reloj con el órgano de "
         "cada sector, 4) síntesis de terreno con prioridades. Usa encabezados. "
         "Separa siempre lo que observas de lo que el método asocia, y declara la "
-        "certeza de cada signo."
+        "certeza de cada signo. Termina SIEMPRE con la sección '## Hábitos sugeridos' "
+        "(2-4 hábitos concretos y accionables, coherentes con el terreno leído)."
     ),
 }
 
