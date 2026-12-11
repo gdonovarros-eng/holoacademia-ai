@@ -299,6 +299,7 @@
         <div class="actions">
           <button class="btn ghost sm" id="btnCopy" style="display:none" onclick="copyOut()">Copiar informe</button>
           <button class="btn ghost sm" id="btnPrint" style="display:none" onclick="printReport()">Imprimir / PDF</button>
+          <button class="btn ghost sm" id="btnReset" style="display:none" onclick="resetAll()">↺ Nuevo diagnóstico</button>
         </div>
       </div>
       <aside>
@@ -383,6 +384,31 @@ function updateState(){
   else { cap.textContent='Sube al menos una foto para empezar.'; }
   document.getElementById('rn1').className = 'node ' + (any?'done':'on');
   document.getElementById('rn2').className = 'node ' + (any?'on':'');
+  var rst=document.getElementById('btnReset');
+  if(rst) rst.style.display = ((any || fullReport) && !busy) ? '' : 'none';
+}
+
+function resetAll(){
+  if(busy) return;
+  imgs.derecho=null; imgs.izquierdo=null; fullReport='';
+  var nota=document.getElementById('nota'); if(nota) nota.value='';
+  ['R','L'].forEach(function(k){
+    var card=document.getElementById('eye'+k); if(card) card.classList.remove('filled');
+    var inp=document.getElementById('file'+k); if(inp) inp.value='';
+    var prev=document.getElementById('prev'+k); if(prev){ prev.removeAttribute('src'); }
+  });
+  document.getElementById('mapHolder').innerHTML='';
+  var out=document.getElementById('out'); out.classList.remove('streaming','fade'); out.setAttribute('aria-busy','false');
+  out.innerHTML='<div class="placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Aquí aparecerá el informe completo del iris.</span></div>';
+  document.getElementById('statusbar').classList.remove('on');
+  document.getElementById('warn').className='warn';
+  document.getElementById('btnCopy').style.display='none';
+  document.getElementById('btnPrint').style.display='none';
+  document.getElementById('rn3').className='node';
+  updateState();
+  announce('Datos borrados. Listo para un nuevo diagnóstico.');
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ try{window.scrollTo(0,0);}catch(_){ } }
+  if(isEmbed) setTimeout(postH,300);
 }
 
 function setClock(e){
