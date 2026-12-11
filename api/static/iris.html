@@ -37,6 +37,8 @@
     radial-gradient(340px 200px at 6% 120%,rgba(245,158,11,.22),transparent 60%);pointer-events:none}
   .hero .glow{position:absolute;width:260px;height:260px;right:-60px;top:-90px;border-radius:50%;
     background:radial-gradient(circle,rgba(196,181,253,.35),transparent 65%);filter:blur(6px);pointer-events:none}
+  .hero-logo{position:absolute;top:22px;right:24px;height:24px;width:auto;opacity:.95;z-index:1}
+  @media(max-width:560px){.hero-logo{position:static;display:block;height:22px;margin-bottom:12px}}
   .hero-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
   .badge-eye{width:56px;height:56px;border-radius:18px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
     background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
@@ -172,7 +174,7 @@
     .pd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #5B21B6;padding-bottom:8px;margin-bottom:14px}
     .pd-brand{display:flex;align-items:center;gap:7px;font-size:12pt;color:#2E1065}
     .pd-brand b{font-weight:800}
-    .pd-logo{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#5B21B6}
+    .pd-logo-img{height:36px;width:auto;display:block}
     .pd-meta{font-size:9.5pt;color:#555;text-align:right}
     .pd-title{font-size:18pt;color:#2E1065;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
     .pd-maps{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px}
@@ -201,6 +203,8 @@
   <!-- HERO -->
   <header class="hero">
     <span class="glow"></span>
+    <img class="hero-logo" src="/therapy-static/logo-holohub.png" alt="HoloHub by Holoacademia">
+
     <div class="hero-top">
       <span class="badge-eye" id="dot">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true" focusable="false">
@@ -501,7 +505,7 @@ function printReport(){
            '<figcaption><b>Iris '+e+'</b> ('+(e==='derecho'?'DER':'IZQ')+')<br><span>'+legFor(e)+'</span></figcaption></figure>';
   }).join('');
   var meta=(therapist? 'Terapeuta: '+therapist+'<br>' : '') + fecha;
-  var brand='<span class="pd-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></span><span><b>HoloHub</b> · Holoacademia</span>';
+  var brand='<img class="pd-logo-img" src="/therapy-static/logo-holohub-dark.png" alt="HoloHub by Holoacademia">';
   document.getElementById('printDoc').innerHTML =
     '<div class="pd-head"><div class="pd-brand">'+brand+'</div><div class="pd-meta">'+meta+'</div></div>'+
     '<h1 class="pd-title">Diagnóstico del Iris</h1>'+
