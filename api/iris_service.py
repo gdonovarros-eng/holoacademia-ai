@@ -253,7 +253,7 @@ def stream_iris(
         stream = client.chat.completions.create(
             model=iris_model,
             messages=messages,
-            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "4500")),
+            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "7000")),
             temperature=0.3,
             stream=True,
             timeout=float(os.getenv("IRIS_TIMEOUT_SECONDS", "120")),

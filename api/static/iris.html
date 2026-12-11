@@ -161,6 +161,16 @@
   @keyframes clockin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
   .leg{font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.6}
   .leg b{color:var(--v700)}
+  #clockSvg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+  /* Mapa(s) dentro del informe */
+  .rpt-maps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:0 0 18px;padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md)}
+  .rpt-map{margin:0;text-align:center;width:168px}
+  .rpt-clock{width:150px;height:150px;display:block;margin:0 auto}
+  .rpt-map figcaption{font-size:.72rem;color:var(--muted);margin-top:6px;line-height:1.5}
+  .rpt-map figcaption b{color:var(--v700);text-transform:capitalize}
+  .rpt-clock .ring{fill:#fff;stroke:var(--line2)} .rpt-clock .hub{fill:var(--v050);stroke:var(--v300)}
+  .rpt-clock .tick{stroke:var(--line2);stroke-width:1} .rpt-clock .tickMaj{stroke:var(--v300);stroke-width:1.6}
+  .rpt-clock .num{fill:var(--v700);font-weight:800} .rpt-clock .eyeTag{fill:var(--faint);font-weight:800;letter-spacing:.1em}
 
   .btn:focus-visible,textarea:focus-visible,.eye button:focus-visible,.eyeswitch button:focus-visible,.out:focus-visible,.chg:focus-visible{outline:3px solid var(--v600);outline-offset:2px}
 
@@ -401,6 +411,13 @@ function buildClockInner(eye){
 function legFor(eye){
   return CLOCK[eye].map(function(p){return p[1]?'<b>'+p[0]+'h</b> '+p[1]:'';}).filter(Boolean).join(' · ');
 }
+function mapsHTML(){
+  var eyes=[]; if(imgs.derecho) eyes.push('derecho'); if(imgs.izquierdo) eyes.push('izquierdo'); if(!eyes.length) eyes=[clockEye];
+  return '<div class="rpt-maps">'+eyes.map(function(e){
+    return '<figure class="rpt-map"><svg viewBox="0 0 120 120" class="rpt-clock" xmlns="http://www.w3.org/2000/svg">'+buildClockInner(e)+'</svg>'+
+      '<figcaption><b>Iris '+e+'</b><br><span>'+legFor(e)+'</span></figcaption></figure>';
+  }).join('')+'</div>';
+}
 function drawClock(){
   var svg=document.getElementById('clockSvg');
   svg.innerHTML=buildClockInner(clockEye); svg.classList.remove('in'); void svg.offsetWidth; svg.classList.add('in');
@@ -418,18 +435,19 @@ function readEye(ojo, prefix){
       body:JSON.stringify({ image:imgs[ojo], ojo:ojo, paso:'completo', nota:(document.getElementById('nota').value||'') })
     }).then(function(res){
       if(!res.ok) throw new Error('HTTP '+res.status);
-      var reader=res.body.getReader(), dec=new TextDecoder(), buf='';
+      var reader=res.body.getReader(), dec=new TextDecoder(), buf='', done=false;
       function pump(){
         return reader.read().then(function(r){
-          if(r.done){ resolve(raw); return; }
+          if(r.done){ if(done) resolve(raw); else reject(new Error('stream incompleto')); return; }
           buf+=dec.decode(r.value,{stream:true});
           var lines=buf.split('\n'); buf=lines.pop();
-          lines.forEach(function(line){
-            if(line.indexOf('data: ')!==0) return;
+          for(var k=0;k<lines.length;k++){
+            var line=lines[k];
+            if(line.indexOf('data: ')!==0) continue;
             var d=line.slice(6);
-            if(d.trim()==='[DONE]'){ resolve(raw); return; }
+            if(d.trim()==='[DONE]'){ done=true; resolve(raw); return; }
             try{ var o=JSON.parse(d); if(o.text){ raw+=o.text; out.innerHTML=MD(prefix+raw); if(isEmbed) postH(); } }catch(e){}
-          });
+          }
           return pump();
         });
       }
@@ -475,7 +493,7 @@ function runAll(){
     sb.classList.remove('on'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
     busy=false; updateState();
     if(fullReport){
-      out.innerHTML=MD(fullReport); out.classList.add('fade');
+      out.innerHTML=mapsHTML()+MD(fullReport); out.classList.add('fade');
       document.getElementById('btnCopy').style.display=''; document.getElementById('btnPrint').style.display='';
       announce('Informe completo listo.');
       try{ out.focus({preventScroll:true}); }catch(e){ try{out.focus();}catch(_){} }
