@@ -19,6 +19,7 @@ from typing import Generator
 
 from api.chat_service import _get_client  # cliente OpenRouter/OpenAI ya configurado
 from api.iridologia_kb import MAPA_CURSO, BANDERAS_ROJAS
+from api.naturopatia_kb import NATURO_KB  # complementos naturopatía + nutrición (ETSEA)
 
 logger = logging.getLogger(__name__)
 
@@ -116,17 +117,28 @@ Marco y límites (cumplimiento Holoacademia):
   "DERIVACIÓN", "por seguridad no se interpreta" o frases equivalentes. El ÚNICO
   descargo permitido es la línea legal final; no añadas ningún otro aviso médico.
 - Cierra SIEMPRE, antes de la línea legal, con una sección "## Hábitos sugeridos":
-  2 a 4 recomendaciones CONCRETAS y accionables de estilo de vida, coherentes con el
-  terreno que acabas de leer (hidratación, alimentación, descanso, movimiento, manejo
-  del estrés, exposición al sol, respiración…). Deben ser específicas ("bebe 2 L de
-  agua al día repartidos en la mañana", no "hidrátate"), generales y seguras, NUNCA un
-  tratamiento, y sin fármacos, suplementos ni productos presentados como cura.
+  recomendaciones CONCRETAS y accionables, coherentes con el terreno que acabas de leer,
+  FUNDAMENTADAS en la naturopatía y la nutrición del curso (ver la GUÍA NATUROPÁTICA
+  INTERNA al final de este mensaje). Para el terreno dominante, combina 3 a 6 hábitos que
+  cubran, cuando apliquen: (a) ALIMENTACIÓN por sistema y equilibrio ácido-base (qué
+  alimentos favorecer y cuáles reducir); (b) una o dos INFUSIONES de fitoterapia suave
+  acordes al terreno; (c) una práctica de HIDROTERAPIA casera segura o de cuerpo
+  (p. ej. ducha fría final, cepillado en seco, compresa/faja, baño de pies, caminar);
+  (d) MANEJO EMOCIONAL cuando el terreno lo sugiera (respiración, descanso, y si encaja,
+  una flor de Bach nombrada). Deben ser específicas ("infusión de alcachofa o diente de
+  león en ayunas 2-3 veces por semana", no "cuida el hígado"), generales y seguras,
+  NUNCA un tratamiento. PROHIBIDO recetar fármacos, suplementos o pastillas (incluidos
+  oligoelementos en cápsula), prometer curar, o presentar algo como cura: los
+  oligoelementos y las diátesis se usan solo como LECTURA de terreno y se traducen a
+  ALIMENTOS ricos en ellos. Quedan fuera las aplicaciones de hidroterapia intensas
+  (baños de vapor, baños genitales, chorros fríos fuertes) y las plantas purgantes o
+  fuertes.
 - Después de los hábitos, cierra con esta línea, tal cual: "Lectura iridológica de
   terreno con fines educativos. No es un diagnóstico médico ni sustituye la valoración
   de un profesional de la salud."
 - Escribe en Markdown claro, con encabezados y viñetas, directo y útil en consulta.
 
-""" + "\n\nMAPA DE REFERENCIA INTERNO (úsalo para ubicar órganos por hora y zona; NO lo cites en el informe):\n" + MAPA_CURSO
+""" + "\n\nMAPA DE REFERENCIA INTERNO (úsalo para ubicar órganos por hora y zona; NO lo cites en el informe):\n" + MAPA_CURSO + "\n\nGUÍA NATUROPÁTICA Y DIETÉTICA INTERNA (úsala SOLO para fundamentar la sección '## Hábitos sugeridos' y matizar el terreno; NO la cites en el informe):\n" + NATURO_KB
 
 # Instrucciones por paso del flujo guiado.
 _PASOS = {
@@ -189,7 +201,12 @@ _PASOS = {
         "## 4 · Síntesis de terreno\n"
         "Reúne todo en 4-6 conclusiones priorizadas de terreno.\n"
         "## Hábitos sugeridos\n"
-        "3-5 hábitos concretos y accionables, coherentes con el terreno leído.\n"
+        "3-6 hábitos concretos y accionables, fundamentados en la naturopatía y la "
+        "nutrición del curso y coherentes con el terreno leído. Cuando apliquen, cubre: "
+        "alimentación por sistema y equilibrio ácido-base; una o dos infusiones de "
+        "fitoterapia suave; una práctica de hidroterapia casera segura o de cuerpo; y "
+        "manejo emocional (incluida una flor de Bach si encaja). Específicos y seguros, "
+        "sin fármacos, suplementos/oligoelementos en pastilla ni promesas de cura.\n"
         "Cierra con la línea legal."
     ),
 }
