@@ -229,8 +229,10 @@ def stream_iris(
         if not got:
             yield f"data: {json.dumps({'text': '⚠️ El motor no devolvió lectura. Intenta con otra foto.'})}\n\n"
     except Exception as exc:
-        logger.error("Error en stream_iris: %s", type(exc).__name__)
-        _err = json.dumps({"text": "\n\n⚠️ El motor tardó demasiado o falló al leer el iris. Intenta de nuevo."})
+        _detalle = re.sub(r"(sk-[A-Za-z0-9_\-]+|Bearer\s+[A-Za-z0-9._\-]+)", "***", str(exc)[:300])
+        logger.error("Error en stream_iris: %s: %s", type(exc).__name__, _detalle)
+        _msg = "\n\n⚠️ El motor falló al leer el iris.\n\nDetalle técnico: " + type(exc).__name__ + " · " + _detalle
+        _err = json.dumps({"text": _msg}, ensure_ascii=False)
         yield f"data: {_err}\n\n"
     yield "data: [DONE]\n\n"
 
