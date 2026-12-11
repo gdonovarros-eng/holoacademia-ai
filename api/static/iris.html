@@ -1,249 +1,332 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico del Iris · Copiloto Holístico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/therapy-static/holo_design_system.css?v=5">
-<link rel="stylesheet" href="/therapy-static/holo_module.css?v=2">
-<link rel="stylesheet" href="/therapy-static/holo_module_override.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <style>
+  :root{
+    --v900:#2E1065; --v800:#3B0A6B; --v700:#5B21B6; --v600:#7C3AED; --v500:#8B5CF6; --v300:#C4B5FD; --v100:#EDE9FE; --v050:#F5F3FF;
+    --amber:#F59E0B; --amber600:#D97706; --amber100:#FEF3C7;
+    --ink:#1E1B2E; --muted:#6B6880; --faint:#9A96AD; --line:#EAE6F4; --line2:#DCD6EC;
+    --bg:#FAF8FF; --card:#FFFFFF; --cream:#FBF7EE; --soft:#F6F4FC;
+    --ok:#059669; --coral:#E11D6B;
+    --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+    --sh-sm:0 1px 2px rgba(46,16,101,.06),0 1px 3px rgba(46,16,101,.08);
+    --sh-md:0 4px 16px rgba(46,16,101,.08),0 2px 6px rgba(46,16,101,.06);
+    --sh-lg:0 18px 50px rgba(46,16,101,.16);
+    --grad:linear-gradient(135deg,#7C3AED 0%,#5B21B6 55%,#2E1065 100%);
+    --grad-amber:linear-gradient(135deg,#FBBF24 0%,#F59E0B 55%,#D97706 100%);
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
   *{box-sizing:border-box}
-  body{font-family:var(--holo-font-body);color:var(--holo-text);background:var(--holo-bg);margin:0;padding:0}
-  .wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+  html,body{margin:0}
+  body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1100px 420px at 50% -160px,rgba(124,58,237,.10),transparent 70%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:940px;margin:0 auto;padding:20px 18px 72px}
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-  .head .dot{width:44px;height:44px;border-radius:50%;background:var(--holo-grad-violet);flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--holo-shadow-sm)}
-  .head h1{font-size:1.55rem;margin:0;font-weight:800;letter-spacing:-.025em;color:var(--holo-text-strong)}
-  .sub{color:var(--holo-text-muted);font-size:.9rem;margin:2px 0 14px}
-  .disc{background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);border-left:3px solid var(--holo-violet);
-    border-radius:var(--holo-radius-md);padding:11px 15px;font-size:.82rem;color:var(--holo-text-muted);margin-bottom:18px;line-height:1.55}
-  .card{background:var(--holo-white);border:1px solid var(--holo-border);border-radius:var(--holo-radius-lg);
-    padding:20px;margin-bottom:18px;box-shadow:var(--holo-shadow-sm)}
-  .card h2{font-size:1.02rem;margin:0 0 4px;font-weight:700}
-  .card p.hint{font-size:.82rem;color:var(--holo-text-muted);margin:0 0 12px;line-height:1.5}
-  .eyes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;border-radius:var(--r-xl);background:var(--grad);color:#fff;
+    padding:30px 30px 26px;box-shadow:var(--sh-lg);margin-bottom:26px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(420px 220px at 88% -40px,rgba(255,255,255,.22),transparent 60%),
+    radial-gradient(340px 200px at 6% 120%,rgba(245,158,11,.22),transparent 60%);pointer-events:none}
+  .hero .glow{position:absolute;width:260px;height:260px;right:-60px;top:-90px;border-radius:50%;
+    background:radial-gradient(circle,rgba(196,181,253,.35),transparent 65%);filter:blur(6px);pointer-events:none}
+  .hero-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+  .badge-eye{width:56px;height:56px;border-radius:18px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .hero h1{margin:0;font-size:1.78rem;font-weight:800;letter-spacing:-.03em}
+  .hero .kicker{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#FDE68A;margin-bottom:3px}
+  .hero p.lead{position:relative;z-index:1;margin:16px 0 0;max-width:620px;color:#E9E3FF;font-size:.98rem;line-height:1.6}
+  .hero .disc{position:relative;z-index:1;margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-md);padding:11px 14px;
+    font-size:.8rem;color:#EDE7FF;line-height:1.55;backdrop-filter:blur(6px)}
+  .hero .disc b{color:#fff}
+
+  /* STEP RAIL */
+  .rail{display:flex;align-items:center;gap:0;margin:0 4px 20px;padding:0}
+  .rail .node{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .rail .dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.86rem;
+    background:#fff;border:2px solid var(--line2);color:var(--faint);transition:.25s var(--ease)}
+  .rail .node.on .dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.35)}
+  .rail .node.done .dot{background:var(--v050);border-color:var(--v300);color:var(--v600)}
+  .rail .lbl{font-size:.82rem;font-weight:700;color:var(--faint)}
+  .rail .node.on .lbl,.rail .node.done .lbl{color:var(--ink)}
+  .rail .bar{flex:1;height:2px;background:var(--line2);margin:0 12px;border-radius:2px;min-width:18px}
+  .rail .node.done + .bar{background:var(--v300)}
+  @media(max-width:560px){.rail .lbl{display:none}.rail .bar{margin:0 8px}}
+
+  /* CARDS */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;margin-bottom:18px;box-shadow:var(--sh-sm)}
+  .card-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .card-h .n{width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.82rem;color:#fff;background:var(--grad)}
+  .card-h h2{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
+  .hint{font-size:.84rem;color:var(--muted);margin:2px 0 14px;line-height:1.55}
+  .callout{display:flex;gap:9px;align-items:flex-start;background:var(--cream);border:1px solid #F0E6CE;border-left:3px solid var(--amber);
+    border-radius:var(--r-md);padding:10px 13px;font-size:.82rem;color:#7a5a12;line-height:1.55;margin-bottom:14px}
+  .callout b{color:#5c430c}
+
+  /* EYES */
+  .eyes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:560px){.eyes{grid-template-columns:1fr}}
-  .eye{border:1.5px dashed var(--holo-border-strong);border-radius:var(--holo-radius-lg);padding:14px;text-align:center;position:relative;
-    background:var(--holo-bg-soft);transition:border-color var(--holo-duration-fast) var(--holo-ease),background var(--holo-duration-fast) var(--holo-ease)}
-  .eye:hover{border-color:var(--holo-violet);background:var(--holo-bg-cream)}
-  .eye.filled{border-style:solid;border-color:var(--holo-violet);background:var(--holo-white);animation:eyeFill .45s ease}
-  @keyframes eyeFill{0%{box-shadow:0 0 0 0 rgba(124,58,237,.35)}100%{box-shadow:0 0 0 7px rgba(124,58,237,0)}}
-  .eye label.tt,.eye .tt{font-weight:700;font-size:.92rem;display:block;margin-bottom:8px;color:var(--holo-text)}
-  .eye .tt span{font-weight:500;color:var(--holo-text-muted);font-size:.78rem}
-  .eye .prev{width:100%;height:160px;border-radius:var(--holo-radius-md);object-fit:cover;background:var(--holo-bg-muted);display:none;margin-bottom:10px}
-  .eye.filled .prev{display:block;animation:prevIn .35s cubic-bezier(.2,.7,.3,1) both}
-  @keyframes prevIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .eye{position:relative;border:2px dashed var(--line2);border-radius:var(--r-md);padding:16px;text-align:center;background:var(--soft);
+    transition:.22s var(--ease)}
+  .eye:hover{border-color:var(--v300);background:var(--v050)}
+  .eye.filled{border-style:solid;border-color:var(--v500);background:#fff;box-shadow:var(--sh-md);animation:pop .45s var(--ease)}
+  @keyframes pop{0%{box-shadow:0 0 0 0 rgba(124,58,237,.3)}100%{box-shadow:var(--sh-md),0 0 0 10px rgba(124,58,237,0)}}
+  .eye .tt{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:.95rem;margin-bottom:3px}
+  .eye .sub{font-size:.74rem;color:var(--muted);font-weight:500;margin-bottom:12px}
+  .eye .prevwrap{position:relative;display:none;margin-bottom:12px}
+  .eye.filled .prevwrap{display:block;animation:fade .35s var(--ease)}
+  .eye .prev{width:100%;height:168px;border-radius:var(--r-sm);object-fit:cover;background:#EFEAF8;display:block}
+  .eye .prevwrap .chg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:700;font-size:.82rem;
+    background:linear-gradient(to top,rgba(46,16,101,.55),rgba(46,16,101,0) 55%);opacity:0;transition:.2s;border-radius:var(--r-sm);cursor:pointer}
+  .eye .prevwrap:hover .chg{opacity:1}
+  .eye .drop{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .eye .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--v100);color:var(--v600)}
   .eye input[type=file]{display:none}
-  .eye .hintimg{font-size:.72rem;color:var(--holo-text-muted);margin-top:8px;display:block}
-  .eye.filled .hintimg{display:none}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:none;
-    border-radius:var(--holo-radius-md);font-weight:700;font-size:.88rem;padding:11px 18px;font-family:inherit;
-    transition:transform var(--holo-duration-fast) var(--holo-ease),box-shadow var(--holo-duration-fast) var(--holo-ease),background var(--holo-duration-fast) var(--holo-ease),border-color var(--holo-duration-fast) var(--holo-ease)}
-  .btn.primary{background:var(--holo-grad-violet);color:#fff;box-shadow:var(--holo-shadow-sm)}
-  .btn.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,.3)}
-  .btn.primary:active:not(:disabled){transform:translateY(0);box-shadow:var(--holo-shadow-sm)}
-  .btn.ghost{background:var(--holo-white);color:var(--holo-violet-dark);border:1.5px solid var(--holo-violet)}
-  .btn.ghost:hover:not(:disabled){background:var(--holo-bg-cream);border-color:var(--holo-violet-dark)}
-  .btn.sm{padding:8px 13px;font-size:.8rem;min-height:32px}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .btn.ok{background:var(--holo-bg-cream);color:var(--holo-violet-dark);animation:okPop .3s ease}
-  @keyframes okPop{0%{transform:scale(.97)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
-  .btn.pulse{animation:pulse 1.2s ease infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}50%{box-shadow:0 0 0 5px rgba(124,58,237,.18)}}
-  textarea{width:100%;border:1px solid var(--holo-border);border-radius:var(--holo-radius-md);padding:10px;font-family:inherit;font-size:.9rem;resize:vertical;min-height:62px}
-  .tabs{display:flex;gap:8px;margin:4px 0 14px}
-  .tab{flex:1;text-align:center;padding:9px;border-radius:var(--holo-radius-md);border:1.5px solid var(--holo-border);cursor:pointer;font-weight:700;font-size:.9rem;background:#fff;min-height:32px;
-    transition:background var(--holo-duration-fast) var(--holo-ease),border-color var(--holo-duration-fast) var(--holo-ease),color var(--holo-duration-fast) var(--holo-ease)}
-  .tab.on{border-color:var(--holo-violet);background:var(--holo-bg-cream);color:var(--holo-violet-dark)}
-  .tab:not(.on):not(:disabled):hover{border-color:var(--holo-violet-light)}
-  .tab.nofoto::after{content:' ·';color:var(--holo-coral)}
-  .tab:disabled{opacity:.4;cursor:not-allowed}
-  .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-  .step{padding:8px 12px;border-radius:999px;border:1.5px solid var(--holo-border);background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--holo-text-muted);min-height:32px;
-    transition:background var(--holo-duration-fast) var(--holo-ease),border-color var(--holo-duration-fast) var(--holo-ease),color var(--holo-duration-fast) var(--holo-ease),transform .12s ease}
-  .step.on{background:var(--holo-violet);border-color:var(--holo-violet);color:#fff}
-  .step.done{border-color:var(--holo-violet-light);color:var(--holo-violet-dark)}
-  .step.done::after{content:'✓';margin-left:6px;display:inline-block;color:var(--holo-violet);animation:prevIn .3s ease both}
-  .step.on.done::after{color:#fff}
-  .step:not(.on):hover{border-color:var(--holo-violet-light);color:var(--holo-text);transform:translateY(-1px)}
-  #stepDesc{font-size:.82rem;color:var(--holo-text-muted);margin:-2px 0 12px;line-height:1.5}
-  .layout{display:grid;grid-template-columns:1fr 210px;gap:16px}
-  @media(max-width:620px){.layout{grid-template-columns:1fr}}
-  .out{min-height:120px;border:1px solid var(--holo-border);border-radius:var(--holo-radius-md);padding:16px 18px;background:var(--holo-white);font-size:.92rem;line-height:1.6;color:var(--holo-text)}
-  .out h1{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--holo-text-strong);margin:.2em 0 .5em}
-  .out h2{font-size:1.02rem;font-weight:700;color:var(--holo-violet-dark);margin:1em 0 .35em;padding-bottom:.25em;border-bottom:1px solid var(--holo-border)}
-  .out h3{font-size:.92rem;font-weight:700;color:var(--holo-text);margin:.8em 0 .25em}
-  .out strong{color:var(--holo-violet-dark);font-weight:700}
-  .out ul{padding-left:1.15em;margin:.4em 0}
-  .out li{margin:.2em 0}
-  .out p{margin:.4em 0}
-  .out.streaming::after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--holo-violet);border-radius:1px;animation:caret 1.05s steps(1) infinite}
-  @keyframes caret{50%{opacity:0}}
-  .fx-swap{animation:fxSwap .26s cubic-bezier(.2,.7,.3,1) both}
-  @keyframes fxSwap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .statusbar{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--holo-text-muted);margin:8px 0}
-  .spin{width:14px;height:14px;border:2px solid var(--holo-violet-light);border-top-color:var(--holo-violet);border-radius:50%;animation:sp .7s linear infinite}
+  .eye .fineprint{font-size:.72rem;color:var(--faint);margin-top:9px}
+  .eye.filled .fineprint,.eye.filled .drop .ic{display:none}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;border-radius:var(--r-md);
+    font-family:inherit;font-weight:700;font-size:.9rem;padding:12px 20px;transition:.2s var(--ease);line-height:1}
+  .btn.ghost{background:#fff;color:var(--v700);border:1.5px solid var(--line2)}
+  .btn.ghost:hover:not(:disabled){border-color:var(--v500);background:var(--v050);color:var(--v700)}
+  .btn.sm{padding:9px 14px;font-size:.82rem}
+  .btn.primary{background:var(--grad-amber);color:#3a2708;box-shadow:0 8px 22px rgba(245,158,11,.35);font-size:1rem;padding:15px 26px}
+  .btn.primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 32px rgba(245,158,11,.45)}
+  .btn.primary:active:not(:disabled){transform:translateY(0)}
+  .btn.violet{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.3)}
+  .btn.violet:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 32px rgba(124,58,237,.42)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+  .btn.ok{background:var(--v050);color:var(--v700);box-shadow:none;border:1.5px solid var(--v300)}
+
+  textarea{width:100%;border:1.5px solid var(--line2);border-radius:var(--r-md);padding:12px 14px;font-family:inherit;font-size:.92rem;
+    resize:vertical;min-height:72px;background:#fff;color:var(--ink);transition:.18s}
+  textarea:focus{outline:none;border-color:var(--v500);box-shadow:0 0 0 4px var(--v050)}
+  textarea::placeholder{color:var(--faint)}
+
+  /* READING */
+  .runbar{display:flex;flex-direction:column;align-items:center;gap:10px;margin:4px 0 18px}
+  .runbar .cap{font-size:.82rem;color:var(--muted)}
+  .layout{display:grid;grid-template-columns:1fr 230px;gap:18px}
+  @media(max-width:680px){.layout{grid-template-columns:1fr}}
+  .statusbar{display:none;align-items:center;gap:10px;font-size:.85rem;color:var(--v700);font-weight:600;margin-bottom:12px;
+    background:var(--v050);border:1px solid var(--v100);border-radius:var(--r-md);padding:10px 14px}
+  .statusbar.on{display:flex}
+  .spin{width:16px;height:16px;border:2.5px solid var(--v100);border-top-color:var(--v600);border-radius:50%;animation:sp .7s linear infinite;flex:0 0 auto}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .warn{color:var(--holo-coral);font-size:.82rem;margin-top:8px}
-  .bothEyes{font-size:.82rem;color:var(--holo-violet-dark);margin:8px 0}
-  .clock{border:1px solid var(--holo-border);border-radius:var(--holo-radius-md);padding:10px;background:var(--holo-bg-soft);transition:outline var(--holo-duration-fast) var(--holo-ease)}
-  .clock .ctitle{font-size:.72rem;font-weight:700;color:var(--holo-violet-dark);margin-bottom:4px}
-  .clock .leg{font-size:.72rem;color:var(--holo-text-muted);margin-top:6px;line-height:1.5}
-  #clockSvg .ring{fill:var(--holo-white);stroke:var(--holo-border)}
-  #clockSvg .hub{fill:var(--holo-bg-muted);stroke:var(--holo-border-strong)}
-  #clockSvg .tick{stroke:var(--holo-border-strong);stroke-width:1}
-  #clockSvg .tickMaj{stroke:var(--holo-violet-light);stroke-width:1.5}
-  #clockSvg .num{fill:var(--holo-violet-dark);font-weight:700}
-  #clockSvg .eyeTag{fill:var(--holo-text-muted);font-weight:700;letter-spacing:.08em}
-  #clockSvg.clock-in{animation:clockIn .4s cubic-bezier(.2,.7,.3,1) both;transform-origin:50% 50%}
-  @keyframes clockIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-  .hidden{display:none}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .btn:focus-visible,.tab:focus-visible,.step:focus-visible,textarea:focus-visible,.out:focus-visible,#panelLectura:focus-visible,.eye button:focus-visible{outline:3px solid var(--holo-violet-dark);outline-offset:2px}
+  .out{min-height:140px;border:1px solid var(--line);border-radius:var(--r-md);padding:20px 22px;background:#fff;font-size:.94rem;line-height:1.68;color:var(--ink)}
+  .out .placeholder{color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:26px 10px}
+  .out .placeholder svg{opacity:.5}
+  .out h1{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;margin:.1em 0 .5em;color:var(--v900)}
+  .out h2{font-size:1.04rem;font-weight:800;color:var(--v700);margin:1.15em 0 .4em;padding-bottom:.3em;border-bottom:2px solid var(--v050)}
+  .out h3{font-size:.94rem;font-weight:700;margin:.85em 0 .3em}
+  .out strong{color:var(--v700);font-weight:700}
+  .out ul,.out ol{padding-left:1.25em;margin:.45em 0}
+  .out li{margin:.28em 0}
+  .out p{margin:.5em 0}
+  .out hr{border:none;border-top:1px solid var(--line);margin:1.3em 0}
+  .out.streaming::after{content:'';display:inline-block;width:3px;height:1.05em;margin-left:2px;vertical-align:-3px;background:var(--v600);border-radius:2px;animation:caret 1s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .fade{animation:fade .3s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .warn{display:none;color:#fff;background:linear-gradient(135deg,#F43F7E,#E11D6B);border-radius:var(--r-md);padding:12px 15px;font-size:.86rem;margin-top:12px;line-height:1.5}
+  .warn.on{display:block;animation:fade .3s var(--ease)}
+  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+
+  /* CLOCK ASIDE */
+  aside .inst{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;background:linear-gradient(180deg,#fff, var(--soft))}
+  aside .inst .cap{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--v600);margin-bottom:10px;text-align:center}
+  .eyeswitch{display:flex;gap:4px;background:var(--v050);border:1px solid var(--v100);border-radius:999px;padding:3px;margin-bottom:10px}
+  .eyeswitch button{flex:1;border:none;background:transparent;border-radius:999px;padding:6px;font-family:inherit;font-weight:700;font-size:.74rem;color:var(--muted);cursor:pointer;transition:.18s}
+  .eyeswitch button.on{background:#fff;color:var(--v700);box-shadow:var(--sh-sm)}
+  #clockSvg .ring{fill:#fff;stroke:var(--line2)}
+  #clockSvg .hub{fill:var(--v050);stroke:var(--v300)}
+  #clockSvg .tick{stroke:var(--line2);stroke-width:1}
+  #clockSvg .tickMaj{stroke:var(--v300);stroke-width:1.6}
+  #clockSvg .num{fill:var(--v700);font-weight:800}
+  #clockSvg .eyeTag{fill:var(--faint);font-weight:800;letter-spacing:.1em}
+  #clockSvg.in{animation:clockin .4s var(--ease)}
+  @keyframes clockin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+  .leg{font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.6}
+  .leg b{color:var(--v700)}
+
+  .btn:focus-visible,textarea:focus-visible,.eye button:focus-visible,.eyeswitch button:focus-visible,.out:focus-visible,.chg:focus-visible{outline:3px solid var(--v600);outline-offset:2px}
+
   @media print{
-    .disc,.card>h2,.card p.hint,.eyes,#nota,.tabs,.steps,#stepDesc,.actions,aside,.statusbar,.bothEyes{display:none!important}
-    .card{border:none;padding:0;margin:0;box-shadow:none} .wrap{max-width:none}
+    body{background:#fff}
+    .hero,.rail,.card-h,.hint,.callout,.eyes,#notaCard,.runbar,aside,.statusbar,.actions,.warn{display:none!important}
+    .card{border:none;box-shadow:none;padding:0;margin:0}.wrap{max-width:none}.layout{display:block}
     .out{border:none;padding:0}
-    body::before{content:'Diagnóstico del iris · lectura de terreno, no sustituye valoración médica';display:block;font-size:.8rem;color:#555;margin-bottom:10px}
+    body::before{content:'Diagnóstico del iris · lectura de terreno — no sustituye valoración médica';display:block;font-size:.8rem;color:#666;margin-bottom:12px}
   }
   @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-    .spin{animation:sp .9s linear infinite!important}
-    .out.streaming::after{animation:none!important;opacity:1!important}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .spin{animation:sp .9s linear infinite!important}.out.streaming::after{animation:none!important;opacity:1}
   }
 </style></head>
 <body><div class="wrap">
 
-  <div class="head">
-    <span class="dot">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
-    </span>
-    <h1>Diagnóstico del Iris</h1>
-  </div>
-  <p class="sub">Lectura guiada ojo por ojo y zona por zona, con el método del curso de Iridología.</p>
-  <div class="disc"><span aria-hidden="true">📸</span> Sube una foto nítida y de cerca de cada iris, con luz lateral. El motor lee lo que ve en la imagen. Es una <b>lectura de terreno y tendencias</b>; no es un diagnóstico médico ni sustituye valoración profesional.</div>
+  <!-- HERO -->
+  <header class="hero">
+    <span class="glow"></span>
+    <div class="hero-top">
+      <span class="badge-eye" id="dot">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true" focusable="false">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+      </span>
+      <div>
+        <span class="kicker"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FDE68A" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg> Sesión clínica · Iridología</span>
+        <h1 id="h1">Diagnóstico del Iris</h1>
+      </div>
+    </div>
+    <p class="lead">Sube las fotos de los iris y el motor entrega un <b style="color:#fff">informe completo</b> de una sola vez: calidad, constitución, recorrido por el reloj y síntesis con hábitos sugeridos.</p>
+    <div class="disc"><span aria-hidden="true">📸</span><span>Foto nítida, de cerca y con luz lateral. Es una <b>lectura de terreno y tendencias</b>; no es un diagnóstico médico ni sustituye la valoración de un profesional de la salud.</span></div>
+  </header>
 
-  <!-- 1. Captura -->
-  <div class="card">
-    <h2>1 · Fotos del iris</h2>
-    <p class="hint">Acércate hasta que el iris ocupe casi todo el cuadro. <b>✔</b> Enfocado y parejo · <b>✔</b> Luz desde un lado · <b>✖</b> Sin flash de frente (crea reflejos que tapan la trama) · <b>✖</b> Sin movimiento.</p>
-    <p class="hint" style="background:var(--holo-bg-cream);border-radius:var(--holo-radius-md);padding:8px 10px"><span aria-hidden="true">💡</span> Es el ojo del <b>consultante</b>, no el que ves enfrente. Si lo fotografías de frente, su ojo derecho aparece a <b>tu</b> izquierda (y muchas cámaras espejan). Verifica con el reloj: «DER»/«IZQ» indica de qué ojo lees.</p>
+  <!-- RAIL -->
+  <nav class="rail" id="rail" aria-label="Progreso">
+    <div class="node on" id="rn1"><span class="dot">1</span><span class="lbl">Fotos</span></div>
+    <span class="bar"></span>
+    <div class="node" id="rn2"><span class="dot">2</span><span class="lbl">Contexto</span></div>
+    <span class="bar"></span>
+    <div class="node" id="rn3"><span class="dot">3</span><span class="lbl">Lectura</span></div>
+  </nav>
+
+  <!-- 1 FOTOS -->
+  <section class="card">
+    <div class="card-h"><span class="n">1</span><h2>Fotos del iris</h2></div>
+    <p class="hint">Acércate hasta que el iris ocupe casi todo el cuadro. <b>✔</b> Enfocado · <b>✔</b> Luz desde un lado · <b>✖</b> Sin flash de frente · <b>✖</b> Sin movimiento. Puedes subir uno o los dos ojos.</p>
+    <div class="callout"><span aria-hidden="true">💡</span><span>Es el ojo del <b>consultante</b>, no el que ves enfrente. De frente, su ojo derecho aparece a <b>tu</b> izquierda y muchas cámaras espejan. Verifica con el reloj de la derecha (DER / IZQ).</span></div>
     <div class="eyes">
       <div class="eye" id="eyeR" role="group" aria-labelledby="lblR">
-        <span class="tt" id="lblR">👁️ Ojo derecho <span>· el del lado derecho del consultante</span></span>
-        <img class="prev" id="prevR" alt="">
+        <div class="tt" id="lblR">👁️ Ojo derecho</div>
+        <div class="sub">el del lado derecho del consultante</div>
+        <div class="prevwrap"><img class="prev" id="prevR" alt=""><span class="chg" onclick="document.getElementById('fileR').click()" tabindex="0" role="button" aria-label="Cambiar foto del ojo derecho">✎ Cambiar foto</span></div>
         <input type="file" id="fileR" accept="image/*" capture="environment" aria-label="Foto del ojo derecho del consultante">
-        <button class="btn ghost sm" type="button" onclick="document.getElementById('fileR').click()">Subir / tomar foto</button>
-        <span class="hintimg">JPG o PNG · iris centrado y enfocado</span>
+        <div class="drop">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h2l1.5-2h7L19 7h0a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <button class="btn ghost sm" type="button" onclick="document.getElementById('fileR').click()">Subir / tomar foto</button>
+        </div>
+        <div class="fineprint">JPG o PNG · iris centrado y enfocado</div>
       </div>
       <div class="eye" id="eyeL" role="group" aria-labelledby="lblL">
-        <span class="tt" id="lblL">👁️ Ojo izquierdo <span>· el del lado izquierdo del consultante</span></span>
-        <img class="prev" id="prevL" alt="">
+        <div class="tt" id="lblL">👁️ Ojo izquierdo</div>
+        <div class="sub">el del lado izquierdo del consultante</div>
+        <div class="prevwrap"><img class="prev" id="prevL" alt=""><span class="chg" onclick="document.getElementById('fileL').click()" tabindex="0" role="button" aria-label="Cambiar foto del ojo izquierdo">✎ Cambiar foto</span></div>
         <input type="file" id="fileL" accept="image/*" capture="environment" aria-label="Foto del ojo izquierdo del consultante">
-        <button class="btn ghost sm" type="button" onclick="document.getElementById('fileL').click()">Subir / tomar foto</button>
-        <span class="hintimg">JPG o PNG · iris centrado y enfocado</span>
+        <div class="drop">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h2l1.5-2h7L19 7h0a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <button class="btn ghost sm" type="button" onclick="document.getElementById('fileL').click()">Subir / tomar foto</button>
+        </div>
+        <div class="fineprint">JPG o PNG · iris centrado y enfocado</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 2. Nota -->
-  <div class="card">
-    <h2>2 · Contexto (opcional)</h2>
+  <!-- 2 CONTEXTO -->
+  <section class="card" id="notaCard">
+    <div class="card-h"><span class="n">2</span><h2>Contexto <span style="font-weight:600;color:var(--faint);font-size:.8rem">· opcional</span></h2></div>
     <label for="nota" class="sr-only">Síntomas o foco del consultor</label>
-    <p class="hint" id="ctxHint">Síntomas o foco del consultor. Ayuda a orientar la lectura, no la condiciona.</p>
+    <p class="hint" id="ctxHint">Síntomas o foco del consultor. Orienta la lectura, no la condiciona.</p>
     <textarea id="nota" aria-describedby="ctxHint" placeholder="Ej.: digestión lenta, dolores de cabeza, cansancio..."></textarea>
-  </div>
+  </section>
 
-  <!-- 3. Lectura guiada -->
-  <div class="card">
-    <h2>3 · Lectura guiada</h2>
-    <p class="hint">Elige el ojo y avanza paso por paso. Cada paso lee la foto de ese ojo.</p>
-    <div class="tabs" role="tablist" aria-label="Elegir ojo a leer">
-      <button class="tab on" id="tabR" role="tab" aria-selected="true" aria-controls="panelLectura" tabindex="0" onclick="setEye('derecho')">Iris derecho</button>
-      <button class="tab" id="tabL" role="tab" aria-selected="false" aria-controls="panelLectura" tabindex="-1" onclick="setEye('izquierdo')">Iris izquierdo</button>
+  <!-- 3 LECTURA -->
+  <section class="card">
+    <div class="card-h"><span class="n">3</span><h2>Lectura completa</h2></div>
+    <p class="hint">Un solo paso: el motor lee los iris que subiste y entrega el informe completo junto.</p>
+    <div class="runbar">
+      <button class="btn primary" id="btnRun" onclick="runAll()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+        Leer el iris completo
+      </button>
+      <span class="cap" id="runCap">Sube al menos una foto para empezar.</span>
     </div>
-    <div class="steps" id="steps" role="tablist" aria-label="Pasos de la lectura"></div>
-    <p id="stepDesc"></p>
-    <div class="bothEyes hidden" id="bothEyes">Para una valoración completa, repite los pasos con el otro iris antes de cerrar el informe.</div>
-    <div class="layout" id="panelLectura" role="tabpanel" tabindex="0" aria-label="Lectura del iris">
+
+    <div class="layout">
       <div>
-        <div class="statusbar hidden" id="statusbar" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span id="statusmsg">Leyendo el iris...</span></div>
-        <div class="out" id="out" role="region" aria-label="Resultado de la lectura" aria-busy="false" tabindex="-1"><span style="color:var(--holo-text-muted)">Sube la foto del ojo y pulsa un paso para empezar.</span></div>
-        <div class="warn hidden" id="warn" role="alert"></div>
+        <div class="statusbar" id="statusbar"><span class="spin" aria-hidden="true"></span><span id="statusmsg">Leyendo...</span></div>
+        <div class="out" id="out" role="region" aria-label="Informe de la lectura" aria-busy="false" tabindex="-1">
+          <div class="placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span>Aquí aparecerá el informe completo del iris.</span>
+          </div>
+        </div>
+        <div class="warn" id="warn" role="alert"></div>
         <div id="sr-announce" class="sr-only" role="status" aria-live="polite"></div>
         <div class="actions">
-          <button class="btn primary" id="btnRun" onclick="runCurrent()">Leer este paso</button>
-          <button class="btn ghost sm" id="btnNext" onclick="nextStep()">Continuar con el siguiente paso →</button>
-          <button class="btn ghost sm hidden" id="btnCopy" onclick="copyOut()">Copiar informe completo</button>
-          <button class="btn ghost sm hidden" id="btnPrint" onclick="printReport()">Imprimir / PDF</button>
+          <button class="btn ghost sm" id="btnCopy" style="display:none" onclick="copyOut()">Copiar informe</button>
+          <button class="btn ghost sm" id="btnPrint" style="display:none" onclick="printReport()">Imprimir / PDF</button>
         </div>
       </div>
       <aside>
-        <div class="clock">
-          <div class="ctitle">Mapa del iris</div>
+        <div class="inst">
+          <div class="cap">Mapa del iris</div>
+          <div class="eyeswitch" role="group" aria-label="Ojo del mapa de referencia">
+            <button id="swR" class="on" onclick="setClock('derecho')" aria-pressed="true">Derecho</button>
+            <button id="swL" onclick="setClock('izquierdo')" aria-pressed="false">Izquierdo</button>
+          </div>
           <svg id="clockSvg" viewBox="0 0 120 120" width="100%" aria-hidden="true" focusable="false"></svg>
           <div class="leg" id="clockLeg" role="img" aria-label="Mapa de zonas del iris por hora del reloj"></div>
         </div>
       </aside>
     </div>
-  </div>
+  </section>
 
 </div>
 <script>
 var isEmbed = (window.parent && window.parent !== window);
 var imgs = { derecho:null, izquierdo:null };
-var eye = 'derecho';
-var PASOS = [
-  {k:'calidad',     t:'Calidad',       d:'Densidad y nitidez de la trama: qué tan reactivo o cargado está el terreno.'},
-  {k:'constitucion',t:'Constitución',  d:'Tipo de iris y predisposición de base (clase por densidad, color/diátesis).'},
-  {k:'zonas',       t:'Zonas (reloj)', d:'Recorrido por las horas del reloj y los órganos de cada sector.'},
-  {k:'sintesis',    t:'Síntesis',      d:'Lo esencial de este ojo reunido en conclusiones y tendencias.'}
-];
-var stepIdx = 0;
-var done = {};        // "<ojo>:<paso>" -> true
-var reports = {};     // "<ojo>:<paso>" -> markdown
-var _busy = false;
+var clockEye = 'derecho';
+var fullReport = '';
+var busy = false;
+
+function MD(x){ try{ return DOMPurify.sanitize(marked.parse(x)); }catch(e){ return ''; } }
+function announce(m){ var a=document.getElementById('sr-announce'); a.textContent=''; setTimeout(function(){a.textContent=m;},60); }
+
+// Reduce la foto antes de enviarla (lado largo 1600px) para evitar timeouts por payload gigante.
+function downscale(dataUrl, cb){
+  try{
+    var img=new Image();
+    img.onload=function(){
+      var max=1600,w=img.width,h=img.height;
+      if(Math.max(w,h)>max){var s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
+      var c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      try{cb(c.toDataURL('image/jpeg',0.85));}catch(e){cb(dataUrl);}
+    };
+    img.onerror=function(){cb(dataUrl);};
+    img.src=dataUrl;
+  }catch(e){cb(dataUrl);}
+}
 
 var CLOCK = {
   derecho: [['12','Cerebro'],['1','Colon/duodeno'],['2','Bronquios'],['3','Cara'],['5','Vejiga/útero'],['6','Riñón · piernas'],['7','Ovarios/pelvis'],['8','Hígado · brazo'],['9','Tórax'],['10','Hombro · tiroides'],['11','Médula/nuca']],
   izquierdo:[['12','Cerebro · cráneo'],['1','Médula'],['2','Pulmón · hombro'],['3','Corazón · tórax'],['4','Bazo · brazo'],['5','Ovarios/pelvis'],['6','Riñón · piernas'],['7','Útero/vejiga'],['8','Bronquios'],['9','Cara · escápula']]
 };
 
-function MD(x){ try{ return DOMPurify.sanitize(marked.parse(x)); }catch(e){ return ''; } }
-
-// Reduce la foto antes de enviarla: una foto de teléfono de varios MB -> pocos cientos de KB.
-// Conserva el detalle del iris (lado largo 1600px) y evita timeouts por payload gigante.
-function downscale(dataUrl, cb){
-  try{
-    var img = new Image();
-    img.onload = function(){
-      var max = 1600, w = img.width, h = img.height;
-      if (Math.max(w, h) > max){ var s = max / Math.max(w, h); w = Math.round(w*s); h = Math.round(h*s); }
-      var c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      try { cb(c.toDataURL('image/jpeg', 0.85)); } catch(e){ cb(dataUrl); }
-    };
-    img.onerror = function(){ cb(dataUrl); };
-    img.src = dataUrl;
-  } catch(e){ cb(dataUrl); }
-}
-function announce(msg){ var a=document.getElementById('sr-announce'); a.textContent=''; setTimeout(function(){ a.textContent=msg; }, 60); }
-
 function fileToEye(inp, key, prevId, cardId){
   inp.addEventListener('change', function(){
     var f = inp.files && inp.files[0]; if(!f) return;
     var r = new FileReader();
     r.onload = function(){
-      imgs[key] = r.result;
-      var p = document.getElementById(prevId); p.src = r.result; p.alt = 'Vista previa de la foto del iris '+key;
-      document.getElementById(cardId).classList.add('filled');
-      var b = document.querySelector('#'+cardId+' button'); b.textContent='Cambiar foto';
-      p.style.cursor='zoom-in'; p.onclick=function(){ try{ window.open(r.result,'_blank'); }catch(e){} };
-      announce('Foto del iris '+key+' cargada.');
-      if(eye===key) syncRun();
-      markTabs();
+      downscale(r.result, function(durl){
+        imgs[key] = durl;
+        var p = document.getElementById(prevId); p.src = durl; p.alt = 'Vista previa del iris '+key;
+        document.getElementById(cardId).classList.add('filled');
+        announce('Foto del iris '+key+' cargada.');
+        updateState();
+      });
     };
     r.readAsDataURL(f);
   });
@@ -251,164 +334,134 @@ function fileToEye(inp, key, prevId, cardId){
 fileToEye(document.getElementById('fileR'),'derecho','prevR','eyeR');
 fileToEye(document.getElementById('fileL'),'izquierdo','prevL','eyeL');
 
-function markTabs(){
-  document.getElementById('tabR').classList.toggle('nofoto', !imgs.derecho);
-  document.getElementById('tabL').classList.toggle('nofoto', !imgs.izquierdo);
-}
-function syncRun(){
-  var hasImg = !!imgs[eye];
-  var btn = document.getElementById('btnRun');
-  btn.disabled = !hasImg;
-  btn.textContent = hasImg ? 'Leer este paso' : 'Sube la foto de este ojo primero';
+function updateState(){
+  var any = imgs.derecho || imgs.izquierdo;
+  var both = imgs.derecho && imgs.izquierdo;
+  document.getElementById('btnRun').disabled = !any || busy;
+  var cap = document.getElementById('runCap');
+  if(busy){ cap.textContent='Leyendo...'; }
+  else if(both){ cap.textContent='Se leerán ambos iris en un solo informe.'; }
+  else if(any){ cap.textContent='Se leerá el iris '+(imgs.derecho?'derecho':'izquierdo')+'. Puedes añadir el otro ojo.'; }
+  else { cap.textContent='Sube al menos una foto para empezar.'; }
+  document.getElementById('rn1').className = 'node ' + (any?'done':'on');
+  document.getElementById('rn2').className = 'node ' + (any?'on':'');
 }
 
-function renderSteps(){
-  var el = document.getElementById('steps'); el.innerHTML='';
-  PASOS.forEach(function(p,i){
-    var b=document.createElement('button');
-    var isOn = i===stepIdx, isDone = !!done[eye+':'+p.k];
-    b.className='step'+(isOn?' on':'')+(isDone?' done':'');
-    b.setAttribute('role','tab'); b.setAttribute('aria-selected', isOn?'true':'false'); b.tabIndex = isOn?0:-1;
-    b.innerHTML=(i+1)+' '+p.t+(isDone?'<span class="sr-only"> (completado)</span>':'');
-    b.onclick=function(){ stepIdx=i; renderSteps(); showStored(); };
-    el.appendChild(b);
-  });
-  document.getElementById('stepDesc').textContent = PASOS[stepIdx].d;
+function setClock(e){
+  clockEye=e;
+  document.getElementById('swR').classList.toggle('on',e==='derecho'); document.getElementById('swR').setAttribute('aria-pressed',e==='derecho');
+  document.getElementById('swL').classList.toggle('on',e==='izquierdo'); document.getElementById('swL').setAttribute('aria-pressed',e==='izquierdo');
+  drawClock();
 }
-function setEye(e){
-  eye=e;
-  var r=e==='derecho';
-  document.getElementById('tabR').classList.toggle('on',r); document.getElementById('tabR').setAttribute('aria-selected',r?'true':'false'); document.getElementById('tabR').tabIndex=r?0:-1;
-  document.getElementById('tabL').classList.toggle('on',!r); document.getElementById('tabL').setAttribute('aria-selected',!r?'true':'false'); document.getElementById('tabL').tabIndex=!r?0:-1;
-  renderSteps(); drawClock(); showStored(); syncRun();
-}
-function showStored(){
-  var key=eye+':'+PASOS[stepIdx].k;
-  var out=document.getElementById('out');
-  if(reports[key]){ out.innerHTML=MD(reports[key]); toggleExtra(true); }
-  else { out.innerHTML='<span style="color:var(--holo-text-muted)">Pulsa «Leer este paso» para la lectura de '+PASOS[stepIdx].t.toLowerCase()+' del iris '+eye+'.</span>'; toggleExtra(false); }
-  document.querySelector('.clock').style.outline = (PASOS[stepIdx].k==='zonas') ? '2px solid var(--holo-violet-light)' : 'none';
-  fxSwap(out);
-}
-function fxSwap(el){ if(!el) return; el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap'); }
-function toggleExtra(show){
-  document.getElementById('btnCopy').classList.toggle('hidden',!show);
-  document.getElementById('btnPrint').classList.toggle('hidden',!show);
-}
-function nextStep(){ if(stepIdx<PASOS.length-1){stepIdx++;renderSteps();showStored();document.getElementById('btnNext').classList.remove('pulse');} }
-
 function drawClock(){
-  var svg=document.getElementById('clockSvg'); var cx=60,cy=60,R=48;
+  var svg=document.getElementById('clockSvg'),cx=60,cy=60,R=48;
   var s='<circle class="ring" cx="60" cy="60" r="49"/><circle class="hub" cx="60" cy="60" r="15"/>';
   for(var h=1;h<=12;h++){
-    var a=(h/12)*2*Math.PI - Math.PI/2; var maj=(h%3===0);
-    var r1=maj?R-9:R-6, r2=R-2;
+    var a=(h/12)*2*Math.PI-Math.PI/2, maj=(h%3===0), r1=maj?R-9:R-6, r2=R-2;
     s+='<line class="tick'+(maj?' tickMaj':'')+'" x1="'+(cx+Math.cos(a)*r1).toFixed(1)+'" y1="'+(cy+Math.sin(a)*r1).toFixed(1)+'" x2="'+(cx+Math.cos(a)*r2).toFixed(1)+'" y2="'+(cy+Math.sin(a)*r2).toFixed(1)+'"/>';
-    var x=cx+Math.cos(a)*(R-16), y=cy+Math.sin(a)*(R-16)+3.3;
+    var x=cx+Math.cos(a)*(R-16),y=cy+Math.sin(a)*(R-16)+3.3;
     s+='<text class="num" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="9" text-anchor="middle">'+h+'</text>';
   }
-  s+='<text class="eyeTag" x="60" y="63.5" font-size="6.5" text-anchor="middle">'+(eye==='derecho'?'DER':'IZQ')+'</text>';
-  svg.innerHTML=s;
-  svg.classList.remove('clock-in'); void svg.offsetWidth; svg.classList.add('clock-in');
-  var leg=CLOCK[eye].map(function(p){ return p[1] ? '<b>'+p[0]+'h</b> '+p[1] : ''; }).filter(Boolean).join(' · ');
+  s+='<text class="eyeTag" x="60" y="63.5" font-size="6.5" text-anchor="middle">'+(clockEye==='derecho'?'DER':'IZQ')+'</text>';
+  svg.innerHTML=s; svg.classList.remove('in'); void svg.offsetWidth; svg.classList.add('in');
+  var leg=CLOCK[clockEye].map(function(p){return p[1]?'<b>'+p[0]+'h</b> '+p[1]:'';}).filter(Boolean).join(' · ');
   document.getElementById('clockLeg').innerHTML=leg;
 }
 
-function runCurrent(){
-  if(_busy) return;
-  var paso=PASOS[stepIdx].k;
-  var warn=document.getElementById('warn'); warn.classList.add('hidden');
-  if(!imgs[eye]){ warn.textContent='Sube primero la foto del iris '+eye+'.'; warn.classList.remove('hidden'); announce(warn.textContent); return; }
-  _busy=true;
-  var out=document.getElementById('out'); out.innerHTML=''; out.classList.add('streaming'); out.setAttribute('aria-busy','true');
-  var sb=document.getElementById('statusbar'); sb.classList.remove('hidden');
-  document.getElementById('statusmsg').textContent='Leyendo '+PASOS[stepIdx].t.toLowerCase()+' del iris '+eye+'...';
-  document.getElementById('btnRun').disabled=true;
-  var raw='';
-  fetch('/therapeutic/iris/stream',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'text/event-stream'},
-    body:JSON.stringify({ image:imgs[eye], ojo:eye, paso:paso, nota:(document.getElementById('nota').value||'') })
-  }).then(function(res){
-    if(!res.ok) throw new Error('Error '+res.status);
-    var reader=res.body.getReader(), dec=new TextDecoder(), buf='';
-    function pump(){
-      return reader.read().then(function(r){
-        if(r.done){ finish(); return; }
-        buf+=dec.decode(r.value,{stream:true});
-        var lines=buf.split('\n'); buf=lines.pop();
-        lines.forEach(function(line){
-          if(line.indexOf('data: ')!==0) return;
-          var d=line.slice(6);
-          if(d.trim()==='[DONE]'){ finish(); return; }
-          try{ var o=JSON.parse(d); if(o.text){ raw+=o.text; out.innerHTML=MD(raw); if(isEmbed) postH(); } }catch(e){}
-        });
-        return pump();
-      });
-    }
-    function finish(){
-      sb.classList.add('hidden'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
-      document.getElementById('btnRun').disabled=false; _busy=false;
-      if(raw){
-        reports[eye+':'+paso]=raw; done[eye+':'+paso]=true; toggleExtra(true); renderSteps();
-        announce('Lectura de '+PASOS[stepIdx].t+' lista.');
-        try{ out.focus({preventScroll:true}); }catch(e){ out.focus(); }
-        if(stepIdx < PASOS.length-1){ document.getElementById('btnNext').classList.add('pulse'); }
-        var otro = eye==='derecho'?'izquierdo':'derecho';
-        var leidoOtro = Object.keys(reports).some(function(k){return k.indexOf(otro+':')===0;});
-        document.getElementById('bothEyes').classList.toggle('hidden', leidoOtro);
-      }
-      if(isEmbed) setTimeout(postH,400);
-    }
-    return pump();
-  }).catch(function(e){
-    sb.classList.add('hidden'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
-    document.getElementById('btnRun').disabled=false; _busy=false;
-    var prev = reports[eye+':'+paso];
-    out.innerHTML =
-      '<div style="color:var(--holo-coral);font-weight:600;margin-bottom:6px">No se pudo completar la lectura.</div>'+
-      '<div style="color:var(--holo-text-muted);font-size:.85rem">Suele ser una conexión interrumpida o una foto demasiado pesada. Revisa que la imagen se vea nítida y vuelve a pulsar «Leer este paso».</div>'+
-      (prev ? '<hr style="border:none;border-top:1px solid var(--holo-border);margin:12px 0"><div style="font-size:.8rem;color:var(--holo-text-muted);margin-bottom:6px">Lectura anterior de este paso:</div>'+MD(prev) : '');
-    announce('No se pudo completar la lectura. Vuelve a intentarlo.');
-  });
-}
-
-function informeTexto(){
-  var parts=[]; ['derecho','izquierdo'].forEach(function(e){ PASOS.forEach(function(p){ var k=e+':'+p.k; if(reports[k]) parts.push('## Iris '+e+' — '+p.t+'\n\n'+reports[k]); }); });
-  return '# Diagnóstico del iris\n\n'+parts.join('\n\n---\n\n')+'\n\n_Lectura iridológica de terreno con fines educativos. No es un diagnóstico médico ni sustituye la valoración de un profesional de la salud._';
-}
-function copyOut(){
-  navigator.clipboard.writeText(informeTexto()).then(function(){
-    var b=document.getElementById('btnCopy'); var t=b.textContent; b.classList.add('ok'); b.textContent='✓ Copiado';
-    announce('Informe copiado al portapapeles.');
-    setTimeout(function(){b.textContent=t;b.classList.remove('ok');},1500);
-  }).catch(function(){
-    var b=document.getElementById('btnCopy'); var t=b.textContent; b.textContent='⚠ No se pudo copiar';
-    setTimeout(function(){b.textContent=t;},2000);
-  });
-}
-function printReport(){
-  var out=document.getElementById('out'); var keep=out.innerHTML;
-  out.innerHTML=MD(informeTexto().replace(/^# .*\n\n/,''));
-  window.print();
-  setTimeout(function(){ out.innerHTML=keep; }, 300);
-}
 function postH(){ try{ window.parent.postMessage({type:'iframeHeight',height:document.body.scrollHeight},'*'); }catch(e){} }
 
-// Navegación por flechas en tabs y pasos
-function arrowNav(container, selector, onPick){
-  container.addEventListener('keydown', function(ev){
-    if(ev.key!=='ArrowRight' && ev.key!=='ArrowLeft') return;
-    var btns=[].slice.call(container.querySelectorAll(selector)).filter(function(b){return !b.disabled;});
-    var cur=btns.indexOf(document.activeElement); if(cur<0) return;
-    ev.preventDefault();
-    var nx=ev.key==='ArrowRight'? (cur+1)%btns.length : (cur-1+btns.length)%btns.length;
-    btns[nx].focus(); onPick(btns[nx]);
+// Lee un ojo (completo) y hace stream hacia #out con un prefijo acumulado.
+function readEye(ojo, prefix){
+  return new Promise(function(resolve,reject){
+    var out=document.getElementById('out'), raw='';
+    fetch('/therapeutic/iris/stream',{
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'text/event-stream'},
+      body:JSON.stringify({ image:imgs[ojo], ojo:ojo, paso:'completo', nota:(document.getElementById('nota').value||'') })
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      var reader=res.body.getReader(), dec=new TextDecoder(), buf='';
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){ resolve(raw); return; }
+          buf+=dec.decode(r.value,{stream:true});
+          var lines=buf.split('\n'); buf=lines.pop();
+          lines.forEach(function(line){
+            if(line.indexOf('data: ')!==0) return;
+            var d=line.slice(6);
+            if(d.trim()==='[DONE]'){ resolve(raw); return; }
+            try{ var o=JSON.parse(d); if(o.text){ raw+=o.text; out.innerHTML=MD(prefix+raw); if(isEmbed) postH(); } }catch(e){}
+          });
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(reject);
   });
 }
-arrowNav(document.querySelector('.tabs'),'.tab',function(b){ b.click(); });
-arrowNav(document.getElementById('steps'),'.step',function(b){ b.click(); });
 
-markTabs(); setEye('derecho');
+function runAll(){
+  if(busy) return;
+  var warn=document.getElementById('warn'); warn.className='warn';
+  var ojos=[]; if(imgs.derecho) ojos.push('derecho'); if(imgs.izquierdo) ojos.push('izquierdo');
+  if(!ojos.length){ warn.textContent='Sube primero la foto de al menos un iris.'; warn.className='warn on'; announce(warn.textContent); return; }
+
+  busy=true; updateState();
+  var out=document.getElementById('out'); out.innerHTML=''; out.classList.add('streaming'); out.setAttribute('aria-busy','true');
+  var sb=document.getElementById('statusbar'); sb.classList.add('on');
+  document.getElementById('statusmsg').textContent = ojos.length>1 ? 'Leyendo ambos iris y preparando el informe...' : 'Leyendo el iris '+ojos[0]+'...';
+  document.getElementById('btnCopy').style.display='none'; document.getElementById('btnPrint').style.display='none';
+  document.getElementById('rn3').className='node on';
+
+  fullReport='';
+  function step(i){
+    if(i>=ojos.length){ finish(); return; }
+    var ojo=ojos[i];
+    var prefix = i===0 ? '' : (fullReport + '\n\n---\n\n');
+    if(ojos.length>1){ prefix += '# Iris '+ojo+'\n\n'; }
+    readEye(ojo, prefix).then(function(raw){
+      fullReport = prefix + raw;
+      step(i+1);
+    }).catch(function(e){ fail(e, i); });
+  }
+  function finish(){
+    var out=document.getElementById('out'), sb=document.getElementById('statusbar');
+    sb.classList.remove('on'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
+    busy=false; updateState();
+    if(fullReport){
+      out.innerHTML=MD(fullReport); out.classList.add('fade');
+      document.getElementById('btnCopy').style.display=''; document.getElementById('btnPrint').style.display='';
+      announce('Informe completo listo.');
+      try{ out.focus({preventScroll:true}); }catch(e){ try{out.focus();}catch(_){} }
+    }
+    if(isEmbed) setTimeout(postH,400);
+  }
+  function fail(e, i){
+    var out=document.getElementById('out'), sb=document.getElementById('statusbar');
+    sb.classList.remove('on'); out.classList.remove('streaming'); out.setAttribute('aria-busy','false');
+    busy=false; updateState();
+    out.innerHTML =
+      (fullReport ? MD(fullReport) + '<hr>' : '') +
+      '<div style="color:var(--coral);font-weight:700;margin-bottom:6px">No se pudo completar la lectura.</div>'+
+      '<div style="color:var(--muted);font-size:.88rem">Suele ser una conexión interrumpida o una foto muy pesada. Revisa que se vea nítida y vuelve a pulsar «Leer el iris completo».</div>';
+    announce('No se pudo completar la lectura. Vuelve a intentarlo.');
+    if(isEmbed) setTimeout(postH,400);
+  }
+  step(0);
+}
+
+function copyOut(){
+  var txt = fullReport + '\n\n_Lectura iridológica de terreno con fines educativos. No es un diagnóstico médico ni sustituye la valoración de un profesional de la salud._';
+  navigator.clipboard.writeText(txt).then(function(){
+    var b=document.getElementById('btnCopy'),t=b.textContent; b.classList.add('ok'); b.textContent='✓ Copiado';
+    announce('Informe copiado.'); setTimeout(function(){b.textContent=t;b.classList.remove('ok');},1500);
+  }).catch(function(){ var b=document.getElementById('btnCopy'),t=b.textContent; b.textContent='⚠ No se pudo copiar'; setTimeout(function(){b.textContent=t;},2000); });
+}
+function printReport(){
+  var out=document.getElementById('out'), keep=out.innerHTML;
+  out.innerHTML=MD(fullReport); window.print();
+  setTimeout(function(){ out.innerHTML=keep; },300);
+}
+
+setClock('derecho'); updateState();
 </script>
 </body></html>
