@@ -577,8 +577,10 @@ function printReport(){
   var report=MD(fullReport);
   var foot=(therapist? therapist+' · ':'')+'Diagnóstico del Iris · HoloHub · Holoacademia';
   var css =
+    ':root{color-scheme:light}'+
     '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
     '@page{margin:14mm 13mm 16mm}'+
+    'html,body{background:#ffffff}'+
     "body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:#1E1B2E;margin:0;line-height:1.55;font-size:11pt}"+
     '.pd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #5B21B6;padding-bottom:8px;margin-bottom:14px}'+
     '.pd-logo-img{height:34px;width:auto;display:block}'+
@@ -611,7 +613,7 @@ function printReport(){
   // del primer cierre de body (que estaria dentro de este JS) y rompe la pagina.
   var T=function(t){ return '<'+t+'>'; };
   var html =
-    T('!DOCTYPE html')+T('html lang="es"')+T('head')+T('meta charset="utf-8"')+T('title')+'Diagnóstico del Iris'+T('/title')+
+    T('!DOCTYPE html')+T('html lang="es"')+T('head')+T('meta charset="utf-8"')+T('meta name="color-scheme" content="light"')+T('title')+'Diagnóstico del Iris'+T('/title')+
     T('link rel="preconnect" href="https://fonts.gstatic.com" crossorigin')+
     T('link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"')+
     T('style')+css+T('/style')+T('/head')+T('body')+
