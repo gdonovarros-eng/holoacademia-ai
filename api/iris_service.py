@@ -215,7 +215,7 @@ def stream_iris(
         stream = client.chat.completions.create(
             model=iris_model,
             messages=messages,
-            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "3000")),
+            max_tokens=int(os.getenv("IRIS_MAX_TOKENS", "2000")),
             temperature=0.3,
             stream=True,
             timeout=float(os.getenv("IRIS_TIMEOUT_SECONDS", "120")),
@@ -229,9 +229,20 @@ def stream_iris(
         if not got:
             yield f"data: {json.dumps({'text': '⚠️ El motor no devolvió lectura. Intenta con otra foto.'})}\n\n"
     except Exception as exc:
-        _detalle = re.sub(r"(sk-[A-Za-z0-9_\-]+|Bearer\s+[A-Za-z0-9._\-]+)", "***", str(exc)[:300])
+        _raw = str(exc)
+        _detalle = re.sub(r"(sk-[A-Za-z0-9_\-]+|Bearer\s+[A-Za-z0-9._\-]+)", "***", _raw[:300])
         logger.error("Error en stream_iris: %s: %s", type(exc).__name__, _detalle)
-        _msg = "\n\n⚠️ El motor falló al leer el iris.\n\nDetalle técnico: " + type(exc).__name__ + " · " + _detalle
+        if "402" in _raw or "weight_exceeds_budget" in _raw or "credit" in _raw.lower():
+            _msg = (
+                "\n\n⚠️ El motor de IA se quedó sin créditos y no pudo completar la lectura. "
+                "Avisa al administrador para que recargue el servicio; en cuanto haya saldo, "
+                "vuelve a intentarlo."
+            )
+        else:
+            _msg = (
+                "\n\n⚠️ El motor falló al leer el iris. Suele ser una conexión interrumpida o "
+                "una foto muy pesada; revisa que se vea nítida y vuelve a intentarlo."
+            )
         _err = json.dumps({"text": _msg}, ensure_ascii=False)
         yield f"data: {_err}\n\n"
     yield "data: [DONE]\n\n"
