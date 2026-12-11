@@ -319,7 +319,7 @@
 var isEmbed = (window.parent && window.parent !== window);
 // Versión de esta página. El servidor expone la vigente en /iris-version; si la
 // copia que cargó (caché del CDN) está vieja, se recarga sola para traer la última.
-var BUILD='2026-12-11-4';
+var BUILD='2026-12-11-5';
 try{ console.log('Diagnóstico del Iris · build', BUILD); }catch(e){}
 (function(){
   try{
@@ -343,7 +343,7 @@ try{ console.log('Diagnóstico del Iris · build', BUILD); }catch(e){}
 try{
   document.addEventListener('DOMContentLoaded', function(){
     var s=document.createElement('div'); s.textContent='v'+BUILD;
-    s.style.cssText='position:fixed;right:7px;bottom:5px;font:600 10px/1 system-ui,sans-serif;color:rgba(130,130,150,.45);z-index:50;pointer-events:none';
+    s.style.cssText='position:fixed;right:8px;bottom:6px;font:700 11px/1.4 system-ui,sans-serif;color:#fff;background:rgba(91,33,182,.82);padding:3px 8px;border-radius:999px;z-index:2147483000;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.28)';
     document.body.appendChild(s);
   });
 }catch(e){}
