@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import secrets
 import hmac
 import hashlib
@@ -509,6 +510,25 @@ async def warm_caches() -> None:
 async def health() -> dict:
     """Health check ligero — solo confirma que el proceso está vivo."""
     return {"ok": True, "status": "up"}
+
+
+@app.get("/iris-version", include_in_schema=False)
+async def iris_version() -> JSONResponse:
+    """Versión vigente del iris (lee el BUILD del propio iris.html). La página la
+    consulta al abrir; si la copia cargada (p. ej. desde la caché del CDN) trae un
+    BUILD distinto, se recarga sola para traer la última. No se cachea."""
+    v = ""
+    try:
+        txt = (THERAPY_STATIC_DIR / "iris.html").read_text(encoding="utf-8")
+        m = re.search(r"var BUILD='([^']+)'", txt)
+        if m:
+            v = m.group(1)
+    except Exception:
+        v = ""
+    return JSONResponse(
+        {"v": v},
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache"},
+    )
 
 
 @app.get("/health/embed", include_in_schema=False)

@@ -317,6 +317,36 @@
 </div>
 <script>
 var isEmbed = (window.parent && window.parent !== window);
+// Versión de esta página. El servidor expone la vigente en /iris-version; si la
+// copia que cargó (caché del CDN) está vieja, se recarga sola para traer la última.
+var BUILD='2026-12-11-4';
+try{ console.log('Diagnóstico del Iris · build', BUILD); }catch(e){}
+(function(){
+  try{
+    fetch('/iris-version',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      var v = j && j.v;
+      if(!v || v===BUILD) return;                      // ya es la última
+      var key='irisReloaded_'+v;
+      if(sessionStorage.getItem(key)){                 // ya recargué y sigue vieja: no buclear
+        var w=document.getElementById('warn');
+        if(w){ w.textContent='Hay una versión nueva del diagnóstico. Recarga con Cmd/Ctrl+Shift+R.'; w.className='warn on'; }
+        return;
+      }
+      sessionStorage.setItem(key,'1');
+      var u=location.href.split('#')[0];
+      u += (u.indexOf('?')>=0?'&':'?') + 'cb=' + encodeURIComponent(v);  // burla la caché del CDN
+      location.replace(u);
+    }).catch(function(){});
+  }catch(e){}
+})();
+// Sello de versión discreto (esquina), para saber de un vistazo qué versión cargó.
+try{
+  document.addEventListener('DOMContentLoaded', function(){
+    var s=document.createElement('div'); s.textContent='v'+BUILD;
+    s.style.cssText='position:fixed;right:7px;bottom:5px;font:600 10px/1 system-ui,sans-serif;color:rgba(130,130,150,.45);z-index:50;pointer-events:none';
+    document.body.appendChild(s);
+  });
+}catch(e){}
 var imgs = { derecho:null, izquierdo:null };
 var clockEye = 'derecho';
 var fullReport = '';
