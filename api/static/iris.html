@@ -176,25 +176,22 @@
   .imaps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:0 0 16px;padding:16px;
     background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md)}
   .im-fig{margin:0;text-align:center;width:250px;max-width:100%}
-  .im-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#05100f;
-    border:1px solid rgba(94,234,212,.25);box-shadow:var(--sh-md)}
+  .im-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#0b0f14;
+    border:1px solid rgba(243,217,150,.22);box-shadow:var(--sh-md)}
   .im-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .im-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    box-shadow:inset 0 0 42px rgba(0,0,0,.6);background:radial-gradient(circle at 50% 42%,transparent 55%,rgba(2,18,16,.4))}
-  .im-grid{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 0 .7px rgba(94,234,212,.55))}
+    box-shadow:inset 0 0 46px rgba(0,0,0,.72)}
+  .im-grid{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 0 .6px rgba(8,11,16,.6))}
   .im-cap{font-size:.76rem;color:var(--muted);margin-top:9px;line-height:1.5}
   .im-cap b{color:var(--v700);text-transform:capitalize}
-  .im-grid .io-zone{fill:none;stroke:rgba(94,234,212,.28);stroke-width:.45}
-  .im-grid .io-zone0{stroke:rgba(94,234,212,.5);stroke-width:.6}
-  .im-grid .io-pupil{fill:none;stroke:rgba(126,231,224,.85);stroke-width:.7}
-  .im-grid .io-tick{stroke:rgba(190,255,250,.45);stroke-width:.3}
-  .im-grid .io-tickM{stroke:rgba(94,234,212,.9);stroke-width:.55}
-  .im-grid .io-spoke{stroke:rgba(94,234,212,.2);stroke-width:.35}
-  .im-grid .io-num{fill:#D6FBF5;font-weight:700;paint-order:stroke;stroke:rgba(2,22,20,.65);stroke-width:1}
-  .im-grid .io-reticle{fill:none;stroke:rgba(126,231,224,.8);stroke-width:.4}
-  .im-grid .io-cross{stroke:rgba(126,231,224,.75);stroke-width:.4}
-  .im-grid .io-bracket{fill:none;stroke:rgba(94,234,212,.85);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
-  .im-grid .io-chip{fill:rgba(214,251,245,.92);font-weight:700;letter-spacing:.14em;paint-order:stroke;stroke:rgba(2,22,20,.55);stroke-width:.8}
+  .im-grid .io-band{fill:none;stroke:rgba(10,14,20,.5);stroke-width:16}
+  .im-grid .io-zone{fill:none;stroke:rgba(235,205,140,.22);stroke-width:.4}
+  .im-grid .io-zone0{stroke:rgba(243,217,150,.72);stroke-width:.7}
+  .im-grid .io-pupil{fill:none;stroke:rgba(245,236,206,.8);stroke-width:.55}
+  .im-grid .io-tickM{stroke:rgba(243,217,150,.85);stroke-width:.5}
+  .im-grid .io-spoke{stroke:rgba(235,205,140,.2);stroke-width:.3}
+  .im-grid .io-lbl{fill:#F5E9C8;font-weight:700;letter-spacing:.02em;paint-order:stroke;stroke:rgba(8,11,16,.9);stroke-width:1}
+  .im-grid .io-ctr{fill:#F5E9C8;font-weight:700;letter-spacing:.04em;paint-order:stroke;stroke:rgba(8,11,16,.85);stroke-width:.9}
 
   .btn:focus-visible,textarea:focus-visible,.eye button:focus-visible,.eyeswitch button:focus-visible,.out:focus-visible,.chg:focus-visible{outline:3px solid var(--v600);outline-offset:2px}
 
@@ -432,37 +429,46 @@ function buildClockInner(eye){
 function legFor(eye){
   return CLOCK[eye].map(function(p){return p[1]?'<b>'+p[0]+'h</b> '+p[1]:'';}).filter(Boolean).join(' · ');
 }
-// Rejilla iridológica estilo HUD médico para superponer sobre la foto (viewBox 100x100, centrada).
-function irisOverlaySVG(eye){
-  var cx=50,cy=50,s='';
-  // Bandas de zonas concéntricas (pupilar, corona autónoma, ciliares)
-  var zones=[47,38,29,21];
-  for(var z=0;z<zones.length;z++){ s+='<circle class="io-zone'+(z===0?' io-zone0':'')+'" cx="50" cy="50" r="'+zones[z]+'"/>'; }
-  s+='<circle class="io-pupil" cx="50" cy="50" r="14.5"/>';
-  // Dial exterior de marcas finas (60)
-  for(var t=0;t<60;t++){
-    var ta=(t/60)*2*Math.PI-Math.PI/2, maj=(t%5===0), r1=maj?44.2:45.8, r2=48.4;
-    s+='<line class="io-tick'+(maj?' io-tickM':'')+'" x1="'+(cx+Math.cos(ta)*r1).toFixed(2)+'" y1="'+(cy+Math.sin(ta)*r1).toFixed(2)+'" x2="'+(cx+Math.cos(ta)*r2).toFixed(2)+'" y2="'+(cy+Math.sin(ta)*r2).toFixed(2)+'"/>';
-  }
-  // 12 sectores + números de hora
+// Nombre corto de órgano para la etiqueta de la banda (toma el término principal).
+function shortOrgan(name){ return (name||'').split(' · ')[0].split('/')[0].trim(); }
+function organMap(eye){
+  var m={}, c=CLOCK[eye]||[];
+  for(var i=0;i<c.length;i++){ m[parseInt(c[i][0],10)] = shortOrgan(c[i][1]); }
+  return m;
+}
+// SVG completo del mapa: foto recortada al círculo del iris + banda de órganos +
+// anillos concéntricos sutiles + centro gastrointestinal. uid = id único del clip.
+function irisDiscSVG(eye, photo, uid){
+  var cx=50, cy=50, Rd=32, Rp=11, Rlbl=39.5, s='';
+  s+='<defs><clipPath id="'+uid+'"><circle cx="50" cy="50" r="'+Rd+'"/></clipPath></defs>';
+  // Foto real recortada al disco del iris (se adapta tipo "cover").
+  s+='<image href="'+photo+'" x="18" y="18" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+uid+')"/>';
+  // Banda oscura exterior para asentar las etiquetas.
+  s+='<circle class="io-band" cx="50" cy="50" r="40"/>';
+  // Anillos concéntricos (borde del iris + zonas internas) y pupila.
+  var rings=[Rd,28,22.5,16.5];
+  for(var z=0;z<rings.length;z++){ s+='<circle class="io-zone'+(z===0?' io-zone0':'')+'" cx="50" cy="50" r="'+rings[z]+'"/>'; }
+  s+='<circle class="io-pupil" cx="50" cy="50" r="'+Rp+'"/>';
+  // Radios de sector (de la pupila al borde) + marca en el borde, por cada hora.
   for(var h=1;h<=12;h++){
     var a=(h/12)*2*Math.PI-Math.PI/2;
-    s+='<line class="io-spoke" x1="'+(cx+Math.cos(a)*14.5).toFixed(2)+'" y1="'+(cy+Math.sin(a)*14.5).toFixed(2)+'" x2="'+(cx+Math.cos(a)*47).toFixed(2)+'" y2="'+(cy+Math.sin(a)*47).toFixed(2)+'"/>';
-    var nx=cx+Math.cos(a)*41, ny=cy+Math.sin(a)*41+1.7;
-    s+='<text class="io-num" x="'+nx.toFixed(2)+'" y="'+ny.toFixed(2)+'" font-size="4.3" text-anchor="middle">'+h+'</text>';
+    s+='<line class="io-spoke" x1="'+(cx+Math.cos(a)*Rp).toFixed(2)+'" y1="'+(cy+Math.sin(a)*Rp).toFixed(2)+'" x2="'+(cx+Math.cos(a)*Rd).toFixed(2)+'" y2="'+(cy+Math.sin(a)*Rd).toFixed(2)+'"/>';
+    s+='<line class="io-tickM" x1="'+(cx+Math.cos(a)*Rd).toFixed(2)+'" y1="'+(cy+Math.sin(a)*Rd).toFixed(2)+'" x2="'+(cx+Math.cos(a)*(Rd+2.2)).toFixed(2)+'" y2="'+(cy+Math.sin(a)*(Rd+2.2)).toFixed(2)+'"/>';
   }
-  // Retícula central
-  s+='<circle class="io-reticle" cx="50" cy="50" r="2.6"/>';
-  s+='<line class="io-cross" x1="50" y1="46" x2="50" y2="54"/><line class="io-cross" x1="46" y1="50" x2="54" y2="50"/>';
-  // Esquinas HUD
-  var L=8, C=[[6,6,1,1],[94,6,-1,1],[94,94,-1,-1],[6,94,1,-1]];
-  for(var b=0;b<C.length;b++){ var x=C[b][0],y=C[b][1],dx=C[b][2],dy=C[b][3];
-    s+='<path class="io-bracket" d="M '+x+' '+(y+dy*L)+' L '+x+' '+y+' L '+(x+dx*L)+' '+y+'"/>'; }
-  // Etiqueta
-  s+='<text class="io-chip" x="7" y="90.5" font-size="3.5">IRIS '+(eye==='derecho'?'DER':'IZQ')+' · IRIDOLOGÍA</text>';
+  // Nombres de órganos del mapa del curso, girados para seguir el círculo y legibles.
+  var names=organMap(eye);
+  for(var k=1;k<=12;k++){
+    var nm=names[k]; if(!nm) continue;
+    var a2=(k/12)*2*Math.PI-Math.PI/2, deg=a2*180/Math.PI, rot=(deg+90)%360; if(rot>90&&rot<=270){ rot-=180; }
+    var lx=cx+Math.cos(a2)*Rlbl, ly=cy+Math.sin(a2)*Rlbl;
+    s+='<text class="io-lbl" x="'+lx.toFixed(2)+'" y="'+ly.toFixed(2)+'" font-size="3.1" text-anchor="middle" dominant-baseline="central" transform="rotate('+rot.toFixed(1)+' '+lx.toFixed(2)+' '+ly.toFixed(2)+')">'+nm+'</text>';
+  }
+  // Centro: zona gastrointestinal (estómago/intestino).
+  s+='<text class="io-ctr" x="50" y="48.4" font-size="2.9" text-anchor="middle">Estómago</text>';
+  s+='<text class="io-ctr" x="50" y="52.3" font-size="2.9" text-anchor="middle">Intestino</text>';
   return s;
 }
-// Mapa de UN ojo: foto real + rejilla encima. pfx = 'im' (pantalla) o 'pm' (impresión).
+// Mapa de UN ojo: foto recortada al iris + mapa de órganos. pfx='im' (pantalla) o 'pm' (impresión).
 function irisMapHTML(eye, pfx){
   pfx = pfx || 'im';
   var photo = imgs[eye];
@@ -472,8 +478,7 @@ function irisMapHTML(eye, pfx){
   }
   return '<figure class="'+pfx+'-fig">'+
     '<div class="'+pfx+'-stage">'+
-      '<img class="'+pfx+'-photo" src="'+photo+'" alt="Iris '+eye+'">'+
-      '<svg class="'+pfx+'-grid" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+irisOverlaySVG(eye)+'</svg>'+
+      '<svg class="'+pfx+'-grid" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+irisDiscSVG(eye, photo, pfx+'-'+eye)+'</svg>'+
     '</div>'+cap+'</figure>';
 }
 function mapsHolderHTML(){
@@ -614,20 +619,16 @@ function printReport(){
     '.pd-title{font-size:19pt;color:#2E1065;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}'+
     '.pd-maps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}'+
     '.pm-fig{margin:0;text-align:center;width:210px}'+
-    '.pm-stage{position:relative;width:210px;height:210px;margin:0 auto;border-radius:10px;overflow:hidden;background:#05100f;border:1px solid rgba(94,234,212,.3)}'+
-    '.pm-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}'+
+    '.pm-stage{position:relative;width:210px;height:210px;margin:0 auto;border-radius:10px;overflow:hidden;background:#0b0f14;border:1px solid rgba(243,217,150,.3)}'+
     '.pm-grid{position:absolute;inset:0;width:100%;height:100%}'+
-    '.pm-grid .io-zone{fill:none;stroke:rgba(45,200,186,.55);stroke-width:.45}'+
-    '.pm-grid .io-zone0{stroke:rgba(45,210,196,.75);stroke-width:.6}'+
-    '.pm-grid .io-pupil{fill:none;stroke:rgba(90,220,210,.9);stroke-width:.7}'+
-    '.pm-grid .io-tick{stroke:rgba(150,235,228,.6);stroke-width:.3}'+
-    '.pm-grid .io-tickM{stroke:rgba(45,200,186,.95);stroke-width:.55}'+
-    '.pm-grid .io-spoke{stroke:rgba(45,200,186,.35);stroke-width:.35}'+
-    '.pm-grid .io-num{fill:#CFFBF5;font-weight:700;paint-order:stroke;stroke:rgba(2,22,20,.7);stroke-width:1}'+
-    '.pm-grid .io-reticle{fill:none;stroke:rgba(90,220,210,.85);stroke-width:.4}'+
-    '.pm-grid .io-cross{stroke:rgba(90,220,210,.8);stroke-width:.4}'+
-    '.pm-grid .io-bracket{fill:none;stroke:rgba(45,200,186,.9);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}'+
-    '.pm-grid .io-chip{fill:rgba(207,251,245,.95);font-weight:700;letter-spacing:.14em;paint-order:stroke;stroke:rgba(2,22,20,.6);stroke-width:.8}'+
+    '.pm-grid .io-band{fill:none;stroke:rgba(10,14,20,.5);stroke-width:16}'+
+    '.pm-grid .io-zone{fill:none;stroke:rgba(235,205,140,.3);stroke-width:.4}'+
+    '.pm-grid .io-zone0{stroke:rgba(243,217,150,.8);stroke-width:.7}'+
+    '.pm-grid .io-pupil{fill:none;stroke:rgba(245,236,206,.85);stroke-width:.55}'+
+    '.pm-grid .io-tickM{stroke:rgba(243,217,150,.9);stroke-width:.5}'+
+    '.pm-grid .io-spoke{stroke:rgba(235,205,140,.3);stroke-width:.3}'+
+    '.pm-grid .io-lbl{fill:#F5E9C8;font-weight:700;letter-spacing:.02em;paint-order:stroke;stroke:rgba(8,11,16,.92);stroke-width:1}'+
+    '.pm-grid .io-ctr{fill:#F5E9C8;font-weight:700;letter-spacing:.04em;paint-order:stroke;stroke:rgba(8,11,16,.88);stroke-width:.9}'+
     '.pm-cap{font-size:8pt;color:#444;margin-top:5px;line-height:1.4}'+
     '.pm-cap b{color:#5B21B6;text-transform:capitalize}'+
     '.pd-report h1{font-size:13pt;color:#2E1065} .pd-report h2{font-size:12pt;color:#5B21B6;border-bottom:1px solid #ddd;padding-bottom:3px}'+
