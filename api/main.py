@@ -306,7 +306,7 @@ _SESSION_COOKIE = "holo_sess"
 _SESSION_MAX_AGE = 60 * 60 * 24 * 7   # 7 días
 _LOGIN_REDIRECT  = os.getenv("LOGIN_URL", "https://www.holoacademia.com/asistenteia")
 
-_PROTECTED_PATHS = {"/", "/intake", "/terapeuta", "/alumno", "/biodescodificacion", "/biomagnetismo", "/constelaciones", "/pares", "/tablas", "/rastreo", "/astro", "/astro-home", "/sinastria", "/transitos", "/progresiones", "/salud", "/numerologia", "/tarot", "/herbolaria", "/horoscopo", "/holograma", "/eft-pro", "/creencias", "/emociones-atrapadas", "/guia-clinica"}
+_PROTECTED_PATHS = {"/", "/intake", "/terapeuta", "/alumno", "/biodescodificacion", "/biomagnetismo", "/constelaciones", "/pares", "/tablas", "/rastreo", "/astro", "/astro-home", "/sinastria", "/transitos", "/progresiones", "/salud", "/numerologia", "/tarot", "/herbolaria", "/horoscopo", "/holograma", "/eft-pro", "/creencias", "/emociones-atrapadas", "/guia-clinica", "/iris"}
 
 # Páginas con versión inglesa nativa. ruta -> (archivo, permite_iframe).
 # El servidor sirve el "<x>.en.html" cuando llega lang=en y el archivo existe;
@@ -761,6 +761,11 @@ async def get_thumbnail(thumb_filename: str):
 @app.get("/rastreo", include_in_schema=False)
 async def rastreo_app() -> FileResponse:
     return FileResponse(THERAPY_STATIC_DIR / "rastreo.html", headers=_no_cache_headers())
+
+
+@app.get("/iris", include_in_schema=False)
+async def iris_app() -> FileResponse:
+    return FileResponse(THERAPY_STATIC_DIR / "iris.html", headers=_no_cache_headers(allow_iframe=True))
 
 
 # ── Astrolog iA ────────────────────────────────────────────────────────────────
