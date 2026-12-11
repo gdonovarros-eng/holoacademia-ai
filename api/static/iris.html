@@ -176,16 +176,25 @@
   .imaps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:0 0 16px;padding:16px;
     background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md)}
   .im-fig{margin:0;text-align:center;width:250px;max-width:100%}
-  .im-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#0a0a0a;box-shadow:var(--sh-sm)}
+  .im-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#05100f;
+    border:1px solid rgba(94,234,212,.25);box-shadow:var(--sh-md)}
   .im-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .im-grid{position:absolute;inset:0;width:100%;height:100%}
+  .im-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 0 42px rgba(0,0,0,.6);background:radial-gradient(circle at 50% 42%,transparent 55%,rgba(2,18,16,.4))}
+  .im-grid{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 0 .7px rgba(94,234,212,.55))}
   .im-cap{font-size:.76rem;color:var(--muted);margin-top:9px;line-height:1.5}
   .im-cap b{color:var(--v700);text-transform:capitalize}
-  .im-grid .io-ring{fill:none;stroke:rgba(255,255,255,.88);stroke-width:.8}
-  .im-grid .io-faint{stroke:rgba(255,255,255,.34)}
-  .im-grid .io-pupil{fill:none;stroke:rgba(255,255,255,.88);stroke-width:.8}
-  .im-grid .io-spoke{stroke:rgba(255,255,255,.4);stroke-width:.45}
-  .im-grid .io-num{fill:#FEF3C7;font-weight:800;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:1.3}
+  .im-grid .io-zone{fill:none;stroke:rgba(94,234,212,.28);stroke-width:.45}
+  .im-grid .io-zone0{stroke:rgba(94,234,212,.5);stroke-width:.6}
+  .im-grid .io-pupil{fill:none;stroke:rgba(126,231,224,.85);stroke-width:.7}
+  .im-grid .io-tick{stroke:rgba(190,255,250,.45);stroke-width:.3}
+  .im-grid .io-tickM{stroke:rgba(94,234,212,.9);stroke-width:.55}
+  .im-grid .io-spoke{stroke:rgba(94,234,212,.2);stroke-width:.35}
+  .im-grid .io-num{fill:#D6FBF5;font-weight:700;paint-order:stroke;stroke:rgba(2,22,20,.65);stroke-width:1}
+  .im-grid .io-reticle{fill:none;stroke:rgba(126,231,224,.8);stroke-width:.4}
+  .im-grid .io-cross{stroke:rgba(126,231,224,.75);stroke-width:.4}
+  .im-grid .io-bracket{fill:none;stroke:rgba(94,234,212,.85);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+  .im-grid .io-chip{fill:rgba(214,251,245,.92);font-weight:700;letter-spacing:.14em;paint-order:stroke;stroke:rgba(2,22,20,.55);stroke-width:.8}
 
   .btn:focus-visible,textarea:focus-visible,.eye button:focus-visible,.eyeswitch button:focus-visible,.out:focus-visible,.chg:focus-visible{outline:3px solid var(--v600);outline-offset:2px}
 
@@ -397,20 +406,34 @@ function buildClockInner(eye){
 function legFor(eye){
   return CLOCK[eye].map(function(p){return p[1]?'<b>'+p[0]+'h</b> '+p[1]:'';}).filter(Boolean).join(' · ');
 }
-// Rejilla del reloj iridológico para superponer sobre la foto (viewBox 100x100, centrada).
-function irisOverlaySVG(){
-  var cx=50,cy=50,R=47,s='';
-  s+='<circle class="io-ring" cx="50" cy="50" r="47"/>';
-  s+='<circle class="io-ring io-faint" cx="50" cy="50" r="37"/>';
-  s+='<circle class="io-ring io-faint" cx="50" cy="50" r="27"/>';
-  s+='<circle class="io-pupil" cx="50" cy="50" r="15"/>';
+// Rejilla iridológica estilo HUD médico para superponer sobre la foto (viewBox 100x100, centrada).
+function irisOverlaySVG(eye){
+  var cx=50,cy=50,s='';
+  // Bandas de zonas concéntricas (pupilar, corona autónoma, ciliares)
+  var zones=[47,38,29,21];
+  for(var z=0;z<zones.length;z++){ s+='<circle class="io-zone'+(z===0?' io-zone0':'')+'" cx="50" cy="50" r="'+zones[z]+'"/>'; }
+  s+='<circle class="io-pupil" cx="50" cy="50" r="14.5"/>';
+  // Dial exterior de marcas finas (60)
+  for(var t=0;t<60;t++){
+    var ta=(t/60)*2*Math.PI-Math.PI/2, maj=(t%5===0), r1=maj?44.2:45.8, r2=48.4;
+    s+='<line class="io-tick'+(maj?' io-tickM':'')+'" x1="'+(cx+Math.cos(ta)*r1).toFixed(2)+'" y1="'+(cy+Math.sin(ta)*r1).toFixed(2)+'" x2="'+(cx+Math.cos(ta)*r2).toFixed(2)+'" y2="'+(cy+Math.sin(ta)*r2).toFixed(2)+'"/>';
+  }
+  // 12 sectores + números de hora
   for(var h=1;h<=12;h++){
     var a=(h/12)*2*Math.PI-Math.PI/2;
-    var x1=cx+Math.cos(a)*15, y1=cy+Math.sin(a)*15, x2=cx+Math.cos(a)*R, y2=cy+Math.sin(a)*R;
-    s+='<line class="io-spoke" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>';
-    var nx=cx+Math.cos(a)*(R-4), ny=cy+Math.sin(a)*(R-4)+2.1;
-    s+='<text class="io-num" x="'+nx.toFixed(1)+'" y="'+ny.toFixed(1)+'" font-size="5.2" text-anchor="middle">'+h+'</text>';
+    s+='<line class="io-spoke" x1="'+(cx+Math.cos(a)*14.5).toFixed(2)+'" y1="'+(cy+Math.sin(a)*14.5).toFixed(2)+'" x2="'+(cx+Math.cos(a)*47).toFixed(2)+'" y2="'+(cy+Math.sin(a)*47).toFixed(2)+'"/>';
+    var nx=cx+Math.cos(a)*41, ny=cy+Math.sin(a)*41+1.7;
+    s+='<text class="io-num" x="'+nx.toFixed(2)+'" y="'+ny.toFixed(2)+'" font-size="4.3" text-anchor="middle">'+h+'</text>';
   }
+  // Retícula central
+  s+='<circle class="io-reticle" cx="50" cy="50" r="2.6"/>';
+  s+='<line class="io-cross" x1="50" y1="46" x2="50" y2="54"/><line class="io-cross" x1="46" y1="50" x2="54" y2="50"/>';
+  // Esquinas HUD
+  var L=8, C=[[6,6,1,1],[94,6,-1,1],[94,94,-1,-1],[6,94,1,-1]];
+  for(var b=0;b<C.length;b++){ var x=C[b][0],y=C[b][1],dx=C[b][2],dy=C[b][3];
+    s+='<path class="io-bracket" d="M '+x+' '+(y+dy*L)+' L '+x+' '+y+' L '+(x+dx*L)+' '+y+'"/>'; }
+  // Etiqueta
+  s+='<text class="io-chip" x="7" y="90.5" font-size="3.5">IRIS '+(eye==='derecho'?'DER':'IZQ')+' · IRIDOLOGÍA</text>';
   return s;
 }
 // Mapa de UN ojo: foto real + rejilla encima. pfx = 'im' (pantalla) o 'pm' (impresión).
@@ -424,7 +447,7 @@ function irisMapHTML(eye, pfx){
   return '<figure class="'+pfx+'-fig">'+
     '<div class="'+pfx+'-stage">'+
       '<img class="'+pfx+'-photo" src="'+photo+'" alt="Iris '+eye+'">'+
-      '<svg class="'+pfx+'-grid" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+irisOverlaySVG()+'</svg>'+
+      '<svg class="'+pfx+'-grid" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+irisOverlaySVG(eye)+'</svg>'+
     '</div>'+cap+'</figure>';
 }
 function mapsHolderHTML(){
@@ -563,14 +586,20 @@ function printReport(){
     '.pd-title{font-size:19pt;color:#2E1065;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}'+
     '.pd-maps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}'+
     '.pm-fig{margin:0;text-align:center;width:210px}'+
-    '.pm-stage{position:relative;width:210px;height:210px;margin:0 auto;border-radius:10px;overflow:hidden;background:#0a0a0a}'+
+    '.pm-stage{position:relative;width:210px;height:210px;margin:0 auto;border-radius:10px;overflow:hidden;background:#05100f;border:1px solid rgba(94,234,212,.3)}'+
     '.pm-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}'+
     '.pm-grid{position:absolute;inset:0;width:100%;height:100%}'+
-    '.pm-grid .io-ring{fill:none;stroke:rgba(255,255,255,.9);stroke-width:.8}'+
-    '.pm-grid .io-faint{stroke:rgba(255,255,255,.4)}'+
-    '.pm-grid .io-pupil{fill:none;stroke:rgba(255,255,255,.9);stroke-width:.8}'+
-    '.pm-grid .io-spoke{stroke:rgba(255,255,255,.45);stroke-width:.45}'+
-    '.pm-grid .io-num{fill:#FBBF24;font-weight:800;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:1.3}'+
+    '.pm-grid .io-zone{fill:none;stroke:rgba(45,200,186,.55);stroke-width:.45}'+
+    '.pm-grid .io-zone0{stroke:rgba(45,210,196,.75);stroke-width:.6}'+
+    '.pm-grid .io-pupil{fill:none;stroke:rgba(90,220,210,.9);stroke-width:.7}'+
+    '.pm-grid .io-tick{stroke:rgba(150,235,228,.6);stroke-width:.3}'+
+    '.pm-grid .io-tickM{stroke:rgba(45,200,186,.95);stroke-width:.55}'+
+    '.pm-grid .io-spoke{stroke:rgba(45,200,186,.35);stroke-width:.35}'+
+    '.pm-grid .io-num{fill:#CFFBF5;font-weight:700;paint-order:stroke;stroke:rgba(2,22,20,.7);stroke-width:1}'+
+    '.pm-grid .io-reticle{fill:none;stroke:rgba(90,220,210,.85);stroke-width:.4}'+
+    '.pm-grid .io-cross{stroke:rgba(90,220,210,.8);stroke-width:.4}'+
+    '.pm-grid .io-bracket{fill:none;stroke:rgba(45,200,186,.9);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}'+
+    '.pm-grid .io-chip{fill:rgba(207,251,245,.95);font-weight:700;letter-spacing:.14em;paint-order:stroke;stroke:rgba(2,22,20,.6);stroke-width:.8}'+
     '.pm-cap{font-size:8pt;color:#444;margin-top:5px;line-height:1.4}'+
     '.pm-cap b{color:#5B21B6;text-transform:capitalize}'+
     '.pd-report h1{font-size:13pt;color:#2E1065} .pd-report h2{font-size:12pt;color:#5B21B6;border-bottom:1px solid #ddd;padding-bottom:3px}'+

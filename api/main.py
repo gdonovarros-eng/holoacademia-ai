@@ -467,8 +467,22 @@ async def session_guard(request: Request, call_next):
 
     return response
 
+class _HTMLNoCacheStatic(StaticFiles):
+    """StaticFiles que nunca cachea los .html (evita que un iframe quede
+    congelado con una versión vieja), pero mantiene imágenes/CSS cacheadas."""
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        try:
+            if path.endswith(".html"):
+                response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+                response.headers["Pragma"] = "no-cache"
+        except Exception:
+            pass
+        return response
+
+
 if THERAPY_STATIC_DIR.exists():
-    app.mount("/therapy-static", StaticFiles(directory=THERAPY_STATIC_DIR), name="therapy-static")
+    app.mount("/therapy-static", _HTMLNoCacheStatic(directory=THERAPY_STATIC_DIR), name="therapy-static")
 
 if PAIR_VISUALS_DIR.exists():
     app.mount("/therapy-assets", StaticFiles(directory=PAIR_VISUALS_DIR), name="therapy-assets")
