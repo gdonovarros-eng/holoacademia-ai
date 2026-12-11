@@ -355,6 +355,36 @@ def generar_cuadro_holos_stream(request: HolosRequest, http_request: Request):
     )
 
 
+class IrisRequest(BaseModel):
+    image: str                  # data URL: data:image/...;base64,....
+    ojo: str = "derecho"        # 'derecho' | 'izquierdo'
+    paso: str = "completo"      # calidad | constitucion | zonas | sintesis | completo
+    nota: str = ""
+
+
+@router.post("/iris/stream")
+def motor_iris_stream(request: IrisRequest, http_request: Request):
+    """Motor de Diagnóstico del Iris (SSE). Recibe la foto del iris (data URL), el
+    ojo y el paso del flujo guiado; devuelve la lectura token por token, anclada en
+    el método del curso ETSEA. Misma zona protegida que los demás motores."""
+    _apply_lang(http_request)
+    from api.iris_service import stream_iris
+    from fastapi.responses import StreamingResponse
+
+    lang = http_request.query_params.get("lang") or http_request.cookies.get("holo_lang") or "es"
+    return StreamingResponse(
+        stream_iris(
+            request.image,
+            ojo=request.ojo,
+            paso=request.paso,
+            nota=request.nota,
+            lang=lang,
+        ),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
 @router.post("/analyze", response_model=TherapeuticResponse)
 def analyze_case(request: TherapeuticRequest) -> TherapeuticResponse:
     started = time.monotonic()

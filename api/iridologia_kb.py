@@ -119,11 +119,39 @@ El iris se divide en 7 zonas o áreas concéntricas. De dentro hacia fuera:
 - **Collarete / borde**: dilatación de áreas (estómago/intestino) = caída de esos
   órganos (ptosis) y debilidad de tejidos.
 
-## Constituciones y diátesis (pendiente de enriquecer con Módulo 5 "Iridología")
-Color base del iris → constitución: linfática (azul/gris), hematógena (marrón),
-mixta/biliar. Diátesis (tendencias): p. ej. "Tetania larvada-mixta", "Linfática
-fibrilar" (nombres que aparecen en las Láminas). Se completará desde el módulo de
-técnicas y las Láminas antes de la Fase 2.
+## Constitución orgánica por DENSIDAD del iris (clasificación del curso)
+La densidad y calidad del estroma (trama de fibras + endotelio) expresa la
+constitución. El curso usa 5 clases (es convencional; hay una gama continua):
+1. **Iris superior (1ª clase)**: color puro y limpio, superficie brillante,
+   fibras apretadas, sin signos. Perfección orgánica (rarísima en humanos).
+2. **Iris bueno (2ª clase)**: color claro y limpio, superficie densa, solo
+   finísimas rayas blanquecinas (visibles con lente). Llegan sanos a edad avanzada.
+3. **Iris común (3ª clase)**: color más o menos turbio/mezclado, líneas blancas
+   visibles a simple vista (a veces oscuras = subagudo/catarral), fibras densas
+   bastante íntegras; a veces anillos nerviosos y corona del simpático. Buena
+   salud habitual.
+4. **Iris mediano (4ª clase)**: color sucio/manchas, fibras separadas, torcidas o
+   rotas, líneas blancas marcadas, abundantes anillos nerviosos. Salud relativa
+   solo con higiene; sufren crisis agudas depurativas.
+5. **Iris malo (5ª clase)**: color oscuro/sucio, fibras desiguales/rotas con
+   signos crónicos y destructivos, lesiones cerradas, anillos múltiples oscuros.
+   Pronóstico poco favorable.
+
+De la densidad/categoría se deducen: calidad y cantidad de fuerza vital,
+resistencia a la enfermedad, capacidad reactiva a causas lesivas y tratamientos,
+tendencia constructiva o destructiva de las crisis, y esperanza de vida.
+
+## Temperamento por color y diátesis (quimismo humoral)
+- **Color base**: el azul celeste es el iris de referencia; iris azules/grises =
+  temperamento **linfático** (células cromatóforas sin pigmento melánico; el
+  estado morboso se traduce en coloraciones blanquecinas/grisáceas). Iris pardos
+  o con pigmento = carga **biliar/hematógena**.
+- **Diátesis profundas** (perturbación del quimismo humoral): **escrofulosa,
+  artrítica, sifilítica**. Se revelan en signos como el **borde-costra / anillo
+  costroso** (oscurecimiento del borde externo o área de piel, por supresión de
+  erupciones cutáneas; a menudo heredado) y las **manchas psóricas**.
+- En las Láminas aparecen tipos combinados (p. ej. "Tetania larvada-mixta",
+  "Linfática fibrilar") que describen trama + tendencia.
 
 ## Reglas de lectura (metodología del curso)
 - Leer como esfera de reloj, con una luz tangencial (no de frente) para ver relieve.
