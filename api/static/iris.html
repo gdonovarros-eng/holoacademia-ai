@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico del Iris · Copiloto Holístico</title>
+<title>Lectura del Iris · Copiloto Holístico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
@@ -213,8 +213,8 @@
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>
       </span>
       <div>
-        <span class="kicker"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FDE68A" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg> Sesión clínica · Iridología</span>
-        <h1 id="h1">Diagnóstico del Iris</h1>
+        <span class="kicker"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FDE68A" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg> Lectura guiada · Iridología</span>
+        <h1 id="h1">Lectura del Iris</h1>
       </div>
     </div>
     <p class="lead">Sube las fotos de los iris y el motor entrega un <b style="color:#fff">informe completo</b> de una sola vez: calidad, constitución, recorrido por el reloj y síntesis con hábitos sugeridos.</p>
@@ -296,7 +296,7 @@
         <div class="actions">
           <button class="btn ghost sm" id="btnCopy" style="display:none" onclick="copyOut()">Copiar informe</button>
           <button class="btn ghost sm" id="btnPrint" style="display:none" onclick="printReport()">Imprimir / PDF</button>
-          <button class="btn ghost sm" id="btnReset" style="display:none" onclick="resetAll()">↺ Nuevo diagnóstico</button>
+          <button class="btn ghost sm" id="btnReset" style="display:none" onclick="resetAll()">↺ Nueva lectura</button>
         </div>
       </div>
       <aside>
@@ -320,7 +320,7 @@ var isEmbed = (window.parent && window.parent !== window);
 // Versión de esta página. El servidor expone la vigente en /iris-version; si la
 // copia que cargó (caché del CDN) está vieja, se recarga sola para traer la última.
 var BUILD='2026-12-11-5';
-try{ console.log('Diagnóstico del Iris · build', BUILD); }catch(e){}
+try{ console.log('Lectura del Iris · build', BUILD); }catch(e){}
 (function(){
   try{
     fetch('/iris-version',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -329,7 +329,7 @@ try{ console.log('Diagnóstico del Iris · build', BUILD); }catch(e){}
       var key='irisReloaded_'+v;
       if(sessionStorage.getItem(key)){                 // ya recargué y sigue vieja: no buclear
         var w=document.getElementById('warn');
-        if(w){ w.textContent='Hay una versión nueva del diagnóstico. Recarga con Cmd/Ctrl+Shift+R.'; w.className='warn on'; }
+        if(w){ w.textContent='Hay una versión nueva de la lectura. Recarga con Cmd/Ctrl+Shift+R.'; w.className='warn on'; }
         return;
       }
       sessionStorage.setItem(key,'1');
@@ -433,7 +433,7 @@ function resetAll(){
   document.getElementById('btnPrint').style.display='none';
   document.getElementById('rn3').className='node';
   updateState();
-  announce('Datos borrados. Listo para un nuevo diagnóstico.');
+  announce('Datos borrados. Listo para una nueva lectura.');
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ try{window.scrollTo(0,0);}catch(_){ } }
   if(isEmbed) setTimeout(postH,300);
 }
@@ -679,7 +679,7 @@ function printReport(){
   var meta=(therapist? 'Terapeuta: '+therapist+'<br>' : '') + fecha;
   var logoURL=''; try{ logoURL=new URL('/therapy-static/logo-holohub-dark.png', location.href).href; }catch(e){ logoURL='/therapy-static/logo-holohub-dark.png'; }
   var report=MD(fullReport);
-  var foot=(therapist? therapist+' · ':'')+'Diagnóstico del Iris · HoloHub · Holoacademia';
+  var foot=(therapist? therapist+' · ':'')+'Lectura del Iris · HoloHub · Holoacademia';
   var css =
     ':root{color-scheme:light}'+
     '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
