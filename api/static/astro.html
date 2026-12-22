@@ -3,11 +3,11 @@
 
 :root {
   --bg:       #FFFFFF;
-  --surface:  #FFFFFF;
-  --surface2: #FAFAFA;
-  --border: #EAEAEA;
+  --surface:  #F6F5FB;
+  --surface2: #EDE9FE;
+  --border: rgba(14,17,22,0.10);
   --text:     #0E1116;
-  --muted:    #4A4F5C;
+  --muted:    #6B5B95;
   --acc:      #6d28d9;
   --acc-dark: #5b21b6;
   --radius: 16px;
@@ -30,7 +30,7 @@ body.embed-mode { background: var(--bg); }
  gap: 14px;
  padding: 18px 28px;
  border-bottom: 1px solid var(--border);
- background: rgba(11,17,32,0.9);
+ background: rgba(255,255,255,0.9);
  backdrop-filter: blur(12px);
  position: sticky;
  top: 0;
@@ -49,7 +49,7 @@ body.embed-mode { background: var(--bg); }
  border: 1px solid var(--border);
  transition: all 0.15s;
 }
-.header-back:hover { color: var(--text); border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); }
+.header-back:hover { color: var(--text); border-color: rgba(14,17,22,0.15); background: rgba(14,17,22,0.04); }
 .header-title {
  flex: 1;
  display: flex;
@@ -160,7 +160,7 @@ select {
   -webkit-appearance: none;
  appearance: none;
 }
-input[type="text"]::placeholder { color: rgba(167, 139, 250,0.4); }
+input[type="text"]::placeholder { color: rgba(14,17,22,0.35); }
 input:focus, select:focus {
  border-color: rgba(244, 114, 182,0.5);
  box-shadow: 0 0 0 3px rgba(244, 114, 182,0.08);
@@ -316,8 +316,8 @@ select { padding-right: 32px; cursor: pointer; }
  font-weight: 500;
 }
 .result-status.streaming { color: var(--acc); }
-.result-status.done { color: #a78bfa; }
-.result-status.error { color: #f472b6; }
+.result-status.done { color: #6d28d9; }
+.result-status.error { color: #be185d; }
 
 .btn-copy {
  background: transparent;
@@ -330,7 +330,7 @@ select { padding-right: 32px; cursor: pointer; }
  transition: all 0.15s;
  font-family: inherit;
 }
-.btn-copy:hover { border-color: rgba(255,255,255,0.15); color: var(--text); }
+.btn-copy:hover { border-color: rgba(14,17,22,0.15); color: var(--text); }
 
 .status-bar {
  display: flex;
@@ -361,10 +361,10 @@ select { padding-right: 32px; cursor: pointer; }
  max-height: 75vh;
  overflow-y: auto;
  scrollbar-width: thin;
- scrollbar-color: rgba(255,255,255,0.1) transparent;
+ scrollbar-color: rgba(14,17,22,0.1) transparent;
 }
 .result-body::-webkit-scrollbar { width: 4px; }
-.result-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+.result-body::-webkit-scrollbar-thumb { background: rgba(14,17,22,0.1); border-radius: 2px; }
 
 /* Markdown styles */
 .md-content { line-height: 1.75; font-size: 0.9rem; color: var(--text); }
@@ -375,7 +375,7 @@ select { padding-right: 32px; cursor: pointer; }
 .md-content ul, .md-content ol { padding-left: 22px; margin-bottom: 12px; }
 .md-content li { margin-bottom: 4px; }
 .md-content strong { color: #f9a8d4; font-weight: 700; }
-.md-content em { color: #c4b5fd; }
+.md-content em { color: #6d28d9; }
 .md-content hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
 .md-content blockquote {
  border-left: 3px solid var(--acc);
@@ -387,7 +387,7 @@ select { padding-right: 32px; cursor: pointer; }
  font-style: italic;
 }
 .md-content code {
- background: rgba(255,255,255,0.07);
+ background: rgba(14,17,22,0.07);
  border-radius: 4px;
  padding: 1px 6px;
  font-size: 0.85em;
@@ -396,7 +396,7 @@ select { padding-right: 32px; cursor: pointer; }
 .md-content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 0.85rem; }
 .md-content th, .md-content td { border: 1px solid var(--border); padding: 7px 12px; text-align: left; }
 .md-content th { background: rgba(244, 114, 182,0.08); font-weight: 700; color: #f9a8d4; }
-.md-content tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.md-content tr:nth-child(even) { background: rgba(14,17,22,0.02); }
 
 /* Cursor de streaming */
 .cursor {
@@ -478,7 +478,7 @@ select { padding-right: 32px; cursor: pointer; }
  font-size: 0.85rem;
 }
 .carta-error {
- color: #f472b6;
+ color: #be185d;
  font-size: 0.85rem;
  text-align: center;
  padding: 16px;
@@ -503,10 +503,10 @@ select { padding-right: 32px; cursor: pointer; }
 }
 .pos-table td {
  padding: 8px 14px;
- border-bottom: 1px solid rgba(255,255,255,0.04);
+ border-bottom: 1px solid rgba(14,17,22,0.04);
  color: var(--text);
 }
-.pos-table tr:hover td { background: rgba(255,255,255,0.02); }
+.pos-table tr:hover td { background: rgba(14,17,22,0.02); }
 .pos-badge {
  display: inline-block;
  font-size: 0.68rem;
@@ -515,11 +515,11 @@ select { padding-right: 32px; cursor: pointer; }
  border-radius: 4px;
  letter-spacing: 0.04em;
 }
-.pos-badge.dom  { background: rgba(167, 139, 250,0.15); color: #a78bfa; }
+.pos-badge.dom  { background: rgba(124, 58, 237,0.12); color: #6d28d9; }
 .pos-badge.exal { background: rgba(249, 168, 212,0.15); color: #f9a8d4; }
-.pos-badge.exil { background: rgba(244, 114, 182,0.15); color: #f472b6; }
-.pos-badge.caid { background: rgba(167,139,250,0.15); color: #a78bfa; }
-.pos-badge.retro { background: rgba(167, 139, 250,0.15); color: #a78bfa; }
+.pos-badge.exil { background: rgba(236, 72, 153,0.12); color: #be185d; }
+.pos-badge.caid { background: rgba(124, 58, 237,0.12); color: #6d28d9; }
+.pos-badge.retro { background: rgba(124, 58, 237,0.12); color: #6d28d9; }
 .pos-section {
  margin-top: 20px;
  padding-top: 16px;
@@ -571,15 +571,15 @@ select { padding-right: 32px; cursor: pointer; }
   to   { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 .carta-svg-wrap svg { transform-origin: center center; }
-.planet-panel { margin-top: 16px; background: rgba(46, 16, 101,0.95); border: 1px solid rgba(248,113,180,0.3); border-radius: 12px; padding: 16px 20px; display: none; }
+.planet-panel { margin-top: 16px; background: #EDE9FE; border: 1px solid rgba(248,113,180,0.3); border-radius: 12px; padding: 16px 20px; display: none; }
 .planet-panel.visible { display: block; animation: fadeIn 0.25s ease; }
 .planet-panel-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .planet-glyph { font-size: 28px; }
-.planet-name { font-size: 1.1rem; font-weight: 800; color: #f8fafc; }
-.planet-sign { font-size: 0.85rem; color: #a78bfa; }
-.planet-retro { background: rgba(248,113,180,0.2); color: #f472b6; border-radius: 4px; padding: 1px 6px; font-size: 0.75rem; font-weight: 700; }
+.planet-name { font-size: 1.1rem; font-weight: 800; color: #0E1116; }
+.planet-sign { font-size: 0.85rem; color: #6d28d9; }
+.planet-retro { background: rgba(236, 72, 153,0.14); color: #be185d; border-radius: 4px; padding: 1px 6px; font-size: 0.75rem; font-weight: 700; }
 .planet-interp-btn { margin-top: 10px; padding: 8px 16px; background: linear-gradient(135deg,#ec4899,#8b5cf6); border: none; border-radius: 8px; color: #fff; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
-.planet-interp-out { margin-top: 10px; font-size: 0.83rem; line-height: 1.6; color: #cbd5e1; }
+.planet-interp-out { margin-top: 10px; font-size: 0.83rem; line-height: 1.6; color: #0E1116; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ── LIGHT-THEME OVERRIDES (textos sobre superficie clara/blanca) ── */
@@ -717,7 +717,7 @@ select { padding-right: 32px; cursor: pointer; }
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     ppBtn.onclick = function() {
      if (!_cartaParams) return;
-     ppOut.innerHTML = '<span style="color:#a78bfa">Consultando Motor Astrológico...</span>';
+     ppOut.innerHTML = '<span style="color:#6d28d9">Consultando Motor Astrológico...</span>';
      var params = new URLSearchParams({ nombre: _cartaParams.nombre, fecha: _cartaParams.fecha, hora: _cartaParams.hora, lugar: _cartaParams.lugar, planeta: slug });
      var src = new EventSource('/astro/interpretacion-stream?' + params.toString());
      var buf = '';
@@ -1051,7 +1051,7 @@ select { padding-right: 32px; cursor: pointer; }
  resultStatus.textContent = 'Error';
  resultStatus.className = 'result-status error';
  statusBar.classList.add('hidden');
- mdContent.innerHTML = '<p style="color:#f472b6;padding:8px 0;"> ' + obj.error + '</p>';
+ mdContent.innerHTML = '<p style="color:#be185d;padding:8px 0;"> ' + obj.error + '</p>';
  btnSubmit.disabled = false;
  btnSubmit.querySelector('span:last-child').textContent = 'Reintentar';
           }

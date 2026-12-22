@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Tablas de Rastreo · Copiloto Holístico</title><style>
 :root{
-  --bg:#0e0e12;--surface:#16161e;--card:#1e1e2a;--border:#2a2a3a;
-  --accent:#8b5cf6;--accent2:#8b5cf6;--green:#8b5cf6;--red:#ec4899;
-  --yellow:#f9a8d4;--orange:#f472b6;
-  --text:#e8e8f0;--muted:#8b5cf6;--tag-bg:#252535;
+  --bg:#FFFFFF;--surface:#F6F5FB;--card:#F6F5FB;--border:rgba(14,17,22,0.10);
+  --accent:#7c3aed;--accent2:#7c3aed;--green:#7c3aed;--red:#be185d;
+  --yellow:#be185d;--orange:#be185d;
+  --text:#0E1116;--muted:#6B5B95;--tag-bg:#EDE9FE;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
@@ -28,7 +28,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .sidebar-section{padding:10px 0}
 .sidebar-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding:4px 14px 8px}
 .cat-btn{display:flex;align-items:center;gap:8px;width:100%;padding:7px 14px;background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;text-align:left;transition:all .15s;border-left:2px solid transparent}
-.cat-btn:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.cat-btn:hover{color:var(--text);background:rgba(14,17,22,.04)}
 .cat-btn.active{color:var(--accent);background:rgba(139, 92, 246,.08);border-left-color:var(--accent)}
 .cat-count{margin-left:auto;background:var(--tag-bg);border-radius:10px;padding:1px 7px;font-size:.68rem;color:var(--muted)}
 .cat-btn.active .cat-count{color:var(--accent)}
@@ -82,7 +82,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .item-body{flex:1;min-width:0}
 .item-nombre{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:3px}
 .item-condiciones{font-size:.75rem;color:var(--muted);line-height:1.45;margin-bottom:3px}
-.item-emocional{font-size:.72rem;color:#c4b5fd;font-style:italic;line-height:1.4}
+.item-emocional{font-size:.72rem;color:#6d28d9;font-style:italic;line-height:1.4}
 .item-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .tag{font-size:.62rem;padding:2px 7px;border-radius:10px;background:var(--tag-bg);color:var(--muted)}
 .tag-tipo{text-transform:capitalize}
@@ -121,13 +121,13 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 /* Static table styles (Schüssler, Bach, Vitaminas, Creencias) */
 .static-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:8px}
 .static-table th{background:var(--tag-bg);color:var(--muted);font-weight:600;padding:7px 10px;text-align:left;border-bottom:1px solid var(--border)}
-.static-table td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.4}
-.static-table tr:hover td{background:rgba(255,255,255,.03)}
+.static-table td{padding:7px 10px;border-bottom:1px solid rgba(14,17,22,.04);vertical-align:top;line-height:1.4}
+.static-table tr:hover td{background:rgba(14,17,22,.03)}
 .static-table tr.checked-row td{background:rgba(139, 92, 246,.07)}
 .num-cell{color:var(--muted);width:36px;font-size:.7rem}
 .nombre-cell{font-weight:600;color:var(--text);min-width:140px}
 .desc-cell{color:var(--muted)}
-.emoc-cell{color:#c4b5fd;font-style:italic}
+.emoc-cell{color:#6d28d9;font-style:italic}
 .cb-cell{width:32px;text-align:center}
 .cb-cell input[type=checkbox]{accent-color:var(--green);width:14px;height:14px;cursor:pointer}
 
@@ -575,7 +575,7 @@ function renderConflictologia(sysKey) {
 
  let total = Object.values(sys.subsystems).reduce((s, sub) =>s + sub.conflicts.length, 0);
 
- let html = `<div class="category-title" style="color:#f9a8d4">${escHtml(title)}</div><div class="category-sub">Conflictología psicosomática — ${total} conflictos en ${Object.keys(sys.subsystems).length} subsistemas</div>`;
+ let html = `<div class="category-title" style="color:#be185d">${escHtml(title)}</div><div class="category-sub">Conflictología psicosomática — ${total} conflictos en ${Object.keys(sys.subsystems).length} subsistemas</div>`;
 
  for (const [slug, sub] of Object.entries(sys.subsystems)) {
     // Filter by query
@@ -587,7 +587,7 @@ function renderConflictologia(sysKey) {
  if (!conflicts.length) continue;
     }
 
- html += `<div style="margin-bottom:16px"><div style="font-size:.7rem;font-weight:700;color:#f9a8d4;text-transform:uppercase;letter-spacing:.07em;padding:8px 0 6px;border-bottom:1px solid var(--border);margin-bottom:6px">
+ html += `<div style="margin-bottom:16px"><div style="font-size:.7rem;font-weight:700;color:#be185d;text-transform:uppercase;letter-spacing:.07em;padding:8px 0 6px;border-bottom:1px solid var(--border);margin-bottom:6px">
         ${escHtml(sub.label)} <span style="color:var(--muted);font-weight:400;text-transform:none">(${conflicts.length})</span></div><div class="items-grid">`;
 
  for (const c of conflicts) {
@@ -595,7 +595,7 @@ function renderConflictologia(sysKey) {
  const isChk = confirmed.some(x =>x.id === cid);
  const hasDesc = c.desc && c.desc !== c.nombre;
  html += `<div class="item-row ${isChk?'checked':''}" onclick="toggleConflicto('${cid}','${escHtml(c.nombre).replace(/'/g,"\\'")}','${sysKey}','${escHtml(sub.label).replace(/'/g,"\\'")}')"><input type="checkbox" class="item-cb" ${isChk?'checked':''} onclick="event.stopPropagation();toggleConflicto('${cid}','${escHtml(c.nombre).replace(/'/g,"\\'")}','${sysKey}','${escHtml(sub.label).replace(/'/g,"\\'")}')"/><div class="item-body"><div class="item-nombre">${escHtml(c.nombre)}</div>
-          ${hasDesc?`<div class="item-condiciones" style="color:#c4b5fd;font-style:italic">${escHtml(c.desc)}</div>`:''}
+          ${hasDesc?`<div class="item-condiciones" style="color:#6d28d9;font-style:italic">${escHtml(c.desc)}</div>`:''}
  </div></div>`;
     }
  html += `</div></div>`;
@@ -781,7 +781,7 @@ function renderStatic(cat) {
  c.cat.toLowerCase().includes(query)
     );
  const groups = [...new Set(data.map(c=>c.cat))];
- let html = `<div class="category-title" style="color:#a78bfa">Creencias Limitantes</div><div class="category-sub">${CREENCIAS.length} creencias — 8 áreas temáticas (BNE / Hellinger)</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Creencia</th><th class="emoc-cell">Emoción subyacente</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#6d28d9">Creencias Limitantes</div><div class="category-sub">${CREENCIAS.length} creencias — 8 áreas temáticas (BNE / Hellinger)</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Creencia</th><th class="emoc-cell">Emoción subyacente</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const g of groups) {
  const gItems = data.filter(c=>c.cat===g);
  if (!gItems.length) continue;
@@ -803,7 +803,7 @@ function renderStatic(cat) {
  m.cat.toLowerCase().includes(query)
     );
  const groups = [...new Set(MIEDOS_FOBIAS.map(m=>m.cat))];
- let html = `<div class="category-title" style="color:#c4b5fd">Miedos, Fobias y Nudos Psóricos</div><div class="category-sub">${MIEDOS_FOBIAS.length} ítems — 7 categorías</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Ítem</th><th class="desc-cell">Descripción</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#6d28d9">Miedos, Fobias y Nudos Psóricos</div><div class="category-sub">${MIEDOS_FOBIAS.length} ítems — 7 categorías</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Ítem</th><th class="desc-cell">Descripción</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const g of groups) {
  const gItems = data.filter(m=>m.cat===g);
  if (!gItems.length) continue;
@@ -821,7 +821,7 @@ function renderStatic(cat) {
  else if (cat === 'policrestos') {
  let data = POLICRESTOS;
  if (query) data = data.filter(p =>p.nombre.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
- let html = `<div class="category-title" style="color:#ddd6fe">Policrestos Homeopáticos</div><div class="category-sub">${POLICRESTOS.length} remedios — Farmacopea homeopática (Copen / Hahnemann)</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Remedio</th><th class="desc-cell">Indicación principal</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#6d28d9">Policrestos Homeopáticos</div><div class="category-sub">${POLICRESTOS.length} remedios — Farmacopea homeopática (Copen / Hahnemann)</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Remedio</th><th class="desc-cell">Indicación principal</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const p of data) {
  const id = 'pc_' + p.n;
  const chk = confirmed.some(c =>c.id === id);
@@ -834,7 +834,7 @@ function renderStatic(cat) {
  else if (cat === 'semipolicrestos') {
  let data = SEMIPOLICRESTOS;
  if (query) data = data.filter(p =>p.nombre.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
- let html = `<div class="category-title" style="color:#ddd6fe">Semipolicrestos Homeopáticos</div><div class="category-sub">${SEMIPOLICRESTOS.length} remedios — Farmacopea homeopática (Copen / Hahnemann)</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Remedio</th><th class="desc-cell">Indicación principal</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#6d28d9">Semipolicrestos Homeopáticos</div><div class="category-sub">${SEMIPOLICRESTOS.length} remedios — Farmacopea homeopática (Copen / Hahnemann)</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Remedio</th><th class="desc-cell">Indicación principal</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const p of data) {
  const id = 'spc_' + p.n;
  const chk = confirmed.some(c =>c.id === id);
@@ -851,7 +851,7 @@ function renderStatic(cat) {
  c.organos.toLowerCase().includes(query) ||
  c.emoc.toLowerCase().includes(query)
     );
- let html = `<div class="category-title" style="color:#f9a8d4">Chakras Primarios (7)</div><div class="category-sub">Centros energéticos mayores — sistema védico (HoloBiomagnetismo)</div>`;
+ let html = `<div class="category-title" style="color:#be185d">Chakras Primarios (7)</div><div class="category-sub">Centros energéticos mayores — sistema védico (HoloBiomagnetismo)</div>`;
  for (const ck of data) {
  const id = 'ckp_' + ck.n;
  const chk = confirmed.some(c =>c.id === id);
@@ -865,7 +865,7 @@ function renderStatic(cat) {
  if (query) data = data.filter(c =>c.nombre.toLowerCase().includes(query) ||
  c.desc.toLowerCase().includes(query)
     );
- let html = `<div class="category-title" style="color:#f9a8d4">Chakras Secundarios (21)</div><div class="category-sub">Mini-chakras — sistema bioenergético HoloBiomagnetismo</div><table class="static-table"><thead><tr><th style="width:48px">#</th><th class="nombre-cell">Centro energético</th><th class="desc-cell">Significado y función</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#be185d">Chakras Secundarios (21)</div><div class="category-sub">Mini-chakras — sistema bioenergético HoloBiomagnetismo</div><table class="static-table"><thead><tr><th style="width:48px">#</th><th class="nombre-cell">Centro energético</th><th class="desc-cell">Significado y función</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const ck of data) {
  const id = 'cks_' + ck.n.toString().replace(/[^a-z0-9]/gi,'');
  const chk = confirmed.some(c =>c.id === id);
@@ -882,11 +882,11 @@ function renderStatic(cat) {
  e.emocion_neg.toLowerCase().includes(query) ||
  e.emocion_pos.toLowerCase().includes(query)
     );
- let html = `<div class="category-title" style="color:#ddd6fe">5 Elementos (MTC / HoloBiomagnetismo)</div><div class="category-sub">Filosofía energética China (Neijing) — sistema de diagnóstico bioenergético</div>`;
+ let html = `<div class="category-title" style="color:#6d28d9">5 Elementos (MTC / HoloBiomagnetismo)</div><div class="category-sub">Filosofía energética China (Neijing) — sistema de diagnóstico bioenergético</div>`;
  for (const el of data) {
  const id = '5el_' + el.n;
  const chk = confirmed.some(c =>c.id === id);
- html += `<div class="item-row ${chk?'checked':''}" onclick="toggleStatic('${id}','${escHtml(el.nombre)}','cinco_elementos','5 Elementos')" style="border-left:3px solid ${el.color}"><input type="checkbox" class="item-cb" ${chk?'checked':''} onclick="event.stopPropagation();toggleStatic('${id}','${escHtml(el.nombre)}','cinco_elementos','5 Elementos')"/><div class="item-body"><div class="item-nombre" style="color:${el.color};font-size:.95rem">${escHtml(el.nombre)}</div><div class="item-condiciones">Yin: <b>${escHtml(el.organos_yin)}</b> · Yang: <b>${escHtml(el.organos_yang)}</b></div><div class="item-condiciones">Estación: ${escHtml(el.estacion)} · Sabor: ${escHtml(el.sabor)} · Tejido: ${escHtml(el.tejido)}</div><div class="item-emocional"> ${escHtml(el.emocion_neg)}</div><div class="item-emocional" style="color:#c4b5fd"> ${escHtml(el.emocion_pos)}</div></div></div>`;
+ html += `<div class="item-row ${chk?'checked':''}" onclick="toggleStatic('${id}','${escHtml(el.nombre)}','cinco_elementos','5 Elementos')" style="border-left:3px solid ${el.color}"><input type="checkbox" class="item-cb" ${chk?'checked':''} onclick="event.stopPropagation();toggleStatic('${id}','${escHtml(el.nombre)}','cinco_elementos','5 Elementos')"/><div class="item-body"><div class="item-nombre" style="color:${el.color};font-size:.95rem">${escHtml(el.nombre)}</div><div class="item-condiciones">Yin: <b>${escHtml(el.organos_yin)}</b> · Yang: <b>${escHtml(el.organos_yang)}</b></div><div class="item-condiciones">Estación: ${escHtml(el.estacion)} · Sabor: ${escHtml(el.sabor)} · Tejido: ${escHtml(el.tejido)}</div><div class="item-emocional"> ${escHtml(el.emocion_neg)}</div><div class="item-emocional" style="color:#6d28d9"> ${escHtml(el.emocion_pos)}</div></div></div>`;
     }
  scroll.innerHTML = html;
   }
@@ -895,7 +895,7 @@ function renderStatic(cat) {
  let data = AMINOACIDOS;
  if (query) data = data.filter(a =>a.nombre.toLowerCase().includes(query) || a.desc.toLowerCase().includes(query) || a.cat.toLowerCase().includes(query));
  const groups = [...new Set(AMINOACIDOS.map(a=>a.cat))];
- let html = `<div class="category-title" style="color:#fbcfe8">Aminoácidos</div><div class="category-sub">${AMINOACIDOS.length} aminoácidos — rastreo de deficiencias</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Aminoácido</th><th class="desc-cell">Función principal</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#be185d">Aminoácidos</div><div class="category-sub">${AMINOACIDOS.length} aminoácidos — rastreo de deficiencias</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Aminoácido</th><th class="desc-cell">Función principal</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const g of groups) {
  const gItems = data.filter(a=>a.cat===g);
  if (!gItems.length) continue;
@@ -914,7 +914,7 @@ function renderStatic(cat) {
  let data = ENZIMAS;
  if (query) data = data.filter(e =>e.nombre.toLowerCase().includes(query) || e.desc.toLowerCase().includes(query) || e.cat.toLowerCase().includes(query));
  const groups = [...new Set(ENZIMAS.map(e=>e.cat))];
- let html = `<div class="category-title" style="color:#ddd6fe">Enzimas</div><div class="category-sub">${ENZIMAS.length} enzimas — rastreo de actividad enzimática</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Enzima</th><th class="desc-cell">Función / Significado clínico</th><th class="cb-cell"></th></tr></thead><tbody>`;
+ let html = `<div class="category-title" style="color:#6d28d9">Enzimas</div><div class="category-sub">${ENZIMAS.length} enzimas — rastreo de actividad enzimática</div><table class="static-table"><thead><tr><th class="num-cell">#</th><th class="nombre-cell">Enzima</th><th class="desc-cell">Función / Significado clínico</th><th class="cb-cell"></th></tr></thead><tbody>`;
  for (const g of groups) {
  const gItems = data.filter(e=>e.cat===g);
  if (!gItems.length) continue;
